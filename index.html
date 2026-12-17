@@ -10,6 +10,13 @@
 <meta property="og:description" content="Tiny Computer in Java · 200 LeetCode solved in Java · StudyLoop · Python data & ML projects.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://the-sparsh-shukla.github.io/">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/250877740?v=4">
+<meta property="og:image:alt" content="Sparsh Shukla on GitHub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Sparsh Shukla — Code. Learn. Build.">
+<meta name="twitter:description" content="Tiny Computer in Java · 200 LeetCode solved in Java · StudyLoop · Python data & ML projects.">
+<meta name="twitter:image" content="https://avatars.githubusercontent.com/u/250877740?v=4">
+<link rel="canonical" href="https://the-sparsh-shukla.github.io/">
 <meta name="theme-color" content="#060a13">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060a13'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' fill='%2322d3ee' text-anchor='middle'%3ES%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,9 +42,12 @@
     <nav class="site-nav" id="siteNav" aria-label="Primary">
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
+      <a href="#roadmap">Journey</a>
+      <a href="#playground">Playground</a>
       <a href="#skills">Skills</a>
       <a href="#stats">Stats</a>
       <a href="#connect">Connect</a>
+      <button type="button" class="palette-open-btn" id="paletteBtn" aria-haspopup="dialog" aria-label="Open jump menu (Ctrl K)">⌘K <span>Jump</span></button>
       <a class="nav-cta" href="https://github.com/the-sparsh-shukla" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
   </div>
@@ -61,8 +71,8 @@
           (one problem, one commit, every day), and Python tools for study and data.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects">See the projects ↓</a>
-          <a class="btn btn-ghost" href="https://github.com/the-sparsh-shukla/tiny-computer-java" target="_blank" rel="noopener">Try the Tiny Computer</a>
+          <a class="btn btn-primary" href="#projects" data-magnetic>See the projects ↓</a>
+          <a class="btn btn-ghost" href="#playground" data-magnetic>▶ Play with the Tiny Computer</a>
         </div>
         <ul class="hero-chips" aria-label="Highlights">
           <li><strong>200</strong> LeetCode solved</li>
@@ -88,9 +98,10 @@
         </div>
       </div>
     </div>
-    <div class="skyline-wrap" aria-hidden="true">
-      <canvas id="skyline"></canvas>
-      <p class="skyline-caption">night skyline — every lit window is a day I shipped something</p>
+    <div class="skyline-wrap">
+      <canvas id="skyline" aria-hidden="true"></canvas>
+      <button type="button" class="sky-toggle" id="skyToggle" aria-pressed="false">🌙 Night sky</button>
+      <p class="skyline-caption" id="skylineCaption">night skyline — every lit window is a day I shipped something</p>
     </div>
   </section>
 
@@ -138,6 +149,23 @@
         <div class="bar-row"><span class="bar-label">Hard</span><span class="bar-track"><span class="bar-fill bar-hard" style="--w:2%"></span></span><span class="bar-val">1</span></div>
         <p class="panel-note">Daily streak running since December — next problem lands tomorrow morning, in Java.</p>
       </div>
+      <div class="heatmap-panel reveal" id="streak">
+        <div class="heatmap-head">
+          <div>
+            <h3>DSA streak heatmap</h3>
+            <p class="heatmap-sub" id="heatmapTotals">340 commits · 62 active days</p>
+          </div>
+          <a href="https://github.com/the-sparsh-shukla/DSA" target="_blank" rel="noopener">DSA repo ↗</a>
+        </div>
+        <div class="heatmap-scroll">
+          <div class="heatmap-grid" id="heatmapGrid" role="group" aria-label="Commits per day in the DSA repository, January to December 2026"></div>
+        </div>
+        <div class="heatmap-foot">
+          <p id="heatmapDetail" class="heatmap-detail">Every square is a day in 2026 — hover, tap or tab to one for its commit count.</p>
+          <p class="heatmap-legend" aria-hidden="true">Less <span class="hm-cell lvl0"></span><span class="hm-cell lvl1"></span><span class="hm-cell lvl2"></span><span class="hm-cell lvl3"></span><span class="hm-cell lvl4"></span> More</p>
+        </div>
+        <p class="panel-note">Built from the DSA repo's real commit dates (GitHub API) — the same history behind the 340-commit stat above.</p>
+      </div>
     </div>
   </section>
 
@@ -176,6 +204,71 @@
     </div>
   </section>
 
+  <!-- ============ MY JOURNEY ROADMAP ============ -->
+  <section class="section roadmap-section" id="roadmap" aria-labelledby="roadmapHeading">
+    <div class="wrap">
+      <h2 id="roadmapHeading" class="section-title reveal">My journey <span class="section-sub">the road so far — keep scrolling, the line lights up as you go</span></h2>
+      <div class="roadmap">
+        <div class="roadmap-track" aria-hidden="true"><div class="roadmap-fill" id="roadmapFill"></div></div>
+
+        <div class="roadmap-item reveal">
+          <span class="roadmap-node" aria-hidden="true"></span>
+          <div class="roadmap-card">
+            <p class="roadmap-date">The base</p>
+            <h3>B.Tech CSE · 2nd year</h3>
+            <p>At the <strong>Institute of Engineering &amp; Technology</strong>, learning by building: course ideas turned into small projects I can actually run, test, and break on purpose.</p>
+          </div>
+        </div>
+
+        <div class="roadmap-item reveal">
+          <span class="roadmap-node" aria-hidden="true"></span>
+          <div class="roadmap-card">
+            <p class="roadmap-date">9 Dec 2026</p>
+            <h3>The daily streak begins</h3>
+            <p>Hit my 150th LeetCode solve and made it a habit: one new problem in Java every day, pushed the same day as exactly one commit in my <a href="https://github.com/the-sparsh-shukla/DSA" target="_blank" rel="noopener">DSA repo ↗</a>.</p>
+          </div>
+        </div>
+
+        <div class="roadmap-item reveal">
+          <span class="roadmap-node" aria-hidden="true"></span>
+          <div class="roadmap-card">
+            <p class="roadmap-date">16 Dec 2026</p>
+            <h3>Two machines ship in a day</h3>
+            <p><a href="https://github.com/the-sparsh-shukla/tiny-computer-java" target="_blank" rel="noopener">Tiny Computer in Java ↗</a> — a two-pass assembler, CPU emulator and debugger, 33 checks green — and <a href="https://github.com/the-sparsh-shukla/studyloop" target="_blank" rel="noopener">StudyLoop ↗</a>, my SM-2 spaced-repetition planner with 38 tests.</p>
+          </div>
+        </div>
+
+        <div class="roadmap-item reveal">
+          <span class="roadmap-node" aria-hidden="true"></span>
+          <div class="roadmap-card">
+            <p class="roadmap-date">17 Dec 2026</p>
+            <h3>200 solved, 340 commits deep</h3>
+            <p>The streak reaches <strong>200 LeetCode solved</strong> (145 Easy · 54 Medium · 1 Hard) — and the DSA repo passes <strong>340 commits</strong>, one per question. The heatmap in Stats is drawn from that exact history.</p>
+          </div>
+        </div>
+
+        <div class="roadmap-item reveal">
+          <span class="roadmap-node" aria-hidden="true"></span>
+          <div class="roadmap-card">
+            <p class="roadmap-date">18 Dec 2026</p>
+            <h3>The debugger + this site</h3>
+            <p>Tiny Computer gains its interactive <code>--debug</code> step-through debugger, and this portfolio goes live — now with a playable Tiny Computer playground further down. <strong>27 public repos</strong> and counting: dev-toolkit, DSV lab, ML experiments, open source in public.</p>
+          </div>
+        </div>
+
+        <div class="roadmap-item roadmap-goal reveal">
+          <span class="roadmap-node" aria-hidden="true"></span>
+          <div class="roadmap-card">
+            <p class="roadmap-date">Next stops · goals, not claims</p>
+            <h3>Where the line goes next</h3>
+            <p>Interview-ready DSA depth, more open-source contributions, and going deeper on ML — one shipped thing at a time, same as always.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
   <!-- ============ PROJECTS ============ -->
   <section class="section" id="projects" aria-labelledby="projectsHeading">
     <div class="wrap">
@@ -199,6 +292,7 @@
           <ul class="tag-list"><li>Java 17+</li><li>Assembler</li><li>CPU emulator</li><li>Debugger</li></ul>
           <p class="project-metric">33 checks passing · CI green on Java 17 &amp; 21 · 5 runnable examples</p>
           <div class="project-links">
+            <button type="button" class="details-btn" data-project="tiny-computer">Details +</button>
             <a href="https://the-sparsh-shukla.github.io/tiny-computer-java/" target="_blank" rel="noopener">Live demo ↗</a>
             <a href="https://github.com/the-sparsh-shukla/tiny-computer-java" target="_blank" rel="noopener">Source code ↗</a>
           </div>
@@ -214,6 +308,7 @@
           <ul class="tag-list"><li>Java</li><li>LeetCode</li><li>Algorithms</li><li>Daily streak</li></ul>
           <p class="project-metric">200 solved · 145 Easy / 54 Medium / 1 Hard · 1 question = 1 commit</p>
           <div class="project-links">
+            <button type="button" class="details-btn" data-project="dsa">Details +</button>
             <a href="https://github.com/the-sparsh-shukla/DSA" target="_blank" rel="noopener">Browse solutions ↗</a>
             <a href="https://leetcode.com/u/sparsh-shukla" target="_blank" rel="noopener">LeetCode profile ↗</a>
           </div>
@@ -229,6 +324,7 @@
           <ul class="tag-list"><li>Python</li><li>CLI</li><li>SM-2</li><li>Zero dependencies</li></ul>
           <p class="project-metric">38 tests passing · CI on Python 3.10–3.13</p>
           <div class="project-links">
+            <button type="button" class="details-btn" data-project="studyloop">Details +</button>
             <a href="https://github.com/the-sparsh-shukla/studyloop" target="_blank" rel="noopener">See it on GitHub ↗</a>
           </div>
         </article>
@@ -242,6 +338,7 @@
           <ul class="tag-list"><li>Python</li><li>CLI utilities</li><li>25 tools</li><li>Stdlib only</li></ul>
           <p class="project-metric">6 categories · data, security, files, docs, text &amp; examples</p>
           <div class="project-links">
+            <button type="button" class="details-btn" data-project="dev-toolkit">Details +</button>
             <a href="https://github.com/the-sparsh-shukla/dev-toolkit" target="_blank" rel="noopener">Grab a tool ↗</a>
           </div>
         </article>
@@ -255,6 +352,7 @@
           <ul class="tag-list"><li>Python</li><li>Pandas</li><li>NumPy</li><li>scikit-learn</li></ul>
           <p class="project-metric">11 experiments · Jupyter notebooks · end-to-end workflow</p>
           <div class="project-links">
+            <button type="button" class="details-btn" data-project="dsv-project">Details +</button>
             <a href="https://github.com/the-sparsh-shukla/DSV-PROJECT" target="_blank" rel="noopener">Explore the lab ↗</a>
           </div>
         </article>
@@ -268,11 +366,76 @@
           <ul class="tag-list"><li>Machine learning</li><li>Logistic Regression</li><li>Python</li><li>scikit-learn</li></ul>
           <p class="project-metric">80% accuracy · 0.83 ROC-AUC · 500 students · 8 signals</p>
           <div class="project-links">
+            <button type="button" class="details-btn" data-project="student-performance-predictor">Details +</button>
             <a href="https://github.com/the-sparsh-shukla/Student-Performance-Predictor" target="_blank" rel="noopener">See the model ↗</a>
           </div>
         </article>
       </div>
       <p class="projects-more reveal">…and 20+ more experiments on <a href="https://github.com/the-sparsh-shukla?tab=repositories" target="_blank" rel="noopener">GitHub ↗</a> — web scrapers, a resume parser, translators and everything in between.</p>
+    </div>
+  </section>
+
+  <!-- ============ PLAYGROUND ============ -->
+  <section class="section playground-section" id="playground" aria-labelledby="playgroundHeading">
+    <div class="wrap">
+      <h2 id="playgroundHeading" class="section-title reveal">Tiny Computer playground <span class="section-sub">a JavaScript port of the assembler + CPU from my Java repo — it really runs, right here. Step it, breakpoint it, break it.</span></h2>
+      <div class="playground-grid">
+        <div class="playground-editor reveal">
+          <div class="tc-example-row" role="group" aria-label="Load example program">
+            <button type="button" class="tc-example-btn" data-tc-example="hello" aria-pressed="true">Hello</button>
+            <button type="button" class="tc-example-btn" data-tc-example="countdown" aria-pressed="false">Countdown · debugger</button>
+            <button type="button" class="tc-example-btn" data-tc-example="factorial" aria-pressed="false">Factorial</button>
+            <button type="button" class="tc-example-btn" data-tc-example="fizzbuzz" aria-pressed="false">FizzBuzz</button>
+            <button type="button" class="tc-example-btn" data-tc-example="suminput" aria-pressed="false">Sum Input</button>
+          </div>
+          <label class="tc-label" for="tcEditor">Program (.tc) — edit me</label>
+          <textarea id="tcEditor" class="tc-editor" rows="15" spellcheck="false" aria-describedby="tcHint">; Print "Hello!" from data memory.
+LOAD B, message
+
+print_loop:
+    LOAD A, [B]
+    CMP A, 0
+    JZ done
+    OUT A
+    INC B
+    JMP print_loop
+
+done:
+    HLT
+
+message: DB 72, 101, 108, 108, 111, 33, 10, 0</textarea>
+          <div class="tc-controls">
+            <button type="button" id="tcRun" class="btn btn-primary tc-btn">▶ Run</button>
+            <button type="button" id="tcStep" class="btn btn-ghost tc-btn">Step →</button>
+            <button type="button" id="tcContinue" class="btn btn-ghost tc-btn">Continue ⏵</button>
+            <button type="button" id="tcReset" class="btn btn-ghost tc-btn">Reset</button>
+          </div>
+          <label class="tc-label" for="tcInput">Input tokens (for IN)</label>
+          <input id="tcInput" class="tc-input" type="text" value="4 8 15 0" autocomplete="off">
+          <p class="tc-hint" id="tcHint">Debugger tips: click an instruction in the listing to toggle a breakpoint, then press Continue. The Countdown preset puts a breakpoint at <code>loop</code> — watch <code>[200]</code> change as you step. Same <code>.tc</code> programs as the <a href="https://github.com/the-sparsh-shukla/tiny-computer-java" target="_blank" rel="noopener">Java repo ↗</a>.</p>
+        </div>
+        <div class="playground-side">
+          <div class="tc-panel reveal">
+            <h3>Listing <span class="tc-panel-sub">click a row = breakpoint</span></h3>
+            <ol id="tcListing" class="tc-listing" aria-label="Assembled instructions"></ol>
+          </div>
+          <div class="tc-panel reveal">
+            <h3>Machine state</h3>
+            <p id="tcStatus" class="tc-status" role="status">Assemble a program to begin.</p>
+            <p id="tcRegs" class="tc-regs">A=0 B=0 C=0 D=0 · PC=0 SP=256 · Z=0 N=0</p>
+            <div class="tc-mem-row">
+              <label for="tcMemAddr">Mem at</label>
+              <input id="tcMemAddr" class="tc-mem-addr" type="number" value="200" min="0">
+              <span id="tcMemVal" class="tc-mem-val">[200] = 0</span>
+              <span id="tcStack" class="tc-stack">stack: empty</span>
+            </div>
+          </div>
+          <div class="tc-panel reveal">
+            <h3>Output</h3>
+            <pre id="tcOutput" class="tc-output" aria-live="polite">(nothing yet — press Run)</pre>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -339,6 +502,11 @@
           <span class="connect-note">Projects, certificates and updates</span>
         </a>
       </div>
+      <div class="connect-actions reveal">
+        <button type="button" class="btn btn-ghost" id="copyLinkBtn">🔗 Copy link</button>
+        <button type="button" class="btn btn-ghost" id="printBtn">🖨 Print résumé</button>
+        <p class="connect-actions-note">Tip: press <kbd>Ctrl/⌘ K</kbd> to jump anywhere — or try the Konami code ↑↑↓↓←→←→BA for a skyline party.</p>
+      </div>
     </div>
   </section>
 </main>
@@ -350,6 +518,28 @@
     <a href="#top" class="to-top">Back to top ↑</a>
   </div>
 </footer>
+
+<div class="modal-backdrop" id="projectModal" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button type="button" class="modal-close" id="modalClose" aria-label="Close details">×</button>
+    <p class="modal-path" id="modalPath"></p>
+    <h3 id="modalTitle"></h3>
+    <p id="modalDesc"></p>
+    <ul class="modal-metrics" id="modalMetrics"></ul>
+    <div class="modal-links" id="modalLinks"></div>
+  </div>
+</div>
+
+<div class="palette-backdrop" id="palette" hidden>
+  <div class="palette-panel" role="dialog" aria-modal="true" aria-label="Jump to a section, project, link or action">
+    <label class="palette-label" for="paletteInput">Jump to… <span class="palette-kbd">Ctrl/⌘ K</span></label>
+    <input id="paletteInput" class="palette-input" type="text" placeholder="Sections, projects, links, actions…" autocomplete="off">
+    <ul id="paletteList" class="palette-list"></ul>
+    <p class="palette-hint">↑↓ navigate · ↵ open · esc close</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/script.js" defer></script>
 </body>

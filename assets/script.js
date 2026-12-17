@@ -188,7 +188,7 @@
 
   /* ---------- active nav link on scroll ---------- */
   var navLinks = document.querySelectorAll('.site-nav a[href^="#"]');
-  var sections = ["about", "projects", "skills", "stats", "connect"]
+  var sections = ["about", "roadmap", "projects", "playground", "skills", "stats", "connect"]
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
   if ("IntersectionObserver" in window && sections.length) {
@@ -208,7 +208,7 @@
   var canvas = document.getElementById("skyline");
   if (canvas) {
     var ctx = canvas.getContext("2d");
-    var buildings = [], stars = [], meteors = [], skyParallax = { x: 0, target: 0 }, meteorNext = 0, W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var buildings = [], stars = [], meteors = [], skyParallax = { x: 0, target: 0 }, meteorNext = 0, skyPartyUntil = 0, confetti = [], W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
     function buildSkyline() {
       var rect = canvas.getBoundingClientRect();
       W = Math.max(rect.width, 300); H = rect.height || 150;
@@ -246,48 +246,74 @@
     }
     function drawSkyline(t) {
       ctx.clearRect(0, 0, W, H);
-      // stars
-      stars.forEach(function (s) {
-        var a = prefersReduced ? 0.7 : 0.35 + 0.35 * (0.5 + 0.5 * Math.sin(t / 900 + s.p));
-        ctx.globalAlpha = a;
-        ctx.fillStyle = "#bcd7ff";
-        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
-      });
-      ctx.globalAlpha = 1;
-      // moon
-      ctx.fillStyle = "#e8f2ff";
-      ctx.beginPath(); ctx.arc(W * 0.86, H * 0.22, 11, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#060a13";
-      ctx.beginPath(); ctx.arc(W * 0.86 + 7, H * 0.22 - 3, 9, 0, Math.PI * 2); ctx.fill();
-      // shooting stars
-      if (!prefersReduced) {
-        if (t > meteorNext && meteors.length < 2) {
-          meteors.push({ x: W * (0.3 + Math.random() * 0.55), y: H * 0.08 + Math.random() * H * 0.18, vx: -(2.2 + Math.random() * 1.8), vy: 1.1 + Math.random() * 0.7, life: 1 });
-          meteorNext = t + 3500 + Math.random() * 4500;
+      var isDay = document.body.classList.contains("day-sky");
+      var party = t < skyPartyUntil;
+      if (isDay) {
+        var skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+        skyGrad.addColorStop(0, "#38bdf8");
+        skyGrad.addColorStop(0.65, "#7dd3fc");
+        skyGrad.addColorStop(1, "#e0f2fe");
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "rgba(253,224,71,0.35)";
+        ctx.beginPath(); ctx.arc(W * 0.84, H * 0.24, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath(); ctx.arc(W * 0.84, H * 0.24, 12, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,0.85)";
+        for (var ci = 0; ci < 4; ci++) {
+          var span = W + 180;
+          var cx = (((ci * W * 0.27 + (prefersReduced ? 0 : t * 0.008 * (ci + 1))) % span) + span) % span - 90;
+          var cy = H * (0.14 + ci * 0.07);
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, 34 + ci * 6, 9, 0, 0, Math.PI * 2);
+          ctx.ellipse(cx + 22, cy + 3, 24, 7, 0, 0, Math.PI * 2);
+          ctx.fill();
         }
-        meteors = meteors.filter(function (m) { return m.life > 0; });
-        meteors.forEach(function (m) {
-          m.x += m.vx; m.y += m.vy; m.life -= 0.012;
-          ctx.save();
-          ctx.globalAlpha = Math.max(m.life, 0) * 0.9;
-          var grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 14, m.y - m.vy * 14);
-          grad.addColorStop(0, "#ffffff");
-          grad.addColorStop(1, "rgba(125,211,252,0)");
-          ctx.strokeStyle = grad; ctx.lineWidth = 2; ctx.lineCap = "round";
-          ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * 14, m.y - m.vy * 14); ctx.stroke();
-          ctx.restore();
+      } else {
+        stars.forEach(function (s) {
+          var a = prefersReduced ? 0.7 : 0.35 + 0.35 * (0.5 + 0.5 * Math.sin(t / 900 + s.p));
+          ctx.globalAlpha = a;
+          ctx.fillStyle = "#bcd7ff";
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
         });
         ctx.globalAlpha = 1;
+        ctx.fillStyle = "#e8f2ff";
+        ctx.beginPath(); ctx.arc(W * 0.86, H * 0.22, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#060a13";
+        ctx.beginPath(); ctx.arc(W * 0.86 + 7, H * 0.22 - 3, 9, 0, Math.PI * 2); ctx.fill();
+        if (!prefersReduced) {
+          if (t > meteorNext && meteors.length < 2) {
+            meteors.push({ x: W * (0.3 + Math.random() * 0.55), y: H * 0.08 + Math.random() * H * 0.18, vx: -(2.2 + Math.random() * 1.8), vy: 1.1 + Math.random() * 0.7, life: 1 });
+            meteorNext = t + 3500 + Math.random() * 4500;
+          }
+          meteors = meteors.filter(function (m) { return m.life > 0; });
+          meteors.forEach(function (m) {
+            m.x += m.vx; m.y += m.vy; m.life -= 0.012;
+            ctx.save();
+            ctx.globalAlpha = Math.max(m.life, 0) * 0.9;
+            var grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 14, m.y - m.vy * 14);
+            grad.addColorStop(0, "#ffffff");
+            grad.addColorStop(1, "rgba(125,211,252,0)");
+            ctx.strokeStyle = grad; ctx.lineWidth = 2; ctx.lineCap = "round";
+            ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * 14, m.y - m.vy * 14); ctx.stroke();
+            ctx.restore();
+          });
+          ctx.globalAlpha = 1;
+        }
       }
-      // skyline silhouette, back row then front row (mouse parallax by depth)
       buildings.forEach(function (b, idx) {
         var y = H - b.h;
         var bx = b.x + skyParallax.x * (b.depth || 0.7) * 10;
-        ctx.fillStyle = idx % 2 ? "#0a1322" : "#0d1830";
+        ctx.fillStyle = isDay ? (idx % 2 ? "#3b4a63" : "#2c3a52") : (idx % 2 ? "#0a1322" : "#0d1830");
         ctx.fillRect(bx, y, b.w, b.h);
-        if (idx % 5 === 0) ctx.fillRect(bx + b.w * 0.35, y - 7, 3, 7); // antenna
+        if (idx % 5 === 0) ctx.fillRect(bx + b.w * 0.35, y - 7, 3, 7);
         b.wins.forEach(function (win) {
-          var lit = prefersReduced ? true : (0.5 + 0.5 * Math.sin(t / 1600 + win.p)) > 0.18;
+          if (isDay && !party) {
+            ctx.fillStyle = "rgba(186,230,253,0.45)";
+            ctx.fillRect(bx + 4 + win.cx * 11, y + 5 + win.ry * 13, 5, 7);
+            return;
+          }
+          var lit = party || (prefersReduced ? true : (0.5 + 0.5 * Math.sin(t / 1600 + win.p)) > 0.18);
           if (!lit) return;
           ctx.fillStyle = win.warm ? "#ffd166" : "#7dd3fc";
           ctx.globalAlpha = 0.92;
@@ -295,9 +321,21 @@
           ctx.globalAlpha = 1;
         });
       });
-      // ground line
-      ctx.fillStyle = "#0d1830";
+      ctx.fillStyle = isDay ? "#22314d" : "#0d1830";
       ctx.fillRect(0, H - 3, W, 3);
+      if (confetti.length) {
+        confetti = confetti.filter(function (p) { return p.life > 0 && p.y < H + 40; });
+        confetti.forEach(function (p) {
+          if (!prefersReduced) { p.x += p.vx; p.y += p.vy; p.vy += 0.02; p.rot += p.vr; p.life -= 0.004; }
+          ctx.save();
+          ctx.globalAlpha = Math.max(Math.min(p.life, 1), 0);
+          ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+          ctx.restore();
+        });
+        ctx.globalAlpha = 1;
+      }
     }
     var rafId = null, skyRunning = false, skyVisible = true;
     function startSkyline() {
@@ -326,6 +364,18 @@
     }
     buildSkyline();
     startSkyline();
+    window.__redrawSkyline = function () { drawSkyline(performance.now()); };
+    window.__skyParty = function () {
+      skyPartyUntil = performance.now() + 4500;
+      if (!prefersReduced) {
+        var colors = ["#22d3ee", "#a3e635", "#ffa116", "#fb7185"];
+        for (var i = 0; i < 90; i++) {
+          confetti.push({ x: W / 2 + (Math.random() - 0.5) * W * 0.6, y: -20 - Math.random() * H * 0.5, vx: (Math.random() - 0.5) * 2.4, vy: 1 + Math.random() * 2.2, s: 4 + Math.random() * 5, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.25, c: colors[i % 4], life: 1 });
+        }
+        startSkyline();
+      }
+      drawSkyline(performance.now());
+    };
     var resizeTimer = null;
     window.addEventListener("resize", function () {
       clearTimeout(resizeTimer);
@@ -484,5 +534,906 @@
       requestAnimationFrame(glowLoop);
     })();
   }
+
+
+  /* ============ crazy layer: Tiny Computer playground engine (JS port of the Java assembler/CPU) ============ */
+  var TC_REGS = { A: 0, B: 1, C: 2, D: 3 };
+  var TC_OPS = {};
+  ["LOAD","STORE","ADD","SUB","MUL","DIV","MOD","AND","OR","XOR","INC","DEC","CMP","JMP","JZ","JNZ","JLT","JLE","JGT","JGE","PUSH","POP","CALL","RET","OUT","PRINT","IN","NOP","HLT"].forEach(function (o) { TC_OPS[o] = true; });
+
+  function tcStripComment(line) {
+    var inChar = false;
+    for (var i = 0; i < line.length; i++) {
+      var ch = line.charAt(i);
+      if (ch === "'" && (i === 0 || line.charAt(i - 1) !== "\\")) inChar = !inChar;
+      if (!inChar && ch === ";") return line.substring(0, i);
+    }
+    return line;
+  }
+
+  function tcSplitOperands(text) {
+    var result = [], current = "", inChar = false, depth = 0;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      if (ch === "'" && (i === 0 || text.charAt(i - 1) !== "\\")) inChar = !inChar;
+      if (!inChar && ch === "[") depth++;
+      else if (!inChar && ch === "]" && depth > 0) depth--;
+      if (!inChar && depth === 0 && ch === ",") { result.push(current.trim()); current = ""; }
+      else current += ch;
+    }
+    if (current.trim() !== "") result.push(current.trim());
+    return result;
+  }
+
+  function tcParseImmediate(token, lineNo) {
+    var v = String(token).trim();
+    if (v.length >= 3 && v.charAt(0) === "'" && v.charAt(v.length - 1) === "'") {
+      var inside = v.substring(1, v.length - 1);
+      if (inside === "\\n") return 10;
+      if (inside === "\\t") return 9;
+      if (inside === "\\r") return 13;
+      if (inside === "\\\\") return 92;
+      if (inside === "\\'") return 39;
+      if (inside.length !== 1) throw new Error("line " + lineNo + ": character literal must contain one character: " + token);
+      return inside.charCodeAt(0);
+    }
+    var neg = false, s = v;
+    if (s.charAt(0) === "-" || s.charAt(0) === "+") { neg = s.charAt(0) === "-"; s = s.substring(1); }
+    var n;
+    if (/^0[xX][0-9a-fA-F]+$/.test(s)) n = parseInt(s.substring(2), 16);
+    else if (s.length > 1 && /^0[0-7]+$/.test(s)) n = parseInt(s, 8);
+    else if (/^[0-9]+$/.test(s)) n = parseInt(s, 10);
+    else throw new Error("line " + lineNo + ": invalid number: " + token);
+    return (neg ? -n : n) | 0;
+  }
+
+  function tcParseOperand(token, dataLabels, lineNo) {
+    var v = String(token).trim();
+    if (/^[A-Da-d]$/.test(v)) return { kind: "reg", reg: TC_REGS[v.toUpperCase()] };
+    if (v.charAt(0) === "[" && v.charAt(v.length - 1) === "]") {
+      var inside = v.substring(1, v.length - 1).trim();
+      if (/^[A-Da-d]$/.test(inside)) return { kind: "ind", reg: TC_REGS[inside.toUpperCase()] };
+      if (Object.prototype.hasOwnProperty.call(dataLabels, inside)) return { kind: "mem", value: dataLabels[inside] };
+      return { kind: "mem", value: tcParseImmediate(inside, lineNo) };
+    }
+    if (Object.prototype.hasOwnProperty.call(dataLabels, v)) return { kind: "imm", value: dataLabels[v] | 0 };
+    return { kind: "imm", value: tcParseImmediate(v, lineNo) };
+  }
+
+  function tcAssembleLine(ln, dataLabels, instrLabels) {
+    var text = ln.text;
+    var sp = text.search(/\s/);
+    var opText = sp < 0 ? text : text.substring(0, sp);
+    var rest = sp < 0 ? "" : text.substring(sp).trim();
+    var op = opText.toUpperCase();
+    if (op === "MOV") op = "LOAD";
+    if (!TC_OPS[op]) throw new Error("line " + ln.line + ": unknown opcode: " + opText);
+    var ops = rest ? tcSplitOperands(rest) : [];
+    function need(n) { if (ops.length !== n) throw new Error("line " + ln.line + ": expected " + n + " operand(s) but found " + ops.length); }
+    function regOp(tok) {
+      var o = tcParseOperand(tok, dataLabels, ln.line);
+      if (o.kind !== "reg") throw new Error("line " + ln.line + ": expected a register (A, B, C or D): " + tok);
+      return o;
+    }
+    function anyOp(tok) { return tcParseOperand(tok, dataLabels, ln.line); }
+    var ins = { op: op, a: null, b: null, target: 0, source: text, line: ln.line };
+    if (op === "LOAD") { need(2); ins.a = regOp(ops[0]); ins.b = anyOp(ops[1]); }
+    else if (op === "STORE") {
+      need(2);
+      var dest = anyOp(ops[0]), srco = anyOp(ops[1]);
+      var destIsMem = dest.kind === "mem" || dest.kind === "ind";
+      var srcIsMem = srco.kind === "mem" || srco.kind === "ind";
+      if (dest.kind === "reg" && srcIsMem) { ins.a = srco; ins.b = dest; }
+      else if (destIsMem && srco.kind === "reg") { ins.a = dest; ins.b = srco; }
+      else throw new Error("line " + ln.line + ": STORE syntax is STORE [address], register");
+    }
+    else if (["ADD","SUB","MUL","DIV","MOD","AND","OR","XOR","CMP"].indexOf(op) >= 0) { need(2); ins.a = regOp(ops[0]); ins.b = anyOp(ops[1]); }
+    else if (["INC","DEC","POP","IN"].indexOf(op) >= 0) { need(1); ins.a = regOp(ops[0]); }
+    else if (["PUSH","OUT","PRINT"].indexOf(op) >= 0) { need(1); ins.a = anyOp(ops[0]); }
+    else if (["JMP","JZ","JNZ","JLT","JLE","JGT","JGE","CALL"].indexOf(op) >= 0) {
+      need(1);
+      var t = ops[0].trim();
+      if (Object.prototype.hasOwnProperty.call(instrLabels, t)) ins.target = instrLabels[t];
+      else ins.target = tcParseImmediate(t, ln.line);
+    }
+    else need(0);
+    return ins;
+  }
+
+  function tcAssemble(source) {
+    var rawLines = String(source).split(/\r\n|\r|\n/);
+    var instrLabels = {}, dataLabels = {}, memoryImage = {}, lines = [];
+    var nextInstr = 0, nextData = 0, memorySize = 4096;
+    for (var i = 0; i < rawLines.length; i++) {
+      var lineNo = i + 1;
+      var line = tcStripComment(rawLines[i]).trim();
+      if (!line) continue;
+      var label = null;
+      var m = line.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*:\s*(.*)$/);
+      if (m) { label = m[1]; line = m[2].trim(); }
+      if (!line) { if (label) instrLabels[label] = nextInstr; continue; }
+      if (/^MEMORY\s+/i.test(line)) {
+        if (label) throw new Error("line " + lineNo + ": MEMORY cannot have a label");
+        memorySize = tcParseImmediate(line.replace(/^MEMORY\s+/i, ""), lineNo);
+        if (memorySize <= 0) throw new Error("line " + lineNo + ": MEMORY size must be positive");
+        continue;
+      }
+      if (/^DB(\s|$)/i.test(line)) {
+        if (label) dataLabels[label] = nextData;
+        var vals = line.substring(2).trim();
+        if (!vals) throw new Error("line " + lineNo + ": DB needs at least one value");
+        tcSplitOperands(vals).forEach(function (tok) { memoryImage[nextData++] = tcParseImmediate(tok, lineNo); });
+        continue;
+      }
+      if (label) instrLabels[label] = nextInstr;
+      lines.push({ line: lineNo, text: line });
+      nextInstr++;
+    }
+    var instructions = lines.map(function (ln) { return tcAssembleLine(ln, dataLabels, instrLabels); });
+    return { instructions: instructions, memoryImage: memoryImage, instrLabels: instrLabels, dataLabels: dataLabels, memorySize: memorySize };
+  }
+
+  function tcCreateMachine(program, inputs) {
+    var mem = new Int32Array(program.memorySize);
+    Object.keys(program.memoryImage).forEach(function (k) { mem[+k] = program.memoryImage[k] | 0; });
+    return { program: program, regs: [0, 0, 0, 0], mem: mem, stack: new Int32Array(256), sp: 256, pc: 0, steps: 0, halted: false, z: false, n: false, c: false, output: "", inputs: (inputs || []).slice(), inputIdx: 0 };
+  }
+  function tcFailure(ins, msg) { return new Error(msg + " (line " + ins.line + ": " + ins.source + ")"); }
+  function tcCheckAddr(m, addr, ins) { if (addr < 0 || addr >= m.mem.length) throw tcFailure(ins, "memory address out of range: " + addr); }
+  function tcResolve(m, o, ins) {
+    if (!o) throw tcFailure(ins, "missing operand");
+    if (o.kind === "imm") return o.value | 0;
+    if (o.kind === "reg") return m.regs[o.reg] | 0;
+    if (o.kind === "mem") { tcCheckAddr(m, o.value, ins); return m.mem[o.value]; }
+    var addr = m.regs[o.reg] | 0; tcCheckAddr(m, addr, ins); return m.mem[addr];
+  }
+  function tcArith(m, regIdx, value) { var v = value | 0; m.regs[regIdx] = v; m.z = v === 0; m.n = v < 0; m.c = false; }
+  function tcPush(m, v, ins) { if (m.sp <= 0) throw tcFailure(ins, "stack overflow"); m.stack[--m.sp] = v | 0; }
+  function tcPop(m, ins) { if (m.sp >= 256) throw tcFailure(ins, "stack underflow"); return m.stack[m.sp++]; }
+
+  function tcStep(m) {
+    if (m.halted) return;
+    var program = m.program.instructions;
+    if (m.pc < 0 || m.pc >= program.length) throw new Error("program counter went out of range: " + m.pc);
+    var ins = program[m.pc];
+    m.steps++; m.pc++;
+    var op = ins.op, r;
+    if (op === "LOAD") { m.regs[ins.a.reg] = tcResolve(m, ins.b, ins); }
+    else if (op === "STORE") {
+      var addr = ins.a.kind === "mem" ? ins.a.value : (m.regs[ins.a.reg] | 0);
+      tcCheckAddr(m, addr, ins);
+      m.mem[addr] = tcResolve(m, ins.b, ins) | 0;
+    }
+    else if (op === "ADD") tcArith(m, ins.a.reg, m.regs[ins.a.reg] + tcResolve(m, ins.b, ins));
+    else if (op === "SUB") tcArith(m, ins.a.reg, m.regs[ins.a.reg] - tcResolve(m, ins.b, ins));
+    else if (op === "MUL") tcArith(m, ins.a.reg, m.regs[ins.a.reg] * tcResolve(m, ins.b, ins));
+    else if (op === "DIV") { r = tcResolve(m, ins.b, ins); if (r === 0) throw tcFailure(ins, "division by zero"); tcArith(m, ins.a.reg, Math.trunc(m.regs[ins.a.reg] / r)); }
+    else if (op === "MOD") { r = tcResolve(m, ins.b, ins); if (r === 0) throw tcFailure(ins, "modulo by zero"); tcArith(m, ins.a.reg, m.regs[ins.a.reg] % r); }
+    else if (op === "AND") tcArith(m, ins.a.reg, m.regs[ins.a.reg] & tcResolve(m, ins.b, ins));
+    else if (op === "OR") tcArith(m, ins.a.reg, m.regs[ins.a.reg] | tcResolve(m, ins.b, ins));
+    else if (op === "XOR") tcArith(m, ins.a.reg, m.regs[ins.a.reg] ^ tcResolve(m, ins.b, ins));
+    else if (op === "INC") tcArith(m, ins.a.reg, m.regs[ins.a.reg] + 1);
+    else if (op === "DEC") tcArith(m, ins.a.reg, m.regs[ins.a.reg] - 1);
+    else if (op === "CMP") { var l = tcResolve(m, ins.a, ins), rv = tcResolve(m, ins.b, ins); m.z = l === rv; m.n = l < rv; m.c = l < rv; }
+    else if (op === "JMP") m.pc = ins.target;
+    else if (op === "JZ") { if (m.z) m.pc = ins.target; }
+    else if (op === "JNZ") { if (!m.z) m.pc = ins.target; }
+    else if (op === "JLT") { if (m.n) m.pc = ins.target; }
+    else if (op === "JLE") { if (m.n || m.z) m.pc = ins.target; }
+    else if (op === "JGT") { if (!m.n && !m.z) m.pc = ins.target; }
+    else if (op === "JGE") { if (!m.n) m.pc = ins.target; }
+    else if (op === "PUSH") tcPush(m, tcResolve(m, ins.a, ins), ins);
+    else if (op === "POP") m.regs[ins.a.reg] = tcPop(m, ins);
+    else if (op === "CALL") { tcPush(m, m.pc, ins); m.pc = ins.target; }
+    else if (op === "RET") m.pc = tcPop(m, ins);
+    else if (op === "OUT") m.output += String.fromCharCode(tcResolve(m, ins.a, ins) & 0xffff);
+    else if (op === "PRINT") m.output += String(tcResolve(m, ins.a, ins) | 0) + "\n";
+    else if (op === "IN") {
+      if (m.inputIdx >= m.inputs.length) throw tcFailure(ins, "input exhausted");
+      var tok = m.inputs[m.inputIdx++];
+      try { m.regs[ins.a.reg] = tcParseImmediate(tok, ins.line); }
+      catch (e) { throw tcFailure(ins, "invalid integer input: " + tok); }
+    }
+    else if (op === "HLT") m.halted = true;
+    // NOP: deliberately do nothing.
+  }
+
+  function tcRunSource(source, inputs, maxSteps) {
+    var program = tcAssemble(source);
+    var m = tcCreateMachine(program, inputs);
+    var limit = maxSteps || 1000000, guard = 0;
+    while (!m.halted) {
+      if (guard++ > limit) throw new Error("step limit exceeded");
+      tcStep(m);
+    }
+    return { output: m.output, steps: m.steps, machine: m, program: program };
+  }
+
+  var TinyComputerJS = { assemble: tcAssemble, createMachine: tcCreateMachine, step: tcStep, runSource: tcRunSource };
+  if (typeof window !== "undefined") window.TinyComputerPlayground = TinyComputerJS;
+
+  /* ---------- playground UI ---------- */
+  var TC_EXAMPLES = {
+    hello: ["; Print \"Hello!\" from data memory.", "LOAD B, message", "", "print_loop:", "    LOAD A, [B]", "    CMP A, 0", "    JZ done", "    OUT A", "    INC B", "    JMP print_loop", "", "done:", "    HLT", "", "message: DB 72, 101, 108, 108, 111, 33, 10, 0"].join("\n"),
+    countdown: ["; Countdown stored to memory[200] each iteration — made for the debugger.", "; Try: the breakpoint at 'loop' is preset — press Continue, then step.", "LOAD A, 5", "LOAD D, 200", "", "loop:", "    STORE [D], A", "    PRINT A", "    DEC A", "    CMP A, 0", "    JNZ loop", "HLT"].join("\n"),
+    factorial: ["; Recursive factorial. Input is in A; the result is returned in A.", "LOAD A, 8", "CALL factorial", "PRINT A", "HLT", "", "factorial:", "    CMP A, 1", "    JLE base", "    PUSH A", "    DEC A", "    CALL factorial", "    POP B", "    MUL A, B", "    RET", "", "base:", "    LOAD A, 1", "    RET"].join("\n"),
+    fizzbuzz: ["; FizzBuzz from 1 to 15. C is the counter; A and B are scratch registers.", "LOAD C, 1", "", "loop:", "    LOAD A, C", "    CMP A, 15", "    JGT done", "    LOAD A, C", "    MOD A, 15", "    CMP A, 0", "    JZ fizzbuzz", "    LOAD A, C", "    MOD A, 3", "    CMP A, 0", "    JZ fizz", "    LOAD A, C", "    MOD A, 5", "    CMP A, 0", "    JZ buzz", "    PRINT C", "    INC C", "    JMP loop", "", "fizzbuzz:", "    LOAD B, fizzbuzz_text", "    CALL print_text", "    PRINT C", "    INC C", "    JMP loop", "", "fizz:", "    LOAD B, fizz_text", "    CALL print_text", "    INC C", "    JMP loop", "", "buzz:", "    LOAD B, buzz_text", "    CALL print_text", "    INC C", "    JMP loop", "", "print_text:", "    LOAD A, [B]", "    CMP A, 0", "    JZ print_done", "    OUT A", "    INC B", "    JMP print_text", "print_done:", "    RET", "", "done:", "    HLT", "", "fizz_text: DB 70, 105, 122, 122, 10, 0", "buzz_text: DB 66, 117, 122, 122, 10, 0", "fizzbuzz_text: DB 70, 105, 122, 122, 66, 117, 122, 122, 32, 0"].join("\n"),
+    suminput: ["; Add integer tokens from standard input until 0 is entered.", "; Try it: input 4 8 15 0 (in the Input box) gives 27.", "LOAD B, 0", "", "loop:", "    IN A", "    CMP A, 0", "    JZ done", "    ADD B, A", "    JMP loop", "", "done:", "    PRINT B", "    HLT"].join("\n")
+  };
+
+  var pgEditor = document.getElementById("tcEditor");
+  var pgInput = document.getElementById("tcInput");
+  var pgListing = document.getElementById("tcListing");
+  var pgStatus = document.getElementById("tcStatus");
+  var pgRegs = document.getElementById("tcRegs");
+  var pgMemAddr = document.getElementById("tcMemAddr");
+  var pgMemVal = document.getElementById("tcMemVal");
+  var pgStack = document.getElementById("tcStack");
+  var pgOutput = document.getElementById("tcOutput");
+  var pg = { program: null, machine: null, breakpoints: {}, source: null, example: "hello" };
+
+  function pgTokens() {
+    if (!pgInput) return [];
+    return String(pgInput.value || "").split(/\s+/).filter(function (t) { return t !== ""; });
+  }
+  function pgSetStatus(msg, isError) {
+    if (!pgStatus) return;
+    pgStatus.textContent = msg;
+    pgStatus.classList.toggle("is-error", !!isError);
+  }
+  function pgLabelAt(pc) {
+    if (!pg.program) return "";
+    var found = "";
+    Object.keys(pg.program.instrLabels).forEach(function (k) { if (pg.program.instrLabels[k] === pc) found = k; });
+    return found;
+  }
+  function pgRenderListing() {
+    if (!pgListing) return;
+    pgListing.innerHTML = "";
+    if (!pg.program) return;
+    var m = pg.machine;
+    pg.program.instructions.forEach(function (ins, pc) {
+      var li = document.createElement("li");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tc-row" + (pg.breakpoints[pc] ? " has-bp" : "") + (m && !m.halted && m.pc === pc ? " is-current" : "");
+      btn.setAttribute("data-pc", String(pc));
+      btn.setAttribute("aria-label", "pc " + pc + ", line " + ins.line + ": " + ins.source + (pg.breakpoints[pc] ? " — breakpoint set, activate to remove" : " — activate to set breakpoint"));
+      var label = pgLabelAt(pc);
+      var marker = document.createElement("span"); marker.className = "tc-marker"; marker.textContent = (m && !m.halted && m.pc === pc) ? "=>" : "  ";
+      var pcel = document.createElement("span"); pcel.className = "tc-pc"; pcel.textContent = ("000" + pc).slice(-3);
+      var code = document.createElement("span"); code.className = "tc-code"; code.textContent = ins.source;
+      var meta = document.createElement("span"); meta.className = "tc-meta"; meta.textContent = (label ? label + " · " : "") + "L" + ins.line;
+      btn.appendChild(marker); btn.appendChild(pcel); btn.appendChild(code); btn.appendChild(meta);
+      li.appendChild(btn);
+      pgListing.appendChild(li);
+    });
+  }
+  function pgHighlightEditor() {
+    if (!pgEditor || !pg.program || !pg.machine || pg.machine.halted) return;
+    var ins = pg.program.instructions[pg.machine.pc];
+    if (!ins) return;
+    try {
+      var lines = pgEditor.value.split("\n");
+      var start = 0;
+      for (var i = 0; i < ins.line - 1 && i < lines.length; i++) start += lines[i].length + 1;
+      var end = start + (lines[ins.line - 1] || "").length;
+      pgEditor.setSelectionRange(start, end);
+    } catch (e) { /* selection API unavailable — listing still shows the current pc */ }
+  }
+  function pgUpdatePanels(reason, highlight) {
+    var m = pg.machine;
+    if (!m) return;
+    var ins = pg.program.instructions[m.pc];
+    var where = m.halted ? "halted" : (ins ? "pc " + m.pc + " · line " + ins.line + " · " + ins.source : "pc " + m.pc);
+    pgSetStatus((reason ? reason + " — " : "") + where + " · " + m.steps + " step(s)", false);
+    if (pgRegs) pgRegs.textContent = "A=" + m.regs[0] + " B=" + m.regs[1] + " C=" + m.regs[2] + " D=" + m.regs[3] + " · PC=" + m.pc + " SP=" + m.sp + " · Z=" + (m.z ? 1 : 0) + " N=" + (m.n ? 1 : 0);
+    if (pgMemAddr && pgMemVal) {
+      var addr = parseInt(pgMemAddr.value, 10);
+      if (isNaN(addr)) addr = 200;
+      pgMemVal.textContent = "[" + addr + "] = " + (addr >= 0 && addr < m.mem.length ? m.mem[addr] : "?");
+    }
+    if (pgStack) {
+      if (m.sp >= 256) pgStack.textContent = "stack: empty";
+      else {
+        var vals = [];
+        for (var i = m.sp; i < Math.min(256, m.sp + 4); i++) vals.push(m.stack[i]);
+        pgStack.textContent = "stack top: " + vals.join(", ");
+      }
+    }
+    if (pgOutput) pgOutput.textContent = m.output !== "" ? m.output : "(nothing yet — press Run, Step or Continue)";
+    pgRenderListing();
+    if (highlight) pgHighlightEditor();
+  }
+  function pgAssemble() {
+    if (!pgEditor) return false;
+    try {
+      pg.program = TinyComputerJS.assemble(pgEditor.value);
+      pg.machine = TinyComputerJS.createMachine(pg.program, pgTokens());
+      pg.source = pgEditor.value;
+    } catch (e) {
+      pg.program = null; pg.machine = null; pg.source = pgEditor.value;
+      pgRenderListing();
+      pgSetStatus("Assembly error: " + e.message, true);
+      if (pgOutput) pgOutput.textContent = "(assembly failed — fix the line above)";
+      return false;
+    }
+    pgUpdatePanels("Assembled — press Step, Continue or Run", false);
+    return true;
+  }
+  function pgEnsure() {
+    if (!pgEditor) return false;
+    if (!pg.program || !pg.machine || pg.source !== pgEditor.value) return pgAssemble();
+    return true;
+  }
+  function pgRunAll() {
+    if (!pgEditor || !pgAssemble()) return;
+    var m = pg.machine, guard = 0;
+    try {
+      while (!m.halted) {
+        if (guard++ > 1000000) throw new Error("step limit exceeded (1,000,000)");
+        TinyComputerJS.step(m);
+      }
+      pgUpdatePanels("Halted after " + m.steps + " step(s)", false);
+    } catch (e) {
+      pgUpdatePanels("Stopped: " + e.message, false);
+      pgSetStatus("Stopped: " + e.message, true);
+    }
+  }
+  function pgStepOnce() {
+    if (!pgEnsure()) return;
+    var m = pg.machine;
+    if (m.halted) { pgSetStatus("Already halted — press Reset or Run to start again.", false); return; }
+    try {
+      TinyComputerJS.step(m);
+      pgUpdatePanels(m.halted ? "Halted after " + m.steps + " step(s)" : "Stepped", true);
+    } catch (e) {
+      pgUpdatePanels("Stopped: " + e.message, false);
+      pgSetStatus("Stopped: " + e.message, true);
+    }
+  }
+  function pgContinue() {
+    if (!pgEnsure()) return;
+    var m = pg.machine;
+    if (m.halted) { pgSetStatus("Already halted — press Reset or Run to start again.", false); return; }
+    var skipFirst = !!pg.breakpoints[m.pc];
+    var guard = 0, first = true;
+    try {
+      while (!m.halted) {
+        if (pg.breakpoints[m.pc] && !(first && skipFirst)) {
+          pgUpdatePanels("Breakpoint hit", true);
+          return;
+        }
+        if (guard++ > 1000000) throw new Error("step limit exceeded (1,000,000)");
+        TinyComputerJS.step(m);
+        first = false;
+      }
+      pgUpdatePanels("Halted after " + m.steps + " step(s)", false);
+    } catch (e) {
+      pgUpdatePanels("Stopped: " + e.message, false);
+      pgSetStatus("Stopped: " + e.message, true);
+    }
+  }
+  function pgLoadExample(name) {
+    if (!pgEditor || !TC_EXAMPLES[name]) return;
+    pg.example = name;
+    pgEditor.value = TC_EXAMPLES[name];
+    pg.breakpoints = {};
+    document.querySelectorAll("[data-tc-example]").forEach(function (b) {
+      var active = b.getAttribute("data-tc-example") === name;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+    if (!pgAssemble()) return;
+    if (name === "countdown" && pg.program && Object.prototype.hasOwnProperty.call(pg.program.instrLabels, "loop")) {
+      var bpPc = pg.program.instrLabels.loop;
+      pg.breakpoints[bpPc] = true;
+      pgRenderListing();
+      pgSetStatus("Assembled — breakpoint preset at pc " + bpPc + " (line " + pg.program.instructions[bpPc].line + ", 'loop'). Press Continue, then Step through the countdown.", false);
+    }
+  }
+
+  if (pgEditor) {
+    var pgRunBtn = document.getElementById("tcRun");
+    var pgStepBtn = document.getElementById("tcStep");
+    var pgContinueBtn = document.getElementById("tcContinue");
+    var pgResetBtn = document.getElementById("tcReset");
+    if (pgRunBtn) pgRunBtn.addEventListener("click", pgRunAll);
+    if (pgStepBtn) pgStepBtn.addEventListener("click", pgStepOnce);
+    if (pgContinueBtn) pgContinueBtn.addEventListener("click", pgContinue);
+    if (pgResetBtn) pgResetBtn.addEventListener("click", function () {
+      pg.breakpoints = {};
+      pgAssemble();
+    });
+    if (pgInput) pgInput.addEventListener("change", function () { pg.source = null; });
+    if (pgMemAddr) pgMemAddr.addEventListener("change", function () { if (pg.machine) pgUpdatePanels("", false); });
+    document.querySelectorAll("[data-tc-example]").forEach(function (btn) {
+      btn.addEventListener("click", function () { pgLoadExample(btn.getAttribute("data-tc-example")); });
+    });
+    if (pgListing) pgListing.addEventListener("click", function (e) {
+      var row = e.target.closest ? e.target.closest("[data-pc]") : null;
+      if (!row || !pg.program) return;
+      var pc = parseInt(row.getAttribute("data-pc"), 10);
+      if (pg.breakpoints[pc]) {
+        delete pg.breakpoints[pc];
+        pgRenderListing();
+        pgSetStatus("Breakpoint removed at pc " + pc + " (line " + pg.program.instructions[pc].line + ").", false);
+      } else {
+        pg.breakpoints[pc] = true;
+        pgRenderListing();
+        pgSetStatus("Breakpoint set at pc " + pc + " (line " + pg.program.instructions[pc].line + "): " + pg.program.instructions[pc].source, false);
+      }
+    });
+    // initial state: assemble whatever is in the editor (the inline Hello program)
+    pgAssemble();
+    document.querySelectorAll("[data-tc-example]").forEach(function (b) {
+      var active = b.getAttribute("data-tc-example") === "hello";
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+  }
+
+  /* ============ crazy layer: toast, day sky, easter egg, magnetic buttons, cursor trail ============ */
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("is-show"); }, 3400);
+  }
+
+  function copyPageLink() {
+    var url = window.location.href;
+    function done() { showToast("Link copied — share it anywhere."); }
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = url;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand && document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) done(); else showToast(url);
+      } catch (e) { showToast(url); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, fallback);
+    } else fallback();
+  }
+
+  var skyToggleBtn = document.getElementById("skyToggle");
+  function applySkyTheme(day, save) {
+    document.body.classList.toggle("day-sky", day);
+    if (skyToggleBtn) {
+      skyToggleBtn.setAttribute("aria-pressed", String(day));
+      skyToggleBtn.textContent = day ? "☀ Day sky" : "🌙 Night sky";
+    }
+    var cap = document.getElementById("skylineCaption");
+    if (cap) cap.textContent = day ? "day skyline — same streak, better lighting (toggle for night)" : "night skyline — every lit window is a day I shipped something";
+    if (save !== false) { try { localStorage.setItem("sparsh-sky-theme", day ? "day" : "night"); } catch (e) {} }
+    if (window.__redrawSkyline) window.__redrawSkyline();
+  }
+  (function initSkyTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem("sparsh-sky-theme"); } catch (e) {}
+    applySkyTheme(saved === "day", false);
+  })();
+  if (skyToggleBtn) skyToggleBtn.addEventListener("click", function () {
+    applySkyTheme(!document.body.classList.contains("day-sky"), true);
+  });
+
+  /* Konami easter egg: ↑↑↓↓←→←→BA lights up the whole skyline */
+  (function konami() {
+    var seq = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
+    var pos = 0;
+    document.addEventListener("keydown", function (e) {
+      var tag = e.target && e.target.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      var key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      if (key === seq[pos]) {
+        pos++;
+        if (pos === seq.length) {
+          pos = 0;
+          if (window.__skyParty) window.__skyParty();
+          showToast("🎉 Konami code! The skyline is partying — every window lit. Nice one.");
+          window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+        }
+      } else {
+        pos = key === seq[0] ? 1 : 0;
+      }
+    });
+  })();
+
+  /* magnetic hero buttons (fine pointers only) */
+  if (finePointer && !prefersReduced && !isSmallScreen) {
+    document.querySelectorAll("[data-magnetic]").forEach(function (el) {
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        var dx = e.clientX - (r.left + r.width / 2);
+        var dy = e.clientY - (r.top + r.height / 2);
+        el.style.transform = "translate(" + (dx * 0.16).toFixed(1) + "px," + (dy * 0.22 - 2).toFixed(1) + "px)";
+      });
+      el.addEventListener("pointerleave", function () { el.style.transform = ""; });
+    });
+  }
+
+  /* cursor trail dots (in addition to the glow; fine pointers only) */
+  if (finePointer && !prefersReduced && !isSmallScreen) {
+    var trailColors = ["#22d3ee", "#a3e635", "#ffa116"];
+    var trailDots = [], trailTarget = { x: -100, y: -100 }, trailActive = false;
+    for (var ti2 = 0; ti2 < 10; ti2++) {
+      var dot = document.createElement("span");
+      dot.className = "cursor-trail";
+      dot.style.background = trailColors[ti2 % 3];
+      document.body.appendChild(dot);
+      trailDots.push({ el: dot, x: -100, y: -100 });
+    }
+    window.addEventListener("pointermove", function (e) {
+      trailTarget.x = e.clientX; trailTarget.y = e.clientY; trailActive = true;
+    }, { passive: true });
+    document.addEventListener("pointerleave", function () { trailActive = false; });
+    (function trailLoop() {
+      var px = trailTarget.x, py = trailTarget.y;
+      trailDots.forEach(function (d, i) {
+        d.x += (px - d.x) * 0.32;
+        d.y += (py - d.y) * 0.32;
+        d.el.style.transform = "translate(" + d.x.toFixed(1) + "px," + d.y.toFixed(1) + "px)";
+        d.el.style.opacity = trailActive ? (0.55 * (1 - i / trailDots.length)).toFixed(2) : "0";
+        px = d.x; py = d.y;
+      });
+      requestAnimationFrame(trailLoop);
+    })();
+  }
+
+  /* ============ DSA streak heatmap (GitHub API commit dates, embedded) ============ */
+  var DSA_BY_DATE = {"2026-01-10":5,"2026-01-17":5,"2026-01-21":6,"2026-01-31":5,"2026-02-03":5,"2026-02-10":5,"2026-02-17":5,"2026-02-20":5,"2026-03-01":6,"2026-03-07":5,"2026-03-13":5,"2026-03-20":5,"2026-03-24":5,"2026-04-02":5,"2026-04-06":6,"2026-04-13":5,"2026-04-20":5,"2026-04-23":5,"2026-05-02":5,"2026-05-08":5,"2026-05-14":6,"2026-05-21":5,"2026-05-25":5,"2026-06-03":5,"2026-06-06":5,"2026-06-14":5,"2026-06-21":5,"2026-06-24":6,"2026-07-03":5,"2026-07-08":5,"2026-07-15":5,"2026-07-22":5,"2026-07-26":5,"2026-08-04":6,"2026-08-07":5,"2026-08-14":5,"2026-08-22":5,"2026-08-25":5,"2026-09-03":5,"2026-09-08":6,"2026-09-14":5,"2026-09-22":5,"2026-09-26":5,"2026-10-05":5,"2026-10-08":5,"2026-10-15":6,"2026-10-23":5,"2026-10-26":5,"2026-11-04":5,"2026-11-09":5,"2026-11-15":5,"2026-11-22":6,"2026-11-27":5,"2026-12-06":5,"2026-12-09":5,"2026-12-11":46,"2026-12-12":1,"2026-12-13":1,"2026-12-14":2,"2026-12-15":2,"2026-12-16":2,"2026-12-17":2};
+  var HM_MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var HM_DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  function hmDateUTC(ms) { return new Date(ms); }
+  function hmISO(ms) {
+    var d = new Date(ms);
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
+  }
+  function hmFmt(ms) {
+    var d = new Date(ms);
+    return HM_DAYS[d.getUTCDay()] + ", " + d.getUTCDate() + " " + HM_MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear();
+  }
+  function hmLevel(n) { return n <= 0 ? 0 : n === 1 ? 1 : n === 2 ? 2 : n <= 4 ? 3 : 4; }
+  (function buildHeatmap() {
+    var grid = document.getElementById("heatmapGrid");
+    if (!grid) return;
+    var detail = document.getElementById("heatmapDetail");
+    var totalsEl = document.getElementById("heatmapTotals");
+    var dates = Object.keys(DSA_BY_DATE).sort();
+    var total = 0;
+    dates.forEach(function (d) { total += DSA_BY_DATE[d] || 0; });
+    function parseDay(s) { var p = s.split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+    var min = parseDay(dates[0]), max = parseDay(dates[dates.length - 1]);
+    var start = min - new Date(min).getUTCDay() * 86400000;
+    var end = max + (6 - new Date(max).getUTCDay()) * 86400000;
+    if (totalsEl) totalsEl.textContent = total + " commits · " + dates.length + " active days · " + hmFmt(min).substring(5) + " — " + hmFmt(max).substring(5);
+    if (detail) detail.textContent = total + " commits on " + dates.length + " days — hover, tap or tab to a square for its count.";
+    var prevMonth = -1;
+    for (var w = start; w <= end; w += 7 * 86400000) {
+      var col = document.createElement("div");
+      col.className = "hm-col";
+      var lab = document.createElement("span");
+      lab.className = "hm-month";
+      var mon = new Date(w).getUTCMonth();
+      lab.textContent = mon !== prevMonth ? HM_MONTHS[mon] : "";
+      prevMonth = mon;
+      col.appendChild(lab);
+      for (var d = 0; d < 7; d++) {
+        var ms = w + d * 86400000;
+        var iso = hmISO(ms);
+        var n = DSA_BY_DATE[iso] || 0;
+        var cell;
+        if (n > 0) {
+          cell = document.createElement("button");
+          cell.type = "button";
+        } else {
+          cell = document.createElement("span");
+        }
+        cell.className = "hm-cell lvl" + hmLevel(n);
+        cell.setAttribute("data-date", iso);
+        cell.setAttribute("data-count", String(n));
+        cell.setAttribute("aria-label", hmFmt(ms) + " — " + n + (n === 1 ? " commit" : " commits") + " in the DSA repo");
+        cell.title = hmFmt(ms) + " · " + n + (n === 1 ? " commit" : " commits");
+        col.appendChild(cell);
+      }
+      grid.appendChild(col);
+    }
+    function selectCell(cell) {
+      grid.querySelectorAll(".hm-cell.is-selected").forEach(function (c) { c.classList.remove("is-selected"); });
+      cell.classList.add("is-selected");
+      if (!detail) return;
+      var ms = parseDay(cell.getAttribute("data-date"));
+      var n = parseInt(cell.getAttribute("data-count"), 10) || 0;
+      detail.textContent = hmFmt(ms) + " — " + (n > 0 ? n + (n === 1 ? " commit" : " commits") + " in the DSA repo, one question per commit." : "0 commits — a quiet day (or an exam day).");
+    }
+    grid.addEventListener("pointerover", function (e) {
+      var cell = e.target.closest ? e.target.closest(".hm-cell") : null;
+      if (cell) selectCell(cell);
+    });
+    grid.addEventListener("focusin", function (e) {
+      var cell = e.target.closest ? e.target.closest(".hm-cell") : null;
+      if (cell) selectCell(cell);
+    });
+    grid.addEventListener("click", function (e) {
+      var cell = e.target.closest ? e.target.closest(".hm-cell") : null;
+      if (cell) selectCell(cell);
+    });
+  })();
+
+  /* ============ project detail modal ============ */
+  var PROJECT_DETAILS = {
+    "tiny-computer": {
+      title: "Tiny Computer in Java", path: "~/tiny-computer-java",
+      desc: "A complete miniature computer in one dependency-free Java project: a two-pass assembler, a Harvard-architecture CPU with memory, stack and I/O — plus an interactive step-through debugger. Write assembly, set a breakpoint, watch registers change.",
+      metrics: ["33 checks passing (make test)", "CI green on Java 17 & 21", "5 examples: hello, factorial, fizzbuzz, sum-input, debug-countdown", "--debug debugger: breakpoints by label/pc/line, step, continue, regs/mem/stack, set, reset"],
+      links: [["Live demo ↗", "https://the-sparsh-shukla.github.io/tiny-computer-java/"], ["Source code ↗", "https://github.com/the-sparsh-shukla/tiny-computer-java"], ["Try the in-browser playground ↓", "#playground"]]
+    },
+    "dsa": {
+      title: "DSA — LeetCode in Java", path: "~/DSA",
+      desc: "My daily problem-solving log: LeetCode problems solved in Java, organised in LeetHub-style folders by problem. One new problem every day, pushed the same day as exactly one commit — the commit history is the streak, and the heatmap above is drawn from it.",
+      metrics: ["200 solved — 145 Easy · 54 Medium · 1 Hard", "340 commits in the DSA repo (one question = one commit)", "Daily Java streak, running since December 2026"],
+      links: [["Browse solutions ↗", "https://github.com/the-sparsh-shukla/DSA"], ["LeetCode profile ↗", "https://leetcode.com/u/sparsh-shukla"], ["See the streak heatmap ↓", "#stats"]]
+    },
+    "studyloop": {
+      title: "StudyLoop", path: "~/studyloop",
+      desc: "A spaced-repetition study planner that lives in your terminal. Add topics, grade yourself after each review, and StudyLoop schedules the next appearance with SM-2 — topics for near exams jump the queue. No accounts, no sync, no dependencies; one small JSON file you own.",
+      metrics: ["38 tests passing", "CI on Python 3.10–3.13", "SM-2 scheduling + exam-aware ordering", "Zero dependencies — pure standard library"],
+      links: [["See it on GitHub ↗", "https://github.com/the-sparsh-shukla/studyloop"]]
+    },
+    "dev-toolkit": {
+      title: "Dev Toolkit", path: "~/dev-toolkit",
+      desc: "A growing box of small, focused developer utilities in pure Python standard library — JSON and CSV converters, a JWT decoder, password and hash tools, file organisers and duplicate finders, text and Markdown helpers. Run any tool straight away, nothing to install.",
+      metrics: ["25 tools across 6 categories", "Pure Python standard library — nothing to install", "Data, security, files, docs, text & examples"],
+      links: [["Grab a tool ↗", "https://github.com/the-sparsh-shukla/dev-toolkit"]]
+    },
+    "dsv-project": {
+      title: "Data Science & Visualization Lab", path: "~/DSV-PROJECT",
+      desc: "Eleven hands-on practical experiments walking the data-science path end to end: Python and NumPy foundations, data preparation and exploration, visualisation with Matplotlib, machine learning with scikit-learn, web data and time series — notebooks ready to run.",
+      metrics: ["11 experiments", "Pandas · NumPy · Matplotlib · scikit-learn", "End-to-end workflow, notebooks ready to run"],
+      links: [["Explore the lab ↗", "https://github.com/the-sparsh-shukla/DSV-PROJECT"]]
+    },
+    "student-performance-predictor": {
+      title: "Student Performance Predictor", path: "~/Student-Performance-Predictor",
+      desc: "Predict early whether a student is likely to pass or fail — before it happens. A logistic-regression model over study hours, attendance and background signals, built to flag at-risk students while there is still time to help.",
+      metrics: ["80% accuracy · 0.83 ROC-AUC", "500 students · 8 signals", "Logistic regression pass/fail predictor"],
+      links: [["See the model ↗", "https://github.com/the-sparsh-shukla/Student-Performance-Predictor"]]
+    }
+  };
+
+  var modalEl = document.getElementById("projectModal");
+  var modalLastFocus = null;
+  function openProject(slug) {
+    var d = PROJECT_DETAILS[slug];
+    if (!d || !modalEl) return;
+    document.getElementById("modalTitle").textContent = d.title;
+    document.getElementById("modalPath").textContent = d.path;
+    document.getElementById("modalDesc").textContent = d.desc;
+    var metricsEl = document.getElementById("modalMetrics");
+    metricsEl.innerHTML = "";
+    d.metrics.forEach(function (mtext) {
+      var li = document.createElement("li");
+      li.textContent = mtext;
+      metricsEl.appendChild(li);
+    });
+    var linksEl = document.getElementById("modalLinks");
+    linksEl.innerHTML = "";
+    d.links.forEach(function (pair) {
+      var a = document.createElement("a");
+      a.href = pair[1];
+      a.textContent = pair[0];
+      if (pair[1].charAt(0) === "#") {
+        a.addEventListener("click", function () { closeProject(); });
+      } else {
+        a.target = "_blank"; a.rel = "noopener";
+      }
+      linksEl.appendChild(a);
+    });
+    modalLastFocus = document.activeElement;
+    modalEl.hidden = false;
+    document.body.style.overflow = "hidden";
+    var closeBtn = document.getElementById("modalClose");
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeProject() {
+    if (!modalEl || modalEl.hidden) return;
+    modalEl.hidden = true;
+    document.body.style.overflow = "";
+    if (modalLastFocus && modalLastFocus.focus) modalLastFocus.focus();
+  }
+  if (modalEl) {
+    document.querySelectorAll("[data-project]").forEach(function (btn) {
+      btn.addEventListener("click", function () { openProject(btn.getAttribute("data-project")); });
+    });
+    var modalCloseBtn = document.getElementById("modalClose");
+    if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeProject);
+    modalEl.addEventListener("click", function (e) { if (e.target === modalEl) closeProject(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeProject(); });
+  }
+
+  /* ============ Ctrl/⌘ K command palette ============ */
+  var paletteEl = document.getElementById("palette");
+  var paletteInput = document.getElementById("paletteInput");
+  var paletteList = document.getElementById("paletteList");
+  var paletteLastFocus = null;
+  var paletteActive = 0;
+  var paletteVisibleItems = [];
+  function paletteJump(hash) {
+    closePalette();
+    var target = document.querySelector(hash);
+    if (target) target.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+    try { history.pushState(null, "", hash); } catch (e) {}
+  }
+  function buildPaletteItems() {
+    var items = [];
+    [["Home", "#top", "top home hero"], ["About", "#about", "about sparsh bio"], ["My Journey roadmap", "#roadmap", "roadmap journey timeline milestones"], ["Projects", "#projects", "projects repos work"], ["Tiny Computer playground", "#playground", "playground tiny computer run code debug assembler"], ["Skills", "#skills", "skills java python stack"], ["Stats & streak heatmap", "#stats", "stats streak heatmap leetcode dsa commits"], ["Connect", "#connect", "connect contact links github linkedin"]].forEach(function (s) {
+      items.push({ title: s[0], type: "Section", keys: s[2], run: function () { paletteJump(s[1]); } });
+    });
+    Object.keys(PROJECT_DETAILS).forEach(function (slug) {
+      var d = PROJECT_DETAILS[slug];
+      items.push({ title: d.title + " — details", type: "Project", keys: slug + " " + d.path, run: function () { closePalette(); openProject(slug); } });
+    });
+    items.push({ title: "Playground — load Countdown (debugger preset)", type: "Playground", keys: "countdown breakpoint debug loop", run: function () { paletteJump("#playground"); pgLoadExample("countdown"); } });
+    items.push({ title: "Playground — load Hello", type: "Playground", keys: "hello example run", run: function () { paletteJump("#playground"); pgLoadExample("hello"); } });
+    items.push({ title: "Toggle day / night skyline", type: "Action", keys: "sky theme day night", run: function () { closePalette(); applySkyTheme(!document.body.classList.contains("day-sky"), true); paletteJump("#top"); } });
+    items.push({ title: "Copy link to this page", type: "Action", keys: "copy share link url", run: function () { closePalette(); copyPageLink(); } });
+    items.push({ title: "Print résumé", type: "Action", keys: "print resume cv pdf", run: function () { closePalette(); window.print(); } });
+    [["GitHub ↗", "https://github.com/the-sparsh-shukla"], ["LeetCode ↗", "https://leetcode.com/u/sparsh-shukla"], ["Codeforces ↗", "https://codeforces.com/profile/sparshshukla"], ["LinkedIn ↗", "https://www.linkedin.com/in/sparsh-shukla"]].forEach(function (l) {
+      items.push({ title: l[0], type: "Link", keys: l[1], run: function () { closePalette(); window.open(l[1], "_blank", "noopener"); } });
+    });
+    return items;
+  }
+  var PALETTE_ITEMS = buildPaletteItems();
+  function paletteFilter(q) {
+    var needle = String(q || "").trim().toLowerCase();
+    if (!needle) return PALETTE_ITEMS.slice();
+    return PALETTE_ITEMS.filter(function (it) {
+      return (it.title + " " + it.type + " " + it.keys).toLowerCase().indexOf(needle) >= 0;
+    });
+  }
+  function paletteRender() {
+    if (!paletteList) return;
+    paletteVisibleItems = paletteFilter(paletteInput ? paletteInput.value : "");
+    if (paletteActive >= paletteVisibleItems.length) paletteActive = Math.max(0, paletteVisibleItems.length - 1);
+    paletteList.innerHTML = "";
+    paletteVisibleItems.forEach(function (it, idx) {
+      var li = document.createElement("li");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "palette-item" + (idx === paletteActive ? " is-active" : "");
+      btn.setAttribute("data-idx", String(idx));
+      var t = document.createElement("span"); t.className = "palette-item-title"; t.textContent = it.title;
+      var ty = document.createElement("span"); ty.className = "palette-item-type"; ty.textContent = it.type;
+      btn.appendChild(t); btn.appendChild(ty);
+      li.appendChild(btn);
+      paletteList.appendChild(li);
+    });
+    if (!paletteVisibleItems.length) {
+      var li2 = document.createElement("li");
+      li2.className = "palette-empty";
+      li2.textContent = "Nothing matches — try “play”, “sky” or “link”.";
+      paletteList.appendChild(li2);
+    }
+  }
+  function openPalette() {
+    if (!paletteEl) return;
+    paletteLastFocus = document.activeElement;
+    paletteEl.hidden = false;
+    document.body.style.overflow = "hidden";
+    paletteActive = 0;
+    if (paletteInput) { paletteInput.value = ""; paletteInput.focus(); }
+    paletteRender();
+  }
+  function closePalette() {
+    if (!paletteEl || paletteEl.hidden) return;
+    paletteEl.hidden = true;
+    document.body.style.overflow = "";
+    if (paletteLastFocus && paletteLastFocus.focus) paletteLastFocus.focus();
+  }
+  function paletteRunActive() {
+    var it = paletteVisibleItems[paletteActive];
+    if (it) it.run();
+  }
+  if (paletteEl) {
+    var paletteBtn = document.getElementById("paletteBtn");
+    if (paletteBtn) paletteBtn.addEventListener("click", openPalette);
+    paletteEl.addEventListener("click", function (e) { if (e.target === paletteEl) closePalette(); });
+    if (paletteInput) {
+      paletteInput.addEventListener("input", function () { paletteActive = 0; paletteRender(); });
+      paletteInput.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowDown") { e.preventDefault(); paletteActive = Math.min(paletteVisibleItems.length - 1, paletteActive + 1); paletteRender(); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); paletteActive = Math.max(0, paletteActive - 1); paletteRender(); }
+        else if (e.key === "Enter") { e.preventDefault(); paletteRunActive(); }
+      });
+    }
+    if (paletteList) paletteList.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest("[data-idx]") : null;
+      if (!btn) return;
+      paletteActive = parseInt(btn.getAttribute("data-idx"), 10) || 0;
+      paletteRunActive();
+    });
+    document.addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) {
+        e.preventDefault();
+        if (paletteEl.hidden) openPalette(); else closePalette();
+      } else if (e.key === "Escape") {
+        closePalette();
+      }
+    });
+  }
+
+  /* ============ My Journey roadmap: scroll-filled line + lighting nodes ============ */
+  (function roadmap() {
+    var section = document.getElementById("roadmap");
+    if (!section) return;
+    var fill = document.getElementById("roadmapFill");
+    var items = Array.prototype.slice.call(section.querySelectorAll(".roadmap-item"));
+    function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function update() {
+      var rect = section.getBoundingClientRect();
+      var anchor = window.innerHeight * 0.72;
+      var progress = clamp01((anchor - rect.top) / Math.max(rect.height, 1));
+      if (fill) fill.style.height = (progress * 100).toFixed(1) + "%";
+      items.forEach(function (item) {
+        var ir = item.getBoundingClientRect();
+        item.classList.toggle("is-lit", (anchor - ir.top) >= 8);
+      });
+    }
+    if (prefersReduced) {
+      if (fill) fill.style.height = "100%";
+      items.forEach(function (item) { item.classList.add("is-lit"); });
+      return;
+    }
+    var running = false, ticking = false;
+    function requestUpdate() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; if (running && !document.hidden) update(); });
+    }
+    function onScroll() { requestUpdate(); }
+    function start() {
+      if (running) return;
+      running = true;
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      update();
+    }
+    function stop() {
+      running = false;
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) start(); else stop();
+        });
+      }, { threshold: 0.02 }).observe(section);
+    } else {
+      start();
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && running) update();
+    });
+    update();
+  })();
+
+  /* connect actions: copy link + print résumé */
+  var copyBtn = document.getElementById("copyLinkBtn");
+  if (copyBtn) copyBtn.addEventListener("click", copyPageLink);
+  var printBtn = document.getElementById("printBtn");
+  if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
+
+  /* test/debug hooks (harmless, used by the build verification) */
+  window.__portfolioData = { dsaByDate: DSA_BY_DATE, projectDetails: PROJECT_DETAILS, paletteItems: PALETTE_ITEMS };
 
 })();

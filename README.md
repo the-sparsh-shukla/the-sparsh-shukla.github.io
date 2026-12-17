@@ -41,6 +41,16 @@ I turn course ideas into small projects I can actually run, test, and break on p
 
 Scroll-reveal sections with staggered entrances, a mouse-parallax night skyline with shooting stars, a pointer-reactive contribution-style particle network, 3D-tilt project cards with shine tracking, an infinite tech marquee, a trailing cursor glow, animated gradient hero text and a scroll-progress bar — all plain CSS/JS, paused or simplified under `prefers-reduced-motion` and on small screens.
 
+## 🚀 Crazy layer (added on top of the animation layer)
+
+- 🎮 **Playable Tiny Computer playground** — a real JS port of the assembler + CPU from [tiny-computer-java](https://github.com/the-sparsh-shukla/tiny-computer-java): run Hello, Countdown (with a preset breakpoint at `loop`), Factorial, FizzBuzz and Sum-Input right in the page; step, continue, inspect registers/memory/stack
+- 🌡️ **DSA streak heatmap** — every square is a day of 2026, built from the DSA repo's real commit dates (340 commits, 62 active days); hover/tap/tab for counts
+- 🧭 **My Journey roadmap** — a vertical line that fills and lights up milestones as you scroll (reduced-motion: shown complete)
+- ⌘K **Command palette** — Ctrl/⌘+K jumps to sections, projects, playground presets, links and actions
+- 🃏 **Project modals** — every project card's _Details_ button opens real metrics (33 checks · 38 tests · CI/demo links)
+- ☀️🌙 **Day/night skyline toggle** — the hero canvas repaints as a sunny skyline (choice saved)
+- ↑↑↓↓←→←→BA — try the Konami code for a skyline party 🎉
+
 ## 🌐 Run it locally
 
 No build step — plain HTML, CSS and JavaScript.
@@ -59,7 +69,7 @@ python3 -m http.server 8000
 ├── index.html          # the whole site
 ├── assets/
 │   ├── style.css       # theme, layout, responsive + accessible styles
-│   └── script.js       # terminal demo, counters, filters, skyline + network animation
+│   └── script.js       # terminal demo, skyline, playground engine, heatmap, palette, modal, roadmap
 └── README.md
 ```
 
