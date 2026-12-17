@@ -37,6 +37,10 @@ I turn course ideas into small projects I can actually run, test, and break on p
 | [DSV-PROJECT](https://github.com/the-sparsh-shukla/DSV-PROJECT) | 11 data-science practical experiments | Pandas, NumPy, scikit-learn |
 | [Student-Performance-Predictor](https://github.com/the-sparsh-shukla/Student-Performance-Predictor) | Pass/fail prediction — 80% accuracy, 0.83 ROC-AUC | ML, Python |
 
+## ✨ Motion
+
+Scroll-reveal sections with staggered entrances, a mouse-parallax night skyline with shooting stars, a pointer-reactive contribution-style particle network, 3D-tilt project cards with shine tracking, an infinite tech marquee, a trailing cursor glow, animated gradient hero text and a scroll-progress bar — all plain CSS/JS, paused or simplified under `prefers-reduced-motion` and on small screens.
+
 ## 🌐 Run it locally
 
 No build step — plain HTML, CSS and JavaScript.
@@ -55,7 +59,7 @@ python3 -m http.server 8000
 ├── index.html          # the whole site
 ├── assets/
 │   ├── style.css       # theme, layout, responsive + accessible styles
-│   └── script.js       # terminal demo, counters, filters, skyline canvas
+│   └── script.js       # terminal demo, counters, filters, skyline + network animation
 └── README.md
 ```
 

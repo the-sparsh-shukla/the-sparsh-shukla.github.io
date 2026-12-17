@@ -19,6 +19,9 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<canvas id="bgNetwork" aria-hidden="true"></canvas>
+<div id="cursorGlow" aria-hidden="true"></div>
 
 <header class="site-header">
   <div class="wrap header-inner">
@@ -44,6 +47,9 @@
   <!-- ============ HERO ============ -->
   <section class="hero" id="top">
     <div class="hero-glow" aria-hidden="true"></div>
+    <div class="orb orb-a" aria-hidden="true"></div>
+    <div class="orb orb-b" aria-hidden="true"></div>
+    <div class="orb orb-c" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy reveal">
         <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> B.Tech CSE · 2nd year · Institute of Engineering &amp; Technology</p>
@@ -61,7 +67,7 @@
         <ul class="hero-chips" aria-label="Highlights">
           <li><strong>200</strong> LeetCode solved</li>
           <li><strong>33</strong> checks passing</li>
-          <li><strong>26</strong> public repos</li>
+          <li><strong>27</strong> public repos</li>
         </ul>
       </div>
 
@@ -87,6 +93,14 @@
       <p class="skyline-caption">night skyline — every lit window is a day I shipped something</p>
     </div>
   </section>
+
+  <!-- ============ TECH MARQUEE ============ -->
+  <div class="marquee" aria-label="Java, DSA, Python, Tiny Computer in Java, StudyLoop and more">
+    <div class="marquee-track">
+      <span class="mq-set"><span>Java 17/21</span><span class="sep" aria-hidden="true">&#10022;</span><span>DSA daily streak</span><span class="sep" aria-hidden="true">&#10022;</span><span>LeetCode &middot; 200 solved</span><span class="sep" aria-hidden="true">&#10022;</span><span>Tiny Computer in Java</span><span class="sep" aria-hidden="true">&#10022;</span><span>StudyLoop</span><span class="sep" aria-hidden="true">&#10022;</span><span>Python tools</span><span class="sep" aria-hidden="true">&#10022;</span><span>Data &amp; ML</span><span class="sep" aria-hidden="true">&#10022;</span><span>GitHub Pages</span><span class="sep" aria-hidden="true">&#10022;</span><span>CI green</span><span class="sep" aria-hidden="true">&#10022;</span></span>
+      <span class="mq-set" aria-hidden="true"><span>Java 17/21</span><span class="sep" aria-hidden="true">&#10022;</span><span>DSA daily streak</span><span class="sep" aria-hidden="true">&#10022;</span><span>LeetCode &middot; 200 solved</span><span class="sep" aria-hidden="true">&#10022;</span><span>Tiny Computer in Java</span><span class="sep" aria-hidden="true">&#10022;</span><span>StudyLoop</span><span class="sep" aria-hidden="true">&#10022;</span><span>Python tools</span><span class="sep" aria-hidden="true">&#10022;</span><span>Data &amp; ML</span><span class="sep" aria-hidden="true">&#10022;</span><span>GitHub Pages</span><span class="sep" aria-hidden="true">&#10022;</span><span>CI green</span><span class="sep" aria-hidden="true">&#10022;</span></span>
+    </div>
+  </div>
 
   <!-- ============ STATS ============ -->
   <section class="section stats-section" id="stats" aria-labelledby="statsHeading">
@@ -304,7 +318,7 @@
           <span class="connect-icon" aria-hidden="true">GH</span>
           <span class="connect-name">GitHub</span>
           <span class="connect-handle">@the-sparsh-shukla</span>
-          <span class="connect-note">26 public repos — start with Tiny Computer</span>
+          <span class="connect-note">27 public repos — start with Tiny Computer</span>
         </a>
         <a class="connect-card reveal" href="https://leetcode.com/u/sparsh-shukla" target="_blank" rel="noopener">
           <span class="connect-icon icon-lc" aria-hidden="true">LC</span>
