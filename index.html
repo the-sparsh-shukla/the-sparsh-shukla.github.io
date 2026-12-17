@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sparsh Shukla — B.Tech CSE · Java DSA · Python</title>
+<meta name="description" content="Portfolio of Sparsh Shukla — B.Tech CSE (2nd year) at the Institute of Engineering & Technology. Building a tiny computer in Java, solving LeetCode daily, and shipping Python tools.">
+<meta name="author" content="Sparsh Shukla">
+<meta property="og:title" content="Sparsh Shukla — Code. Learn. Build.">
+<meta property="og:description" content="Tiny Computer in Java · 200 LeetCode solved in Java · StudyLoop · Python data & ML projects.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://the-sparsh-shukla.github.io/">
+<meta name="theme-color" content="#060a13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060a13'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' fill='%2322d3ee' text-anchor='middle'%3ES%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Sparsh Shukla — home">
+      <span class="brand-mark" aria-hidden="true">S&gt;_</span>
+      <span class="brand-text">sparsh<span class="brand-dim">.dev</span></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#stats">Stats</a>
+      <a href="#connect">Connect</a>
+      <a class="nav-cta" href="https://github.com/the-sparsh-shukla" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> B.Tech CSE · 2nd year · Institute of Engineering &amp; Technology</p>
+        <h1>Sparsh<br>Shukla<span class="h1-cursor" aria-hidden="true">_</span></h1>
+        <p class="role-line">I build <span class="typed" id="typedRole">a tiny computer in Java</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="hero-lede">
+          Code. Learn. Build. I turn course ideas into small projects I can actually run —
+          a two-pass assembler with a step-through debugger, a daily LeetCode streak in Java
+          (one problem, one commit, every day), and Python tools for study and data.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">See the projects ↓</a>
+          <a class="btn btn-ghost" href="https://github.com/the-sparsh-shukla/tiny-computer-java" target="_blank" rel="noopener">Try the Tiny Computer</a>
+        </div>
+        <ul class="hero-chips" aria-label="Highlights">
+          <li><strong>200</strong> LeetCode solved</li>
+          <li><strong>33</strong> checks passing</li>
+          <li><strong>26</strong> public repos</li>
+        </ul>
+      </div>
+
+      <div class="terminal reveal" aria-label="Terminal showing real commands from my projects">
+        <div class="terminal-bar">
+          <span class="dot dot-r" aria-hidden="true"></span>
+          <span class="dot dot-y" aria-hidden="true"></span>
+          <span class="dot dot-g" aria-hidden="true"></span>
+          <span class="terminal-title">sparsh@laptop: ~/projects</span>
+          <span class="terminal-live">● live demo</span>
+        </div>
+        <div class="terminal-body" id="terminalBody" aria-live="off">
+          <p><span class="prompt">$</span> <span class="cmd" id="termCmd"></span><span class="term-caret" aria-hidden="true">▌</span></p>
+          <p class="term-out" id="termOut"></p>
+        </div>
+        <div class="terminal-foot">
+          <span>Java 17/21 ✓</span><span>Python 3.10–3.13 ✓</span><span>CI green ✓</span>
+        </div>
+      </div>
+    </div>
+    <div class="skyline-wrap" aria-hidden="true">
+      <canvas id="skyline"></canvas>
+      <p class="skyline-caption">night skyline — every lit window is a day I shipped something</p>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="section stats-section" id="stats" aria-labelledby="statsHeading">
+    <div class="wrap">
+      <h2 id="statsHeading" class="section-title reveal">Numbers I can point at <span class="section-sub">verified live · 18 Dec 2026</span></h2>
+      <div class="stats-grid">
+        <div class="stat-card reveal">
+          <p class="stat-num"><span data-count="200">0</span></p>
+          <p class="stat-label">LeetCode problems solved</p>
+          <p class="stat-note">145 Easy · 54 Medium · 1 Hard — all in Java, one commit each</p>
+        </div>
+        <div class="stat-card reveal">
+          <p class="stat-num"><span data-count="340">0</span></p>
+          <p class="stat-label">Commits in the DSA repo</p>
+          <p class="stat-note">One question = one commit. The history tells the story.</p>
+        </div>
+        <div class="stat-card reveal">
+          <p class="stat-num"><span data-count="33">0</span></p>
+          <p class="stat-label">Checks in Tiny Computer</p>
+          <p class="stat-note">Assembler, CPU, debugger &amp; examples — CI green on Java 17 and 21</p>
+        </div>
+        <div class="stat-card reveal">
+          <p class="stat-num"><span data-count="38">0</span></p>
+          <p class="stat-label">Tests in StudyLoop</p>
+          <p class="stat-note">SM-2 spaced repetition, zero dependencies, CI on Python 3.10–3.13</p>
+        </div>
+      </div>
+      <div class="leetcode-panel reveal">
+        <div class="leetcode-head">
+          <h3>LeetCode difficulty split</h3>
+          <a href="https://leetcode.com/u/sparsh-shukla" target="_blank" rel="noopener">@sparsh-shukla ↗</a>
+        </div>
+        <div class="bar-row"><span class="bar-label">Easy</span><span class="bar-track"><span class="bar-fill bar-easy" style="--w:100%"></span></span><span class="bar-val">145</span></div>
+        <div class="bar-row"><span class="bar-label">Medium</span><span class="bar-track"><span class="bar-fill bar-med" style="--w:37%"></span></span><span class="bar-val">54</span></div>
+        <div class="bar-row"><span class="bar-label">Hard</span><span class="bar-track"><span class="bar-fill bar-hard" style="--w:2%"></span></span><span class="bar-val">1</span></div>
+        <p class="panel-note">Daily streak running since December — next problem lands tomorrow morning, in Java.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about" aria-labelledby="aboutHeading">
+    <div class="wrap about-grid">
+      <div class="about-photo reveal">
+        <div class="photo-frame">
+          <img src="https://avatars.githubusercontent.com/u/250877740?v=4" alt="Portrait of Sparsh Shukla" width="440" height="440" loading="lazy">
+          <span class="photo-tag">sparsh@laptop ~/code</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <h2 id="aboutHeading" class="section-title">About <span class="section-sub">the short version</span></h2>
+        <p>
+          I’m a second-year B.Tech CSE student at the <strong>Institute of Engineering &amp; Technology</strong>,
+          learning by building. Full-stack by day, AI and data science by curiosity — I turn course ideas
+          into small projects I can actually run, test, and break on purpose.
+        </p>
+        <p>
+          Right now that means three habits held daily: solving one new LeetCode problem in Java and pushing
+          it as its own commit, building systems-level things from scratch (my favourite so far is a complete
+          tiny computer — assembler, CPU and debugger included), and shipping small Python tools I use myself,
+          from a spaced-repetition study planner to a box of developer utilities.
+        </p>
+        <ul class="about-list">
+          <li><span class="about-key">Currently</span> B.Tech CSE, 2nd year</li>
+          <li><span class="about-key">Daily</span> One LeetCode problem in Java → one commit in <a href="https://github.com/the-sparsh-shukla/DSA" target="_blank" rel="noopener">DSA</a></li>
+          <li><span class="about-key">Building</span> Tiny Computer in Java — with an interactive step-through debugger</li>
+          <li><span class="about-key">Exploring</span> Python, data &amp; ML, systems programming, open source</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-ghost" href="#connect">Get in touch →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="section" id="projects" aria-labelledby="projectsHeading">
+    <div class="wrap">
+      <h2 id="projectsHeading" class="section-title reveal">Featured projects <span class="section-sub">real repos, real links — click through and check</span></h2>
+
+      <div class="filter-row reveal" role="group" aria-label="Filter projects">
+        <button class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" data-filter="java" aria-pressed="false">Java</button>
+        <button class="filter-btn" data-filter="python" aria-pressed="false">Python</button>
+        <button class="filter-btn" data-filter="data" aria-pressed="false">Data &amp; ML</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <article class="project-card reveal" data-cat="java">
+          <div class="project-top">
+            <span class="project-path">~/tiny-computer-java</span>
+            <span class="badge badge-flagship">Flagship · Live demo</span>
+          </div>
+          <h3>Tiny Computer in Java</h3>
+          <p>A complete miniature computer in one dependency-free Java project: a two-pass assembler, a CPU with memory, stack and I/O — plus an interactive step-through debugger (<code>--debug</code>) with breakpoints, registers, memory and stack inspection. Write assembly, watch it run.</p>
+          <ul class="tag-list"><li>Java 17+</li><li>Assembler</li><li>CPU emulator</li><li>Debugger</li></ul>
+          <p class="project-metric">33 checks passing · CI green on Java 17 &amp; 21 · 5 runnable examples</p>
+          <div class="project-links">
+            <a href="https://the-sparsh-shukla.github.io/tiny-computer-java/" target="_blank" rel="noopener">Live demo ↗</a>
+            <a href="https://github.com/the-sparsh-shukla/tiny-computer-java" target="_blank" rel="noopener">Source code ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-cat="java">
+          <div class="project-top">
+            <span class="project-path">~/DSA</span>
+            <span class="badge">Daily streak</span>
+          </div>
+          <h3>DSA — LeetCode in Java</h3>
+          <p>My daily problem-solving log: 200 LeetCode problems solved in Java, organised in LeetHub-style folders by problem. One new problem every day, pushed the same day as exactly one commit — 340 commits and counting. Arrays to DP, ready for interview revision.</p>
+          <ul class="tag-list"><li>Java</li><li>LeetCode</li><li>Algorithms</li><li>Daily streak</li></ul>
+          <p class="project-metric">200 solved · 145 Easy / 54 Medium / 1 Hard · 1 question = 1 commit</p>
+          <div class="project-links">
+            <a href="https://github.com/the-sparsh-shukla/DSA" target="_blank" rel="noopener">Browse solutions ↗</a>
+            <a href="https://leetcode.com/u/sparsh-shukla" target="_blank" rel="noopener">LeetCode profile ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-cat="python">
+          <div class="project-top">
+            <span class="project-path">~/studyloop</span>
+            <span class="badge">New</span>
+          </div>
+          <h3>StudyLoop</h3>
+          <p>A spaced-repetition study planner that lives in your terminal. Add topics, grade yourself after each review, and StudyLoop schedules the next appearance with SM-2 — topics for near exams jump the queue. No accounts, no sync, no dependencies; one small JSON file you own.</p>
+          <ul class="tag-list"><li>Python</li><li>CLI</li><li>SM-2</li><li>Zero dependencies</li></ul>
+          <p class="project-metric">38 tests passing · CI on Python 3.10–3.13</p>
+          <div class="project-links">
+            <a href="https://github.com/the-sparsh-shukla/studyloop" target="_blank" rel="noopener">See it on GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-cat="python">
+          <div class="project-top">
+            <span class="project-path">~/dev-toolkit</span>
+          </div>
+          <h3>Dev Toolkit</h3>
+          <p>A growing box of small, focused developer utilities in pure Python standard library — JSON and CSV converters, a JWT decoder, password and hash tools, file organisers and duplicate finders, text and Markdown helpers. Run any tool straight away, nothing to install.</p>
+          <ul class="tag-list"><li>Python</li><li>CLI utilities</li><li>25 tools</li><li>Stdlib only</li></ul>
+          <p class="project-metric">6 categories · data, security, files, docs, text &amp; examples</p>
+          <div class="project-links">
+            <a href="https://github.com/the-sparsh-shukla/dev-toolkit" target="_blank" rel="noopener">Grab a tool ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-cat="python data">
+          <div class="project-top">
+            <span class="project-path">~/DSV-PROJECT</span>
+          </div>
+          <h3>Data Science &amp; Visualization Lab</h3>
+          <p>Eleven hands-on practical experiments walking the data-science path end to end: Python and NumPy foundations, data preparation and exploration, visualisation with Matplotlib, machine learning with scikit-learn, web data and time series — notebooks ready to run.</p>
+          <ul class="tag-list"><li>Python</li><li>Pandas</li><li>NumPy</li><li>scikit-learn</li></ul>
+          <p class="project-metric">11 experiments · Jupyter notebooks · end-to-end workflow</p>
+          <div class="project-links">
+            <a href="https://github.com/the-sparsh-shukla/DSV-PROJECT" target="_blank" rel="noopener">Explore the lab ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-cat="data python">
+          <div class="project-top">
+            <span class="project-path">~/Student-Performance-Predictor</span>
+          </div>
+          <h3>Student Performance Predictor</h3>
+          <p>Predict early whether a student is likely to pass or fail — before it happens. A logistic-regression model over study hours, attendance and background signals, built to flag at-risk students while there is still time to help.</p>
+          <ul class="tag-list"><li>Machine learning</li><li>Logistic Regression</li><li>Python</li><li>scikit-learn</li></ul>
+          <p class="project-metric">80% accuracy · 0.83 ROC-AUC · 500 students · 8 signals</p>
+          <div class="project-links">
+            <a href="https://github.com/the-sparsh-shukla/Student-Performance-Predictor" target="_blank" rel="noopener">See the model ↗</a>
+          </div>
+        </article>
+      </div>
+      <p class="projects-more reveal">…and 20+ more experiments on <a href="https://github.com/the-sparsh-shukla?tab=repositories" target="_blank" rel="noopener">GitHub ↗</a> — web scrapers, a resume parser, translators and everything in between.</p>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section class="section" id="skills" aria-labelledby="skillsHeading">
+    <div class="wrap">
+      <h2 id="skillsHeading" class="section-title reveal">Skills <span class="section-sub">backed by repos, not buzzwords</span></h2>
+      <div class="skills-grid">
+        <div class="skill-panel reveal">
+          <h3><span class="skill-icon" aria-hidden="true">☕</span> Java &amp; DSA</h3>
+          <p>My daily driver. Interview-pattern problem solving in Java, plus a from-scratch assembler, CPU and debugger.</p>
+          <ul class="chip-list">
+            <li>Java 17/21</li><li>Arrays &amp; Strings</li><li>Hashing</li><li>Two Pointers</li><li>Stacks &amp; Queues</li><li>Linked Lists</li><li>Trees &amp; Heaps</li><li>Binary Search</li><li>Graphs</li><li>Dynamic Programming</li><li>Recursion</li><li>Assembler &amp; CPU design</li>
+          </ul>
+          <p class="skill-proof">Proof: <a href="https://github.com/the-sparsh-shukla/DSA" target="_blank" rel="noopener">200 solved</a> · <a href="https://github.com/the-sparsh-shukla/tiny-computer-java" target="_blank" rel="noopener">Tiny Computer</a></p>
+        </div>
+        <div class="skill-panel reveal">
+          <h3><span class="skill-icon" aria-hidden="true">🐍</span> Python &amp; Data / ML</h3>
+          <p>Tools and notebooks: CLIs with the standard library only, data pipelines with Pandas and NumPy, and ML models with scikit-learn.</p>
+          <ul class="chip-list">
+            <li>Python 3.10+</li><li>Pandas</li><li>NumPy</li><li>Matplotlib</li><li>scikit-learn</li><li>Jupyter</li><li>Web scraping</li><li>CLI design</li><li>Testing &amp; CI</li><li>SM-2 scheduling</li>
+          </ul>
+          <p class="skill-proof">Proof: <a href="https://github.com/the-sparsh-shukla/studyloop" target="_blank" rel="noopener">StudyLoop</a> · <a href="https://github.com/the-sparsh-shukla/DSV-PROJECT" target="_blank" rel="noopener">DSV Lab</a> · <a href="https://github.com/the-sparsh-shukla/Student-Performance-Predictor" target="_blank" rel="noopener">Predictor</a></p>
+        </div>
+        <div class="skill-panel reveal">
+          <h3><span class="skill-icon" aria-hidden="true">🛠</span> Building &amp; Shipping</h3>
+          <p>Small, complete things: static sites, terminal tools, and projects with tests and CI from day one — documented like someone else has to run them.</p>
+          <ul class="chip-list">
+            <li>Git &amp; GitHub</li><li>GitHub Pages</li><li>HTML &amp; CSS</li><li>JavaScript</li><li>CI with GitHub Actions</li><li>README craft</li><li>Open source</li><li>Make &amp; shell</li>
+          </ul>
+          <p class="skill-proof">Proof: this site · <a href="https://github.com/the-sparsh-shukla/dev-toolkit" target="_blank" rel="noopener">Dev Toolkit</a> · <a href="https://kagzaat.vercel.app" target="_blank" rel="noopener">Kagzaat (live)</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONNECT ============ -->
+  <section class="section connect-section" id="connect" aria-labelledby="connectHeading">
+    <div class="wrap">
+      <h2 id="connectHeading" class="section-title reveal">Connect <span class="section-sub">find me where I actually post</span></h2>
+      <div class="connect-grid">
+        <a class="connect-card reveal" href="https://github.com/the-sparsh-shukla" target="_blank" rel="noopener">
+          <span class="connect-icon" aria-hidden="true">GH</span>
+          <span class="connect-name">GitHub</span>
+          <span class="connect-handle">@the-sparsh-shukla</span>
+          <span class="connect-note">26 public repos — start with Tiny Computer</span>
+        </a>
+        <a class="connect-card reveal" href="https://leetcode.com/u/sparsh-shukla" target="_blank" rel="noopener">
+          <span class="connect-icon icon-lc" aria-hidden="true">LC</span>
+          <span class="connect-name">LeetCode</span>
+          <span class="connect-handle">@sparsh-shukla</span>
+          <span class="connect-note">200 solved in Java, one more every day</span>
+        </a>
+        <a class="connect-card reveal" href="https://codeforces.com/profile/sparshshukla" target="_blank" rel="noopener">
+          <span class="connect-icon icon-cf" aria-hidden="true">CF</span>
+          <span class="connect-name">Codeforces</span>
+          <span class="connect-handle">@sparshshukla</span>
+          <span class="connect-note">Competitive programming, getting started</span>
+        </a>
+        <a class="connect-card reveal" href="https://www.linkedin.com/in/sparsh-shukla" target="_blank" rel="noopener">
+          <span class="connect-icon icon-in" aria-hidden="true">in</span>
+          <span class="connect-name">LinkedIn</span>
+          <span class="connect-handle">in/sparsh-shukla</span>
+          <span class="connect-note">Projects, certificates and updates</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><span class="brand-mark" aria-hidden="true">S&gt;_</span> Sparsh Shukla © 2026</p>
+    <p class="footer-note">Hand-built with plain HTML, CSS &amp; JS — no framework, no build step. Hosted on GitHub Pages.</p>
+    <a href="#top" class="to-top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="assets/script.js" defer></script>
+</body>
+</html>
