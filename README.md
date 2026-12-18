@@ -10,7 +10,7 @@ Live site: **[the-sparsh-shukla.github.io](https://the-sparsh-shukla.github.io/)
 
 <img src="https://img.shields.io/badge/Java-DSA-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java DSA" />
 <img src="https://img.shields.io/badge/Python-Data%20%26%20ML-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-<img src="https://img.shields.io/badge/LeetCode-200%20solved-FFA116?style=for-the-badge&logo=leetcode&logoColor=white" alt="LeetCode 200 solved" />
+<img src="https://img.shields.io/badge/LeetCode-201%20solved-FFA116?style=for-the-badge&logo=leetcode&logoColor=white" alt="LeetCode 201 solved" />
 <img src="https://img.shields.io/badge/GitHub%20Pages-Live-22d3ee?style=for-the-badge&logo=githubpages&logoColor=white" alt="GitHub Pages live" />
 
 </div>
@@ -23,7 +23,7 @@ Second-year CSE student learning by building — full-stack by day, AI / data sc
 I turn course ideas into small projects I can actually run, test, and break on purpose:
 
 - ☕ **Tiny Computer in Java** — a two-pass assembler, CPU emulator and an interactive step-through debugger (`--debug`), 33 checks passing
-- 📈 **Daily LeetCode streak in Java** — 200 solved (145 Easy / 54 Medium / 1 Hard), one problem = one commit in the [DSA repo](https://github.com/the-sparsh-shukla/DSA)
+- 📈 **Daily LeetCode streak in Java** — 201 solved (146 Easy / 54 Medium / 1 Hard), one problem = one commit in the [DSA repo](https://github.com/the-sparsh-shukla/DSA)
 - 🐍 **Python tools** — [StudyLoop](https://github.com/the-sparsh-shukla/studyloop) (SM-2 spaced repetition, 38 tests), [Dev Toolkit](https://github.com/the-sparsh-shukla/dev-toolkit), data & ML notebooks
 
 ## 🧰 Featured projects
@@ -44,12 +44,23 @@ Scroll-reveal sections with staggered entrances, a mouse-parallax night skyline 
 ## 🚀 Crazy layer (added on top of the animation layer)
 
 - 🎮 **Playable Tiny Computer playground** — a real JS port of the assembler + CPU from [tiny-computer-java](https://github.com/the-sparsh-shukla/tiny-computer-java): run Hello, Countdown (with a preset breakpoint at `loop`), Factorial, FizzBuzz and Sum-Input right in the page; step, continue, inspect registers/memory/stack
-- 🌡️ **DSA streak heatmap** — every square is a day of 2026, built from the DSA repo's real commit dates (340 commits, 62 active days); hover/tap/tab for counts
+- 🌡️ **DSA streak heatmap** — every square is a day of 2026, built from the DSA repo's real commit dates (342 commits, 63 active days); hover/tap/tab for counts
 - 🧭 **My Journey roadmap** — a vertical line that fills and lights up milestones as you scroll (reduced-motion: shown complete)
 - ⌘K **Command palette** — Ctrl/⌘+K jumps to sections, projects, playground presets, links and actions
 - 🃏 **Project modals** — every project card's _Details_ button opens real metrics (33 checks · 38 tests · CI/demo links)
 - ☀️🌙 **Day/night skyline toggle** — the hero canvas repaints as a sunny skyline (choice saved)
 - ↑↑↓↓←→←→BA — try the Konami code for a skyline party 🎉
+
+## ✨ Extraordinary layer (18 Dec 2026)
+
+Built on top of the crazy layer, same repo and URL. Headline stats re-verified live on 18 Dec 2026: **201 LeetCode solved (146 Easy / 54 Medium / 1 Hard)**, **342 DSA commits / 63 active days**, Tiny Computer **33 checks**, StudyLoop **38 tests**, 27 public repos.
+
+- ⌨️ **Interactive terminal** — a real in-page shell (`help`, `projects`, `skills`, `streak`, `tiny`, `studyloop`, `socials`, `clear`, history with ↑/↓)
+- 🧪 **Live labs** — StudyLoop SM-2 demo (add a term, grade Again/Good/Easy, watch interval + reps update) and dev-toolkit tools in the browser (JSON formatter/validator, UUID generator, Base64 encode/decode, copy buttons)
+- 🎵 **Streak-to-music player** — plays the DSA heatmap as a short WebAudio melody on Play click only, with synced day highlights and Stop/mute
+- 🧭 **Chapter side-nav** — sticky desktop rail with scroll progress and active-section highlighting, integrated with Ctrl/⌘K
+- 🌌 **Aurora layer** — pointer/scroll-reactive canvas over the particle network, pausing offscreen/hidden and falling back cleanly on small/touch/reduced-motion screens
+- 🚀 **Boot intro** — fast (about a second), skippable, and fully skipped under `prefers-reduced-motion`
 
 ## 🌐 Run it locally
 
@@ -69,14 +80,14 @@ python3 -m http.server 8000
 ├── index.html          # the whole site
 ├── assets/
 │   ├── style.css       # theme, layout, responsive + accessible styles
-│   └── script.js       # terminal demo, skyline, playground engine, heatmap, palette, modal, roadmap
+│   └── script.js       # terminal demo, skyline, playground engine, heatmap, palette, modal, roadmap, interactive terminal, labs, music player, chapter nav, aurora
 └── README.md
 ```
 
 ## 🔗 Connect
 
 - **GitHub:** [@the-sparsh-shukla](https://github.com/the-sparsh-shukla)
-- **LeetCode:** [@sparsh-shukla](https://leetcode.com/u/sparsh-shukla) — 200 solved
+- **LeetCode:** [@sparsh-shukla](https://leetcode.com/u/sparsh-shukla) — 201 solved
 - **Codeforces:** [@sparshshukla](https://codeforces.com/profile/sparshshukla)
 - **LinkedIn:** [in/sparsh-shukla](https://www.linkedin.com/in/sparsh-shukla)
 

@@ -1090,7 +1090,7 @@
   }
 
   /* ============ DSA streak heatmap (GitHub API commit dates, embedded) ============ */
-  var DSA_BY_DATE = {"2026-01-10":5,"2026-01-17":5,"2026-01-21":6,"2026-01-31":5,"2026-02-03":5,"2026-02-10":5,"2026-02-17":5,"2026-02-20":5,"2026-03-01":6,"2026-03-07":5,"2026-03-13":5,"2026-03-20":5,"2026-03-24":5,"2026-04-02":5,"2026-04-06":6,"2026-04-13":5,"2026-04-20":5,"2026-04-23":5,"2026-05-02":5,"2026-05-08":5,"2026-05-14":6,"2026-05-21":5,"2026-05-25":5,"2026-06-03":5,"2026-06-06":5,"2026-06-14":5,"2026-06-21":5,"2026-06-24":6,"2026-07-03":5,"2026-07-08":5,"2026-07-15":5,"2026-07-22":5,"2026-07-26":5,"2026-08-04":6,"2026-08-07":5,"2026-08-14":5,"2026-08-22":5,"2026-08-25":5,"2026-09-03":5,"2026-09-08":6,"2026-09-14":5,"2026-09-22":5,"2026-09-26":5,"2026-10-05":5,"2026-10-08":5,"2026-10-15":6,"2026-10-23":5,"2026-10-26":5,"2026-11-04":5,"2026-11-09":5,"2026-11-15":5,"2026-11-22":6,"2026-11-27":5,"2026-12-06":5,"2026-12-09":5,"2026-12-11":46,"2026-12-12":1,"2026-12-13":1,"2026-12-14":2,"2026-12-15":2,"2026-12-16":2,"2026-12-17":2};
+  var DSA_BY_DATE = {"2026-01-10":5,"2026-01-17":5,"2026-01-21":6,"2026-01-31":5,"2026-02-03":5,"2026-02-10":5,"2026-02-17":5,"2026-02-20":5,"2026-03-01":6,"2026-03-07":5,"2026-03-13":5,"2026-03-20":5,"2026-03-24":5,"2026-04-02":5,"2026-04-06":6,"2026-04-13":5,"2026-04-20":5,"2026-04-23":5,"2026-05-02":5,"2026-05-08":5,"2026-05-14":6,"2026-05-21":5,"2026-05-25":5,"2026-06-03":5,"2026-06-06":5,"2026-06-14":5,"2026-06-21":5,"2026-06-24":6,"2026-07-03":5,"2026-07-08":5,"2026-07-15":5,"2026-07-22":5,"2026-07-26":5,"2026-08-04":6,"2026-08-07":5,"2026-08-14":5,"2026-08-22":5,"2026-08-25":5,"2026-09-03":5,"2026-09-08":6,"2026-09-14":5,"2026-09-22":5,"2026-09-26":5,"2026-10-05":5,"2026-10-08":5,"2026-10-15":6,"2026-10-23":5,"2026-10-26":5,"2026-11-04":5,"2026-11-09":5,"2026-11-15":5,"2026-11-22":6,"2026-11-27":5,"2026-12-06":5,"2026-12-09":5,"2026-12-11":46,"2026-12-12":1,"2026-12-13":1,"2026-12-14":2,"2026-12-15":2,"2026-12-16":2,"2026-12-17":2,"2026-12-18":2};
   var HM_MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var HM_DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
   function hmDateUTC(ms) { return new Date(ms); }
@@ -1181,7 +1181,7 @@
     "dsa": {
       title: "DSA — LeetCode in Java", path: "~/DSA",
       desc: "My daily problem-solving log: LeetCode problems solved in Java, organised in LeetHub-style folders by problem. One new problem every day, pushed the same day as exactly one commit — the commit history is the streak, and the heatmap above is drawn from it.",
-      metrics: ["200 solved — 145 Easy · 54 Medium · 1 Hard", "340 commits in the DSA repo (one question = one commit)", "Daily Java streak, running since December 2026"],
+      metrics: ["201 solved — 146 Easy · 54 Medium · 1 Hard", "342 commits in the DSA repo (one question = one commit)", "Daily Java streak, running since December 2026"],
       links: [["Browse solutions ↗", "https://github.com/the-sparsh-shukla/DSA"], ["LeetCode profile ↗", "https://leetcode.com/u/sparsh-shukla"], ["See the streak heatmap ↓", "#stats"]]
     },
     "studyloop": {
@@ -1275,7 +1275,7 @@
   }
   function buildPaletteItems() {
     var items = [];
-    [["Home", "#top", "top home hero"], ["About", "#about", "about sparsh bio"], ["My Journey roadmap", "#roadmap", "roadmap journey timeline milestones"], ["Projects", "#projects", "projects repos work"], ["Tiny Computer playground", "#playground", "playground tiny computer run code debug assembler"], ["Skills", "#skills", "skills java python stack"], ["Stats & streak heatmap", "#stats", "stats streak heatmap leetcode dsa commits"], ["Connect", "#connect", "connect contact links github linkedin"]].forEach(function (s) {
+    [["Home", "#top", "top home hero"], ["About", "#about", "about sparsh bio"], ["Terminal", "#terminal", "terminal shell commandline help projects streak"], ["My Journey roadmap", "#roadmap", "roadmap journey timeline milestones"], ["Projects", "#projects", "projects repos work"], ["Tiny Computer playground", "#playground", "playground tiny computer run code debug assembler"], ["Live labs", "#labs", "labs studyloop sm2 json uuid base64 tools demo"], ["Skills", "#skills", "skills java python stack"], ["Stats & streak heatmap", "#stats", "stats streak heatmap leetcode dsa commits"], ["Connect", "#connect", "connect contact links github linkedin"]].forEach(function (s) {
       items.push({ title: s[0], type: "Section", keys: s[2], run: function () { paletteJump(s[1]); } });
     });
     Object.keys(PROJECT_DETAILS).forEach(function (slug) {
@@ -1285,6 +1285,7 @@
     items.push({ title: "Playground — load Countdown (debugger preset)", type: "Playground", keys: "countdown breakpoint debug loop", run: function () { paletteJump("#playground"); pgLoadExample("countdown"); } });
     items.push({ title: "Playground — load Hello", type: "Playground", keys: "hello example run", run: function () { paletteJump("#playground"); pgLoadExample("hello"); } });
     items.push({ title: "Toggle day / night skyline", type: "Action", keys: "sky theme day night", run: function () { closePalette(); applySkyTheme(!document.body.classList.contains("day-sky"), true); paletteJump("#top"); } });
+    items.push({ title: "Play my DSA streak as music", type: "Action", keys: "music play heatmap song streak sound melody", run: function () { paletteJump("#stats"); setTimeout(function () { playStreakMusic(); }, 400); } });
     items.push({ title: "Copy link to this page", type: "Action", keys: "copy share link url", run: function () { closePalette(); copyPageLink(); } });
     items.push({ title: "Print résumé", type: "Action", keys: "print resume cv pdf", run: function () { closePalette(); window.print(); } });
     [["GitHub ↗", "https://github.com/the-sparsh-shukla"], ["LeetCode ↗", "https://leetcode.com/u/sparsh-shukla"], ["Codeforces ↗", "https://codeforces.com/profile/sparshshukla"], ["LinkedIn ↗", "https://www.linkedin.com/in/sparsh-shukla"]].forEach(function (l) {
@@ -1432,6 +1433,521 @@
   if (copyBtn) copyBtn.addEventListener("click", copyPageLink);
   var printBtn = document.getElementById("printBtn");
   if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
+
+
+  /* ============ extraordinary layer (18 Dec 2026) ============ */
+  function copyTextValue(text, doneMsg) {
+    function finish(ok) { showToast(ok ? doneMsg : "Copy failed - select the text and copy it manually."); return ok; }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta); return finish(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return finish(true); }, function () { return fallback(); });
+    }
+    return fallback();
+  }
+  document.querySelectorAll("[data-copy-target]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var el = document.getElementById(btn.getAttribute("data-copy-target"));
+      if (!el) return;
+      var val = ("value" in el) ? el.value : el.textContent;
+      if (!val) { showToast("Nothing to copy yet."); return; }
+      copyTextValue(val, "Copied to clipboard.");
+    });
+  });
+
+  /* fast, skippable boot intro (stays hidden under reduced motion / no-JS) */
+  var bootDismiss = function () {};
+  (function initBoot() {
+    var boot = document.getElementById("bootIntro");
+    if (!boot || prefersReduced) return;
+    boot.hidden = false;
+    var done = false;
+    bootDismiss = function () {
+      if (done) return; done = true;
+      boot.classList.add("is-done");
+      setTimeout(function () { boot.hidden = true; }, 280);
+    };
+    boot.addEventListener("click", bootDismiss);
+    window.addEventListener("keydown", bootDismiss, { once: true });
+    setTimeout(bootDismiss, 1150);
+  })();
+
+  /* aurora layer above the particle network; pauses when hidden, fps-adaptive */
+  var auroraState = { enabled: false, running: false, fps: 0 };
+  (function initAurora() {
+    var canvas = document.getElementById("auroraCanvas");
+    if (!canvas || prefersReduced) return;
+    if (760 > window.innerWidth) return;
+    var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    if (coarse) return;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    auroraState.enabled = true;
+    var stars = [];
+    for (var i = 0; i < 90; i++) stars.push({ x: Math.random(), y: Math.random(), p: Math.random() * 6.28, d: Math.random() });
+    var pointer = { x: 0, tx: 0 };
+    var rafId = null, frames = 0, lastFps = performance.now(), started = performance.now();
+    function resize() {
+      canvas.width = Math.max(320, Math.floor(window.innerWidth / 2));
+      canvas.height = Math.max(240, Math.floor(window.innerHeight / 2));
+      canvas.style.width = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
+    }
+    function draw(t) {
+      var w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      pointer.x += (pointer.tx - pointer.x) * 0.04;
+      var lift = Math.min(window.scrollY * 0.04, 60);
+      ctx.globalCompositeOperation = "lighter";
+      var blobs = [[.16, .18, "rgba(34,211,238,.20)"], [.55, .08, "rgba(163,230,53,.13)"], [.85, .28, "rgba(251,113,133,.12)"], [.38, .62, "rgba(167,139,250,.14)"], [.72, .78, "rgba(255,161,22,.10)"]];
+      blobs.forEach(function (b, bi) {
+        var cx = (b[0] + Math.sin(t * 0.00011 + bi * 1.7) * 0.045 + pointer.x * 0.05) * w;
+        var cy = (b[1] + Math.cos(t * 0.00009 + bi) * 0.03) * h + lift * 0.2;
+        var r = Math.max(w, h) * 0.42;
+        var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+        g.addColorStop(0, b[2]); g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "rgba(226,246,255,.8)";
+      stars.forEach(function (s) {
+        ctx.globalAlpha = 0.25 + 0.6 * Math.abs(Math.sin(t * 0.001 + s.p));
+        ctx.fillRect(s.x * w, (s.y * h + lift * s.d) % h, 1.4, 1.4);
+      });
+      ctx.globalAlpha = 1;
+    }
+    function loop(t) {
+      if (!auroraState.running) return;
+      frames++;
+      if (t - lastFps >= 1000) {
+        auroraState.fps = frames; frames = 0; lastFps = t;
+        if (t - started > 2500 && 24 > auroraState.fps) { stopAurora(); return; }
+      }
+      draw(t); rafId = requestAnimationFrame(loop);
+    }
+    function startAurora() {
+      if (auroraState.running || !auroraState.enabled) return;
+      auroraState.running = true; started = performance.now(); lastFps = started; frames = 0;
+      rafId = requestAnimationFrame(loop);
+    }
+    function stopAurora() {
+      auroraState.running = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null; canvas.style.display = "none";
+    }
+    window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener("pointermove", function (e) { pointer.tx = e.clientX / Math.max(1, window.innerWidth) - 0.5; }, { passive: true });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { auroraState.running = false; if (rafId) cancelAnimationFrame(rafId); rafId = null; }
+      else startAurora();
+    });
+    resize(); startAurora();
+  })();
+
+  /* sticky chapter side-nav (desktop) with scroll progress + active section */
+  (function initChapterNav() {
+    var navEl = document.getElementById("chapterNav");
+    if (!navEl) return;
+    var links = Array.prototype.slice.call(navEl.querySelectorAll("[data-chapter]"));
+    var fill = document.getElementById("chapterFill");
+    function setActive(id) {
+      links.forEach(function (a) {
+        var on = a.getAttribute("data-chapter") === id;
+        a.classList.toggle("is-active", on);
+        if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      });
+    }
+    links.forEach(function (a) {
+      a.addEventListener("click", function (e) { e.preventDefault(); paletteJump("#" + a.getAttribute("data-chapter")); });
+    });
+    var sections = links.map(function (a) { return document.getElementById(a.getAttribute("data-chapter")); }).filter(function (s) { return !!s; });
+    var hasIO = "IntersectionObserver" in window;
+    if (hasIO) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+      }, { rootMargin: "-42% 0px -52% 0px", threshold: 0 });
+      sections.forEach(function (s) { io.observe(s); });
+    }
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        if (fill) fill.style.height = pct + "%";
+        if (!hasIO) {
+          var current = sections[0] || null;
+          sections.forEach(function (s) { if (s.getBoundingClientRect().top < window.innerHeight * 0.45) current = s; });
+          if (current) setActive(current.id);
+        }
+      });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  })();
+
+  /* interactive portfolio terminal */
+  var dsaSortedDates = Object.keys(DSA_BY_DATE).sort();
+  var dsaTotalCommits = 0;
+  dsaSortedDates.forEach(function (d) { dsaTotalCommits += DSA_BY_DATE[d] || 0; });
+  function terminalOutput(raw) {
+    var original = String(raw || "").trim();
+    var lower = original.toLowerCase();
+    var parts = lower.split(/\s+/).filter(function (x) { return !!x; });
+    var cmd = parts[0] || "";
+    if (cmd === "clear") return null;
+    if (cmd === "echo") return original.slice(4).trim();
+    if (cmd === "help") return [
+      "Available commands:",
+      "  help       show this list",
+      "  projects   featured repos",
+      "  skills     stack + proof",
+      "  streak     LeetCode + DSA numbers (verified live, 18 Dec 2026)",
+      "  tiny       Tiny Computer in Java",
+      "  studyloop  StudyLoop SM-2 planner",
+      "  labs       jump to the live labs",
+      "  socials    GitHub / LeetCode / Codeforces / LinkedIn",
+      "  contact    same links, contact-style",
+      "  about      whoami",
+      "  echo ...  print text",
+      "  date       current date and time",
+      "  clear      wipe this pane"
+    ].join("\n");
+    if (cmd === "projects") return [
+      "Featured repos:",
+      "  tiny-computer-java  assembler + CPU + --debug debugger (33 checks)",
+      "  DSA                 daily LeetCode in Java, one commit per question",
+      "  studyloop           SM-2 spaced-repetition planner (38 tests)",
+      "  dev-toolkit         25 small developer utilities, stdlib only",
+      "  DSV-PROJECT         11 data-science experiments",
+      "  Student-Performance-Predictor  ML pass/fail model"
+    ].join("\n");
+    if (cmd === "skills") return "Java 17/21 · DSA patterns · assemblers and CPUs\nPython 3.10+ · Pandas / NumPy / scikit-learn · CLIs\nGit and GitHub · GitHub Pages · CI · HTML / CSS / JS";
+    if (cmd === "streak" || cmd === "stats") return "201 LeetCode solved (146 Easy / 54 Medium / 1 Hard)\n" + dsaTotalCommits + " DSA commits · " + dsaSortedDates.length + " active days (" + (dsaSortedDates[0] || "-") + " to " + (dsaSortedDates[dsaSortedDates.length - 1] || "-") + ")\nLatest solve: 461 Hamming Distance (18 Dec 2026)\nOne problem = one commit in the DSA repo.";
+    if (cmd === "tiny") return "Tiny Computer in Java - assembler + CPU + --debug debugger\n33 checks passing · CI green on Java 17 and 21\nTry it below in the Tiny Computer playground.";
+    if (cmd === "studyloop") return "StudyLoop - SM-2 spaced-repetition planner (Python)\n38 tests passing · CI on Python 3.10-3.13\nTry the live SM-2 demo in Labs below.";
+    if (cmd === "socials" || cmd === "contact" || cmd === "links") return "GitHub     https://github.com/the-sparsh-shukla\nLeetCode   https://leetcode.com/u/sparsh-shukla\nCodeforces https://codeforces.com/profile/sparshshukla\nLinkedIn   https://www.linkedin.com/in/sparsh-shukla";
+    if (cmd === "about" || cmd === "whoami") return "Sparsh Shukla - B.Tech CSE (2nd year), Institute of Engineering & Technology.\nCode. Learn. Build.";
+    if (cmd === "labs") return "Opening Labs - SM-2 demo plus JSON / UUID / Base64 tools...";
+    if (cmd === "date") return new Date().toString();
+    if (cmd === "open") {
+      var map = { home: "#top", stats: "#stats", terminal: "#terminal", about: "#about", journey: "#roadmap", roadmap: "#roadmap", projects: "#projects", playground: "#playground", labs: "#labs", skills: "#skills", connect: "#connect" };
+      var dest = map[parts[1] || ""];
+      return dest ? ("Opening " + parts[1] + "...") : "Usage: open stats terminal about journey projects playground labs skills connect]";
+    }
+    return 'command not found: ' + cmd + '\nType "help" for commands.';
+  }
+  var termIo = document.getElementById("termIo");
+  var termForm = document.getElementById("termForm");
+  var termInput = document.getElementById("termInput");
+  var termHistory = [], termHistoryIndex = -1;
+  function printTerm(text, cls) {
+    if (!termIo) return;
+    var p = document.createElement("p");
+    p.className = "term-line" + (cls ? " " + cls : "");
+    p.textContent = text;
+    termIo.appendChild(p);
+    while (termIo.children.length > 140) termIo.removeChild(termIo.firstChild);
+    termIo.scrollTop = termIo.scrollHeight;
+  }
+  function runTerminalCommand(raw) {
+    var trimmed = String(raw || "").trim();
+    if (!trimmed) return "";
+    printTerm("$ " + trimmed, "term-echo");
+    var out = terminalOutput(trimmed);
+    if (out === null) {
+      if (termIo) termIo.innerHTML = "";
+      printTerm("Pane cleared. Type \"help\" to begin.", "term-dim");
+      return "";
+    }
+    printTerm(out);
+    var cmd = trimmed.toLowerCase().split(/\s+/)[0];
+    if (cmd === "labs") setTimeout(function () { paletteJump("#labs"); }, 300);
+    if (cmd === "open") {
+      var map2 = { home: "#top", stats: "#stats", terminal: "#terminal", about: "#about", journey: "#roadmap", roadmap: "#roadmap", projects: "#projects", playground: "#playground", labs: "#labs", skills: "#skills", connect: "#connect" };
+      var target = trimmed.toLowerCase().split(/\s+/)[1];
+      if (map2[target]) setTimeout(function () { paletteJump(map2[target]); }, 300);
+    }
+    return out;
+  }
+  if (termIo && termForm && termInput) {
+    printTerm("SparshOS 2.0 - portfolio shell. Type \"help\" and press Enter.", "term-dim");
+    printTerm("Try: projects · streak · tiny · studyloop · socials", "term-dim");
+    termForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var val = termInput.value;
+      if (val.trim() && termHistory[termHistory.length - 1] !== val.trim()) termHistory.push(val.trim());
+      termHistoryIndex = termHistory.length;
+      runTerminalCommand(val);
+      termInput.value = "";
+      termInput.focus();
+    });
+    termInput.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (termHistory.length && termHistoryIndex > 0) { termHistoryIndex--; termInput.value = termHistory[termHistoryIndex]; }
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (termHistoryIndex < termHistory.length - 1) { termHistoryIndex++; termInput.value = termHistory[termHistoryIndex]; }
+        else { termHistoryIndex = termHistory.length; termInput.value = ""; }
+      }
+    });
+    document.querySelectorAll("[data-term-cmd]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var c = btn.getAttribute("data-term-cmd");
+        runTerminalCommand(c);
+        termInput.focus();
+      });
+    });
+    var shell = document.querySelector(".term-shell");
+    if (shell) shell.addEventListener("click", function (e) {
+      if (!e.target.closest || !e.target.closest("button")) termInput.focus();
+    });
+  }
+
+  /* StudyLoop SM-2 demo */
+  var sm2Queue = [];
+  function sm2Next(state, grade) {
+    var ease = state && state.ease ? state.ease : 2.5;
+    var reps = state && state.reps ? state.reps : 0;
+    var interval = state && state.interval ? state.interval : 0;
+    if (grade === "again") return { reps: 0, ease: Math.max(1.3, ease), interval: 0, repeat: "10 min" };
+    var nextInterval;
+    if (reps === 0) nextInterval = 1;
+    else if (reps === 1) nextInterval = 6;
+    else nextInterval = Math.max(1, Math.round(interval * ease));
+    var nextEase = ease;
+    if (grade === "easy") nextEase = Math.min(2.8, Math.round((ease + 0.15) * 100) / 100);
+    return { reps: reps + 1, ease: nextEase, interval: nextInterval, repeat: nextInterval === 1 ? "1 day" : nextInterval + " days" };
+  }
+  (function initSm2() {
+    var termInput2 = document.getElementById("sm2Term");
+    var addBtn = document.getElementById("sm2Add");
+    var curEl = document.getElementById("sm2Current");
+    var metaEl = document.getElementById("sm2Meta");
+    var resEl = document.getElementById("sm2Result");
+    var queueEl = document.getElementById("sm2Queue");
+    var gradeBtns = Array.prototype.slice.call(document.querySelectorAll(".sm2-grade"));
+    if (!termInput2 || !addBtn || !curEl) return;
+    function render(resultText) {
+      var cur = sm2Queue[0] || null;
+      curEl.textContent = cur ? cur.term : "No term yet";
+      if (metaEl) metaEl.textContent = cur ? ("repetitions " + cur.reps + " · ease " + Number(cur.ease).toFixed(2) + " · interval " + cur.interval + (cur.interval === 1 ? " day" : " days")) : "Add a term to start reviewing.";
+      if (queueEl) queueEl.textContent = sm2Queue.length ? ("Queue: " + sm2Queue.map(function (q) { return q.term; }).join(" → ")) : "Queue: -";
+      if (resEl && resultText) resEl.textContent = resultText;
+      gradeBtns.forEach(function (b) { b.disabled = !cur; });
+    }
+    function addTerm() {
+      var t = termInput2.value.trim();
+      if (!t) { showToast("Type a term first."); termInput2.focus(); return; }
+      sm2Queue.push({ term: t, reps: 0, ease: 2.5, interval: 0 });
+      termInput2.value = "";
+      render("Added \"" + t + "\". Grade it below - watch reps, interval and ease update.");
+      termInput2.focus();
+    }
+    addBtn.addEventListener("click", addTerm);
+    termInput2.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); addTerm(); } });
+    gradeBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var cur = sm2Queue[0];
+        if (!cur) return;
+        var grade = b.getAttribute("data-grade");
+        var nx = sm2Next(cur, grade);
+        cur.reps = nx.reps; cur.ease = nx.ease; cur.interval = nx.interval;
+        var label = grade === "again" ? "Again" : (grade === "easy" ? "Easy" : "Good");
+        var msg = label + " - next review in " + nx.repeat + " · repetition " + nx.reps + " · ease " + Number(nx.ease).toFixed(2);
+        sm2Queue.push(sm2Queue.shift());
+        render(msg);
+      });
+    });
+    render();
+  })();
+
+  /* dev-toolkit tools, client-side */
+  function formatJSONText(text) { return JSON.stringify(JSON.parse(String(text)), null, 2); }
+  function minifyJSONText(text) { return JSON.stringify(JSON.parse(String(text))); }
+  function uuidv4() {
+    if (window.crypto && window.crypto.randomUUID) return window.crypto.randomUUID();
+    var bytes = new Uint8Array(16);
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+    else for (var i = 0; i < 16; i++) bytes[i] = Math.floor(Math.random() * 256);
+    bytes[6] = (bytes[6] & 15) | 64; bytes[8] = (bytes[8] & 63) | 128;
+    var hex = [];
+    for (var j = 0; j < 16; j++) hex.push(("0" + bytes[j].toString(16)).slice(-2));
+    return hex.slice(0, 4).join("") + "-" + hex.slice(4, 6).join("") + "-" + hex.slice(6, 8).join("") + "-" + hex.slice(8, 10).join("") + "-" + hex.slice(10, 16).join("");
+  }
+  function encodeB64(text) {
+    var bin = "";
+    if (window.TextEncoder) {
+      var bytes = new TextEncoder().encode(String(text));
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    } else bin = unescape(encodeURIComponent(String(text)));
+    return btoa(bin);
+  }
+  function decodeB64(text) {
+    var bin = atob(String(text).trim());
+    if (window.TextDecoder) {
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+    return decodeURIComponent(escape(bin));
+  }
+  (function initTools() {
+    var jsonIn = document.getElementById("jsonInput");
+    var jsonOut = document.getElementById("jsonOutput");
+    var jsonStatus = document.getElementById("jsonStatus");
+    function runJson(minify) {
+      if (!jsonIn || !jsonOut) return;
+      try {
+        jsonOut.value = minify ? minifyJSONText(jsonIn.value) : formatJSONText(jsonIn.value);
+        if (jsonStatus) jsonStatus.textContent = minify ? "Valid JSON - minified." : "Valid JSON - formatted.";
+      } catch (err) {
+        jsonOut.value = "";
+        if (jsonStatus) jsonStatus.textContent = "Invalid JSON: " + err.message;
+      }
+    }
+    var jf = document.getElementById("jsonFormat");
+    var jm = document.getElementById("jsonMinify");
+    if (jf) jf.addEventListener("click", function () { runJson(false); });
+    if (jm) jm.addEventListener("click", function () { runJson(true); });
+    if (jsonIn && jsonOut && jsonIn.value.trim()) runJson(false);
+    var uuidBtn = document.getElementById("uuidGen");
+    var uuidOut = document.getElementById("uuidOut");
+    var uuidStatus = document.getElementById("uuidStatus");
+    if (uuidBtn && uuidOut) uuidBtn.addEventListener("click", function () {
+      uuidOut.value = uuidv4();
+      if (uuidStatus) uuidStatus.textContent = "Fresh UUID v4 generated locally.";
+    });
+    var b64In = document.getElementById("b64Input");
+    var b64Out = document.getElementById("b64Output");
+    var b64Status = document.getElementById("b64Status");
+    var encBtn = document.getElementById("b64EncodeBtn");
+    var decBtn = document.getElementById("b64DecodeBtn");
+    if (encBtn && b64In && b64Out) encBtn.addEventListener("click", function () {
+      try { b64Out.value = encodeB64(b64In.value); if (b64Status) b64Status.textContent = "Encoded to Base64 (UTF-8 safe)."; }
+      catch (err) { b64Out.value = ""; if (b64Status) b64Status.textContent = "Encode failed: " + err.message; }
+    });
+    if (decBtn && b64In && b64Out) decBtn.addEventListener("click", function () {
+      try { b64Out.value = decodeB64(b64In.value); if (b64Status) b64Status.textContent = "Decoded from Base64 (UTF-8 safe)."; }
+      catch (err) { b64Out.value = ""; if (b64Status) b64Status.textContent = "Decode failed - is that valid Base64?"; }
+    });
+  })();
+
+  /* contribution-to-music player: DSA heatmap as a melody, Play-click only */
+  var musicState = { playing: false, timers: [], nodes: [], ctx: null, lastDate: null };
+  function musicFreqForCount(n) {
+    var degree = n < 2 ? 0 : (n < 3 ? 2 : (n < 5 ? 4 : (n < 7 ? 5 : (n < 11 ? 7 : 9))));
+    var steps = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21];
+    return 196 * Math.pow(2, steps[degree] / 12);
+  }
+  function musicHighlight(date) {
+    var grid = document.getElementById("heatmapGrid");
+    if (!grid) return null;
+    var prev = grid.querySelector(".hm-cell.is-playing");
+    if (prev) prev.classList.remove("is-playing");
+    if (!date) return null;
+    var cell = grid.querySelector('[data-date="' + date + '"]');
+    if (cell) cell.classList.add("is-playing");
+    return cell;
+  }
+  function setMusicStatus(t) { var el = document.getElementById("musicStatus"); if (el) el.textContent = t; }
+  function setMusicButtons() {
+    var p = document.getElementById("musicPlayBtn");
+    var s = document.getElementById("musicStopBtn");
+    if (p) p.disabled = musicState.playing;
+    if (s) s.disabled = !musicState.playing;
+  }
+  function stopStreakMusic(completed) {
+    musicState.timers.forEach(function (t) { clearTimeout(t); });
+    musicState.timers = [];
+    musicState.nodes.forEach(function (o) { try { o.stop(); } catch (e) {} try { o.disconnect(); } catch (e) {} });
+    musicState.nodes = [];
+    musicHighlight(null);
+    var was = musicState.playing;
+    musicState.playing = false;
+    setMusicButtons();
+    if (was || completed) setMusicStatus(completed ? ("Finished - " + dsaSortedDates.length + " active days played.") : "Stopped.");
+  }
+  function playStreakMusic() {
+    if (musicState.playing) return;
+    var dates = dsaSortedDates.slice();
+    if (!dates.length) { setMusicStatus("No commit days to play yet."); return; }
+    var soundOk = true;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) soundOk = false;
+      else {
+        if (!musicState.ctx) musicState.ctx = new AC();
+        if (musicState.ctx.state === "suspended") musicState.ctx.resume();
+      }
+    } catch (e) { soundOk = false; }
+    musicState.playing = true;
+    setMusicButtons();
+    setMusicStatus(soundOk ? ("Playing " + dates.length + " active days...") : "Sound unavailable in this browser - playing highlights only.");
+    var muteEl = document.getElementById("musicMute");
+    dates.forEach(function (date, i) {
+      var timer = setTimeout(function () {
+        musicHighlight(date);
+        musicState.lastDate = date;
+        if (soundOk && musicState.ctx && !(muteEl && muteEl.checked)) {
+          try {
+            var osc = musicState.ctx.createOscillator();
+            var gain = musicState.ctx.createGain();
+            var now = musicState.ctx.currentTime;
+            osc.type = "sine";
+            osc.frequency.value = musicFreqForCount(DSA_BY_DATE[date] || 0);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(0.12, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+            osc.connect(gain); gain.connect(musicState.ctx.destination);
+            osc.start(now); osc.stop(now + 0.18);
+            musicState.nodes.push(osc);
+          } catch (e) {}
+        }
+      }, i * 150);
+      musicState.timers.push(timer);
+    });
+    musicState.timers.push(setTimeout(function () { stopStreakMusic(true); }, dates.length * 150 + 250));
+  }
+  (function initMusicButtons() {
+    var playBtn = document.getElementById("musicPlayBtn");
+    var stopBtn = document.getElementById("musicStopBtn");
+    if (playBtn) playBtn.addEventListener("click", playStreakMusic);
+    if (stopBtn) stopBtn.addEventListener("click", function () { stopStreakMusic(false); });
+    setMusicButtons();
+  })();
+
+  /* spotlight hover on cards (fine pointers only; extends the project-card glow) */
+  if (finePointer && !prefersReduced) {
+    document.addEventListener("pointermove", function (e) {
+      var card = e.target && e.target.closest ? e.target.closest(".stat-card,.skill-panel,.leetcode-panel,.connect-card,.lab-panel,.term-shell") : null;
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (((e.clientX - r.left) / Math.max(1, r.width)) * 100) + "%");
+      card.style.setProperty("--my", (((e.clientY - r.top) / Math.max(1, r.height)) * 100) + "%");
+    }, { passive: true });
+  }
+
+  window.__extraordinary = {
+    version: "extraordinary-1",
+    bootDismiss: function () { return bootDismiss(); },
+    auroraState: auroraState,
+    terminalOutput: terminalOutput,
+    runTerminalCommand: runTerminalCommand,
+    sm2Next: sm2Next,
+    getSm2Queue: function () { return sm2Queue.map(function (q) { return { term: q.term, reps: q.reps, ease: q.ease, interval: q.interval }; }); },
+    tools: { formatJSON: formatJSONText, minifyJSON: minifyJSONText, uuid: uuidv4, encodeBase64: encodeB64, decodeBase64: decodeB64 },
+    playStreakMusic: playStreakMusic,
+    stopStreakMusic: stopStreakMusic,
+    musicState: musicState
+  };
 
   /* test/debug hooks (harmless, used by the build verification) */
   window.__portfolioData = { dsaByDate: DSA_BY_DATE, projectDetails: PROJECT_DETAILS, paletteItems: PALETTE_ITEMS };

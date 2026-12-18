@@ -7,14 +7,14 @@
 <meta name="description" content="Portfolio of Sparsh Shukla — B.Tech CSE (2nd year) at the Institute of Engineering & Technology. Building a tiny computer in Java, solving LeetCode daily, and shipping Python tools.">
 <meta name="author" content="Sparsh Shukla">
 <meta property="og:title" content="Sparsh Shukla — Code. Learn. Build.">
-<meta property="og:description" content="Tiny Computer in Java · 200 LeetCode solved in Java · StudyLoop · Python data & ML projects.">
+<meta property="og:description" content="Tiny Computer in Java · 201 LeetCode solved in Java · StudyLoop · Python data & ML projects.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://the-sparsh-shukla.github.io/">
 <meta property="og:image" content="https://avatars.githubusercontent.com/u/250877740?v=4">
 <meta property="og:image:alt" content="Sparsh Shukla on GitHub">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Sparsh Shukla — Code. Learn. Build.">
-<meta name="twitter:description" content="Tiny Computer in Java · 200 LeetCode solved in Java · StudyLoop · Python data & ML projects.">
+<meta name="twitter:description" content="Tiny Computer in Java · 201 LeetCode solved in Java · StudyLoop · Python data & ML projects.">
 <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/250877740?v=4">
 <link rel="canonical" href="https://the-sparsh-shukla.github.io/">
 <meta name="theme-color" content="#060a13">
@@ -26,8 +26,19 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="boot-intro" id="bootIntro" hidden role="status" aria-label="Loading the Sparsh Shukla portfolio">
+  <div class="boot-card">
+    <p class="boot-mark" aria-hidden="true">S>_ </p>
+    <p class="boot-name">Sparsh Shukla</p>
+    <p class="boot-sub">Code. Learn. Build.</p>
+    <p class="boot-stats">201 LeetCode solved · 342 DSA commits · 33 checks · 38 tests</p>
+    <p class="boot-skip">click or press any key to skip</p>
+  </div>
+</div>
+
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 <canvas id="bgNetwork" aria-hidden="true"></canvas>
+<canvas id="auroraCanvas" aria-hidden="true"></canvas>
 <div id="cursorGlow" aria-hidden="true"></div>
 
 <header class="site-header">
@@ -44,6 +55,8 @@
       <a href="#projects">Projects</a>
       <a href="#roadmap">Journey</a>
       <a href="#playground">Playground</a>
+      <a href="#terminal">Terminal</a>
+      <a href="#labs">Labs</a>
       <a href="#skills">Skills</a>
       <a href="#stats">Stats</a>
       <a href="#connect">Connect</a>
@@ -52,6 +65,20 @@
     </nav>
   </div>
 </header>
+
+<nav class="chapter-nav" id="chapterNav" aria-label="Chapters">
+  <span class="chapter-progress" aria-hidden="true"><span id="chapterFill"></span></span>
+  <a class="chapter-link" href="#top" data-chapter="top"><span class="chapter-label">Home</span><span class="chapter-dot" aria-hidden="true"></span></a>
+  <a class="chapter-link" href="#stats" data-chapter="stats"><span class="chapter-label">Stats</span><span class="chapter-dot" aria-hidden="true"></span></a>
+  <a class="chapter-link" href="#terminal" data-chapter="terminal"><span class="chapter-label">Terminal</span><span class="chapter-dot" aria-hidden="true"></span></a>
+  <a class="chapter-link" href="#about" data-chapter="about"><span class="chapter-label">About</span><span class="chapter-dot" aria-hidden="true"></span></a>
+  <a class="chapter-link" href="#roadmap" data-chapter="roadmap"><span class="chapter-label">Journey</span><span class="chapter-dot" aria-hidden="true"></span></a>
+  <a class="chapter-link" href="#projects" data-chapter="projects"><span class="chapter-label">Projects</span><span class="chapter-dot" aria-hidden="true"></span></a>
+  <a class="chapter-link" href="#playground" data-chapter="playground"><span class="chapter-label">Playground</span><span class="chapter-dot" aria-hidden="true"></span></a>
+  <a class="chapter-link" href="#labs" data-chapter="labs"><span class="chapter-label">Labs</span><span class="chapter-dot" aria-hidden="true"></span></a>
+  <a class="chapter-link" href="#skills" data-chapter="skills"><span class="chapter-label">Skills</span><span class="chapter-dot" aria-hidden="true"></span></a>
+  <a class="chapter-link" href="#connect" data-chapter="connect"><span class="chapter-label">Connect</span><span class="chapter-dot" aria-hidden="true"></span></a>
+</nav>
 
 <main id="main">
   <!-- ============ HERO ============ -->
@@ -75,7 +102,7 @@
           <a class="btn btn-ghost" href="#playground" data-magnetic>▶ Play with the Tiny Computer</a>
         </div>
         <ul class="hero-chips" aria-label="Highlights">
-          <li><strong>200</strong> LeetCode solved</li>
+          <li><strong>201</strong> LeetCode solved</li>
           <li><strong>33</strong> checks passing</li>
           <li><strong>27</strong> public repos</li>
         </ul>
@@ -108,8 +135,8 @@
   <!-- ============ TECH MARQUEE ============ -->
   <div class="marquee" aria-label="Java, DSA, Python, Tiny Computer in Java, StudyLoop and more">
     <div class="marquee-track">
-      <span class="mq-set"><span>Java 17/21</span><span class="sep" aria-hidden="true">&#10022;</span><span>DSA daily streak</span><span class="sep" aria-hidden="true">&#10022;</span><span>LeetCode &middot; 200 solved</span><span class="sep" aria-hidden="true">&#10022;</span><span>Tiny Computer in Java</span><span class="sep" aria-hidden="true">&#10022;</span><span>StudyLoop</span><span class="sep" aria-hidden="true">&#10022;</span><span>Python tools</span><span class="sep" aria-hidden="true">&#10022;</span><span>Data &amp; ML</span><span class="sep" aria-hidden="true">&#10022;</span><span>GitHub Pages</span><span class="sep" aria-hidden="true">&#10022;</span><span>CI green</span><span class="sep" aria-hidden="true">&#10022;</span></span>
-      <span class="mq-set" aria-hidden="true"><span>Java 17/21</span><span class="sep" aria-hidden="true">&#10022;</span><span>DSA daily streak</span><span class="sep" aria-hidden="true">&#10022;</span><span>LeetCode &middot; 200 solved</span><span class="sep" aria-hidden="true">&#10022;</span><span>Tiny Computer in Java</span><span class="sep" aria-hidden="true">&#10022;</span><span>StudyLoop</span><span class="sep" aria-hidden="true">&#10022;</span><span>Python tools</span><span class="sep" aria-hidden="true">&#10022;</span><span>Data &amp; ML</span><span class="sep" aria-hidden="true">&#10022;</span><span>GitHub Pages</span><span class="sep" aria-hidden="true">&#10022;</span><span>CI green</span><span class="sep" aria-hidden="true">&#10022;</span></span>
+      <span class="mq-set"><span>Java 17/21</span><span class="sep" aria-hidden="true">&#10022;</span><span>DSA daily streak</span><span class="sep" aria-hidden="true">&#10022;</span><span>LeetCode &middot; 201 solved</span><span class="sep" aria-hidden="true">&#10022;</span><span>Tiny Computer in Java</span><span class="sep" aria-hidden="true">&#10022;</span><span>StudyLoop</span><span class="sep" aria-hidden="true">&#10022;</span><span>Python tools</span><span class="sep" aria-hidden="true">&#10022;</span><span>Data &amp; ML</span><span class="sep" aria-hidden="true">&#10022;</span><span>GitHub Pages</span><span class="sep" aria-hidden="true">&#10022;</span><span>CI green</span><span class="sep" aria-hidden="true">&#10022;</span></span>
+      <span class="mq-set" aria-hidden="true"><span>Java 17/21</span><span class="sep" aria-hidden="true">&#10022;</span><span>DSA daily streak</span><span class="sep" aria-hidden="true">&#10022;</span><span>LeetCode &middot; 201 solved</span><span class="sep" aria-hidden="true">&#10022;</span><span>Tiny Computer in Java</span><span class="sep" aria-hidden="true">&#10022;</span><span>StudyLoop</span><span class="sep" aria-hidden="true">&#10022;</span><span>Python tools</span><span class="sep" aria-hidden="true">&#10022;</span><span>Data &amp; ML</span><span class="sep" aria-hidden="true">&#10022;</span><span>GitHub Pages</span><span class="sep" aria-hidden="true">&#10022;</span><span>CI green</span><span class="sep" aria-hidden="true">&#10022;</span></span>
     </div>
   </div>
 
@@ -119,12 +146,12 @@
       <h2 id="statsHeading" class="section-title reveal">Numbers I can point at <span class="section-sub">verified live · 18 Dec 2026</span></h2>
       <div class="stats-grid">
         <div class="stat-card reveal">
-          <p class="stat-num"><span data-count="200">0</span></p>
+          <p class="stat-num"><span data-count="201">0</span></p>
           <p class="stat-label">LeetCode problems solved</p>
-          <p class="stat-note">145 Easy · 54 Medium · 1 Hard — all in Java, one commit each</p>
+          <p class="stat-note">146 Easy · 54 Medium · 1 Hard — all in Java, one commit each</p>
         </div>
         <div class="stat-card reveal">
-          <p class="stat-num"><span data-count="340">0</span></p>
+          <p class="stat-num"><span data-count="342">0</span></p>
           <p class="stat-label">Commits in the DSA repo</p>
           <p class="stat-note">One question = one commit. The history tells the story.</p>
         </div>
@@ -144,7 +171,7 @@
           <h3>LeetCode difficulty split</h3>
           <a href="https://leetcode.com/u/sparsh-shukla" target="_blank" rel="noopener">@sparsh-shukla ↗</a>
         </div>
-        <div class="bar-row"><span class="bar-label">Easy</span><span class="bar-track"><span class="bar-fill bar-easy" style="--w:100%"></span></span><span class="bar-val">145</span></div>
+        <div class="bar-row"><span class="bar-label">Easy</span><span class="bar-track"><span class="bar-fill bar-easy" style="--w:100%"></span></span><span class="bar-val">146</span></div>
         <div class="bar-row"><span class="bar-label">Medium</span><span class="bar-track"><span class="bar-fill bar-med" style="--w:37%"></span></span><span class="bar-val">54</span></div>
         <div class="bar-row"><span class="bar-label">Hard</span><span class="bar-track"><span class="bar-fill bar-hard" style="--w:2%"></span></span><span class="bar-val">1</span></div>
         <p class="panel-note">Daily streak running since December — next problem lands tomorrow morning, in Java.</p>
@@ -153,7 +180,7 @@
         <div class="heatmap-head">
           <div>
             <h3>DSA streak heatmap</h3>
-            <p class="heatmap-sub" id="heatmapTotals">340 commits · 62 active days</p>
+            <p class="heatmap-sub" id="heatmapTotals">342 commits · 63 active days</p>
           </div>
           <a href="https://github.com/the-sparsh-shukla/DSA" target="_blank" rel="noopener">DSA repo ↗</a>
         </div>
@@ -164,12 +191,50 @@
           <p id="heatmapDetail" class="heatmap-detail">Every square is a day in 2026 — hover, tap or tab to one for its commit count.</p>
           <p class="heatmap-legend" aria-hidden="true">Less <span class="hm-cell lvl0"></span><span class="hm-cell lvl1"></span><span class="hm-cell lvl2"></span><span class="hm-cell lvl3"></span><span class="hm-cell lvl4"></span> More</p>
         </div>
-        <p class="panel-note">Built from the DSA repo's real commit dates (GitHub API) — the same history behind the 340-commit stat above.</p>
+        <div class="music-row">
+          <button type="button" id="musicPlayBtn" class="btn btn-ghost music-btn">▶ Play streak</button>
+          <button type="button" id="musicStopBtn" class="btn btn-ghost music-btn" disabled>■ Stop</button>
+          <label class="music-toggle"><input type="checkbox" id="musicMute"> Mute</label>
+          <span id="musicStatus" class="music-status" role="status">Plays your 63 active days as a short melody - only when you press Play. No autoplay.</span>
+        </div>
+        <p class="panel-note">Built from the DSA repo's real commit dates (GitHub API) — the same history behind the 342-commit stat above. Press Play to hear it.</p>
       </div>
     </div>
   </section>
 
-  <!-- ============ ABOUT ============ -->
+    <!-- ============ INTERACTIVE TERMINAL ============ -->
+  <section class="section terminal-section" id="terminal" aria-labelledby="terminalHeading">
+    <div class="wrap">
+      <h2 id="terminalHeading" class="section-title reveal">Try the terminal <span class="section-sub">type help - it really answers</span></h2>
+      <div class="term-shell reveal">
+        <div class="terminal-bar">
+          <span class="dot dot-r" aria-hidden="true"></span>
+          <span class="dot dot-y" aria-hidden="true"></span>
+          <span class="dot dot-g" aria-hidden="true"></span>
+          <span class="terminal-title">sparsh@laptop: ~/portfolio</span>
+          <span class="terminal-live">interactive</span>
+        </div>
+        <div id="termIo" class="term-io" aria-live="polite"></div>
+        <form id="termForm" class="term-form">
+          <label class="term-form-label" for="termInput"><span aria-hidden="true">$</span><span class="sr-only">Terminal command</span></label>
+          <input id="termInput" class="term-input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="help, projects, streak, tiny...">
+          <button type="submit" class="btn btn-ghost term-run">Run</button>
+        </form>
+        <div class="term-chips" role="group" aria-label="Quick terminal commands">
+          <button type="button" class="term-chip" data-term-cmd="help">help</button>
+          <button type="button" class="term-chip" data-term-cmd="projects">projects</button>
+          <button type="button" class="term-chip" data-term-cmd="streak">streak</button>
+          <button type="button" class="term-chip" data-term-cmd="tiny">tiny</button>
+          <button type="button" class="term-chip" data-term-cmd="studyloop">studyloop</button>
+          <button type="button" class="term-chip" data-term-cmd="socials">socials</button>
+          <button type="button" class="term-chip" data-term-cmd="clear">clear</button>
+        </div>
+        <p class="term-hint">Up/Down recalls history · type <code>clear</code> to wipe the pane · try <code>tiny</code>, <code>studyloop</code>, <code>socials</code>.</p>
+      </div>
+    </div>
+  </section>
+
+<!-- ============ ABOUT ============ -->
   <section class="section" id="about" aria-labelledby="aboutHeading">
     <div class="wrap about-grid">
       <div class="about-photo reveal">
@@ -252,7 +317,7 @@
           <div class="roadmap-card">
             <p class="roadmap-date">18 Dec 2026</p>
             <h3>The debugger + this site</h3>
-            <p>Tiny Computer gains its interactive <code>--debug</code> step-through debugger, and this portfolio goes live — now with a playable Tiny Computer playground further down. <strong>27 public repos</strong> and counting: dev-toolkit, DSV lab, ML experiments, open source in public.</p>
+            <p>Tiny Computer gains its interactive <code>--debug</code> step-through debugger, and this portfolio goes live — now with a playable Tiny Computer playground further down. <strong>27 public repos</strong> and counting: dev-toolkit, DSV lab, ML experiments, open source in public. Later the same day this page went further: a real in-page terminal, live StudyLoop and dev-toolkit labs, a playable streak-to-music heatmap, chapter navigation and an aurora sky - <strong>201 solved (146 Easy)</strong> and <strong>342 DSA commits</strong> by that evening.</p>
           </div>
         </div>
 
@@ -304,9 +369,9 @@
             <span class="badge">Daily streak</span>
           </div>
           <h3>DSA — LeetCode in Java</h3>
-          <p>My daily problem-solving log: 200 LeetCode problems solved in Java, organised in LeetHub-style folders by problem. One new problem every day, pushed the same day as exactly one commit — 340 commits and counting. Arrays to DP, ready for interview revision.</p>
+          <p>My daily problem-solving log: 201 LeetCode problems solved in Java, organised in LeetHub-style folders by problem. One new problem every day, pushed the same day as exactly one commit — 342 commits and counting. Arrays to DP, ready for interview revision.</p>
           <ul class="tag-list"><li>Java</li><li>LeetCode</li><li>Algorithms</li><li>Daily streak</li></ul>
-          <p class="project-metric">200 solved · 145 Easy / 54 Medium / 1 Hard · 1 question = 1 commit</p>
+          <p class="project-metric">201 solved · 146 Easy / 54 Medium / 1 Hard · 1 question = 1 commit</p>
           <div class="project-links">
             <button type="button" class="details-btn" data-project="dsa">Details +</button>
             <a href="https://github.com/the-sparsh-shukla/DSA" target="_blank" rel="noopener">Browse solutions ↗</a>
@@ -439,7 +504,67 @@ message: DB 72, 101, 108, 108, 111, 33, 10, 0</textarea>
     </div>
   </section>
 
-  <!-- ============ SKILLS ============ -->
+    <!-- ============ LIVE LABS ============ -->
+  <section class="section labs-section" id="labs" aria-labelledby="labsHeading">
+    <div class="wrap">
+      <h2 id="labsHeading" class="section-title reveal">Live labs <span class="section-sub">two tiny apps that actually run - no server, no sign-up</span></h2>
+      <div class="labs-grid">
+        <div class="lab-panel reveal" id="sm2Lab">
+          <h3>StudyLoop SM-2 demo</h3>
+          <p class="lab-sub">The scheduling idea behind <a href="https://github.com/the-sparsh-shukla/studyloop" target="_blank" rel="noopener">StudyLoop ↗</a>: add a term, grade yourself, and watch repetitions, interval and ease update.</p>
+          <label class="lab-label" for="sm2Term">New term</label>
+          <div class="lab-row">
+            <input id="sm2Term" class="lab-input" type="text" placeholder="e.g. Binary Search Trees" autocomplete="off">
+            <button type="button" id="sm2Add" class="btn btn-primary">Add term</button>
+          </div>
+          <div class="sm2-card">
+            <p class="sm2-term" id="sm2Current">No term yet</p>
+            <p class="sm2-meta" id="sm2Meta">Add a term to start reviewing.</p>
+            <div class="sm2-grades" role="group" aria-label="Grade this term">
+              <button type="button" class="sm2-grade" data-grade="again" disabled>Again</button>
+              <button type="button" class="sm2-grade" data-grade="good" disabled>Good</button>
+              <button type="button" class="sm2-grade" data-grade="easy" disabled>Easy</button>
+            </div>
+            <p class="sm2-result" id="sm2Result" role="status">Again resets and repeats in 10 min. Good goes 1 day, then 6 days, then interval × ease. Easy jumps ahead and raises ease.</p>
+            <p class="sm2-queue" id="sm2Queue">Queue: -</p>
+          </div>
+        </div>
+        <div class="lab-panel reveal" id="toolsLab">
+          <h3>Dev toolkit - in your browser</h3>
+          <p class="lab-sub">JSON, UUID and Base64 - the same family as <a href="https://github.com/the-sparsh-shukla/dev-toolkit" target="_blank" rel="noopener">dev-toolkit ↗</a>. Everything runs locally in this tab.</p>
+          <label class="lab-label" for="jsonInput">JSON input</label>
+          <textarea id="jsonInput" class="lab-area" rows="4" spellcheck="false">{"hello": "world", "solved": 201}</textarea>
+          <div class="lab-row">
+            <button type="button" id="jsonFormat" class="btn btn-primary">Format JSON</button>
+            <button type="button" id="jsonMinify" class="btn btn-ghost">Minify</button>
+            <button type="button" class="btn btn-ghost" data-copy-target="jsonOutput">Copy output</button>
+          </div>
+          <p class="lab-status" id="jsonStatus" role="status">Formatted output appears below.</p>
+          <label class="lab-label" for="jsonOutput">JSON output</label>
+          <textarea id="jsonOutput" class="lab-area" rows="4" readonly spellcheck="false"></textarea>
+          <hr class="lab-sep">
+          <div class="lab-row">
+            <button type="button" id="uuidGen" class="btn btn-primary">Generate UUID</button>
+            <input id="uuidOut" class="lab-input lab-mono-out" type="text" readonly placeholder="xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx">
+            <button type="button" class="btn btn-ghost" data-copy-target="uuidOut">Copy</button>
+          </div>
+          <p class="lab-status" id="uuidStatus" role="status">Generates a random UUID v4 with Web Crypto.</p>
+          <label class="lab-label" for="b64Input">Base64 text</label>
+          <input id="b64Input" class="lab-input" type="text" value="Sparsh builds in Java" autocomplete="off">
+          <div class="lab-row">
+            <button type="button" id="b64EncodeBtn" class="btn btn-primary">Encode</button>
+            <button type="button" id="b64DecodeBtn" class="btn btn-ghost">Decode</button>
+            <button type="button" class="btn btn-ghost" data-copy-target="b64Output">Copy</button>
+          </div>
+          <label class="lab-label" for="b64Output">Base64 output</label>
+          <input id="b64Output" class="lab-input" type="text" readonly>
+          <p class="lab-status" id="b64Status" role="status">Encode text to Base64, or paste Base64 and decode it. UTF-8 safe.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- ============ SKILLS ============ -->
   <section class="section" id="skills" aria-labelledby="skillsHeading">
     <div class="wrap">
       <h2 id="skillsHeading" class="section-title reveal">Skills <span class="section-sub">backed by repos, not buzzwords</span></h2>
@@ -450,7 +575,7 @@ message: DB 72, 101, 108, 108, 111, 33, 10, 0</textarea>
           <ul class="chip-list">
             <li>Java 17/21</li><li>Arrays &amp; Strings</li><li>Hashing</li><li>Two Pointers</li><li>Stacks &amp; Queues</li><li>Linked Lists</li><li>Trees &amp; Heaps</li><li>Binary Search</li><li>Graphs</li><li>Dynamic Programming</li><li>Recursion</li><li>Assembler &amp; CPU design</li>
           </ul>
-          <p class="skill-proof">Proof: <a href="https://github.com/the-sparsh-shukla/DSA" target="_blank" rel="noopener">200 solved</a> · <a href="https://github.com/the-sparsh-shukla/tiny-computer-java" target="_blank" rel="noopener">Tiny Computer</a></p>
+          <p class="skill-proof">Proof: <a href="https://github.com/the-sparsh-shukla/DSA" target="_blank" rel="noopener">201 solved</a> · <a href="https://github.com/the-sparsh-shukla/tiny-computer-java" target="_blank" rel="noopener">Tiny Computer</a></p>
         </div>
         <div class="skill-panel reveal">
           <h3><span class="skill-icon" aria-hidden="true">🐍</span> Python &amp; Data / ML</h3>
@@ -487,7 +612,7 @@ message: DB 72, 101, 108, 108, 111, 33, 10, 0</textarea>
           <span class="connect-icon icon-lc" aria-hidden="true">LC</span>
           <span class="connect-name">LeetCode</span>
           <span class="connect-handle">@sparsh-shukla</span>
-          <span class="connect-note">200 solved in Java, one more every day</span>
+          <span class="connect-note">201 solved in Java, one more every day</span>
         </a>
         <a class="connect-card reveal" href="https://codeforces.com/profile/sparshshukla" target="_blank" rel="noopener">
           <span class="connect-icon icon-cf" aria-hidden="true">CF</span>
