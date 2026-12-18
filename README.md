@@ -62,6 +62,10 @@ Built on top of the crazy layer, same repo and URL. Headline stats re-verified l
 - 🌌 **Aurora layer** — pointer/scroll-reactive canvas over the particle network, pausing offscreen/hidden and falling back cleanly on small/touch/reduced-motion screens
 - 🚀 **Boot intro** — fast (about a second), skippable, and fully skipped under `prefers-reduced-motion`
 
+## ✨ Premium layer (18 Dec 2026)
+
+The extraordinary edition, refined: elegant Fraunces serif display type over the existing sans/mono system, glassmorphism surfaces with fine borders and layered shadows, a luxury editorial hero — and Sparsh's real portrait (`assets/sparsh.jpg`, also the OpenGraph image) in a framed hero portrait card and the About section. Same repo, same URL, every previous feature intact.
+
 ## 🌐 Run it locally
 
 No build step — plain HTML, CSS and JavaScript.
@@ -80,6 +84,7 @@ python3 -m http.server 8000
 ├── index.html          # the whole site
 ├── assets/
 │   ├── style.css       # theme, layout, responsive + accessible styles
+│   ├── sparsh.jpg       # Sparsh's real portrait (hero, About, og:image)
 │   └── script.js       # terminal demo, skyline, playground engine, heatmap, palette, modal, roadmap, interactive terminal, labs, music player, chapter nav, aurora
 └── README.md
 ```
