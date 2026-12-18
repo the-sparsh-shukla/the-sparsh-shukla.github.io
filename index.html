@@ -21,6 +21,7 @@
 <meta name="twitter:image" content="https://the-sparsh-shukla.github.io/assets/sparsh.jpg">
 <link rel="canonical" href="https://the-sparsh-shukla.github.io/">
 <meta name="theme-color" content="#060a13">
+<script>(function(){var h=document.documentElement;h.classList.add("js");var q=location.search||"",x=location.hash||"";var bypass=/([?&]enter=1(?:&|$))/.test(q)||x==="#portfolio"||x==="#enter"||(x.length>1&&x!=="#top");if(!bypass){h.classList.add("gate-locked");window.setTimeout(function(){if(!window.__openingGateReady){h.classList.remove("gate-locked","gate-entering");var g=document.getElementById("openingGate");if(g){g.hidden=true;g.setAttribute("aria-hidden","true");g.setAttribute("inert","");}document.querySelectorAll(".skip-link,.site-header,.chapter-nav,#main,.site-footer,.modal-backdrop,.palette-backdrop,#toast").forEach(function(el){el.removeAttribute("inert");el.removeAttribute("aria-hidden");});}},4500);}})();</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060a13'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' fill='%2322d3ee' text-anchor='middle'%3ES%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,16 +31,78 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="boot-intro" id="bootIntro" hidden role="status" aria-label="Loading the Sparsh Shukla portfolio">
-  <div class="boot-card">
-    <img class="boot-photo" src="assets/sparsh.jpg" alt="" width="92" height="92" aria-hidden="true">
-    <p class="boot-mark" aria-hidden="true">S>_ </p>
-    <p class="boot-name">Sparsh Shukla</p>
-    <p class="boot-sub">Code. Learn. Build.</p>
-    <p class="boot-stats">201 LeetCode solved · 342 DSA commits · 33 checks · 38 tests</p>
-    <p class="boot-skip">click or press any key to skip</p>
+<section class="opening-gate" id="openingGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" aria-describedby="gateHint gateCodeSummary">
+  <canvas class="gate-rain" id="gateRain" aria-hidden="true"></canvas>
+  <div class="gate-shade" aria-hidden="true"></div>
+  <div class="gate-window" id="gateWindow">
+    <div class="ide-chrome" aria-hidden="true">
+      <span class="ide-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></span>
+      <span class="ide-title">sparsh@laptop: ~/portfolio</span>
+      <span class="ide-live">● Java 17/21</span>
+    </div>
+    <div class="ide-tabs" aria-hidden="true">
+      <span class="ide-tab is-active">▣ Sparsh.java</span><span class="ide-tab">README.md</span><span class="ide-tab">tiny-computer.tc</span><span class="ide-tab ide-tab--dim">studyloop.py</span>
+    </div>
+    <div class="ide-body">
+      <aside class="ide-sidebar" aria-label="Sparsh Shukla profile">
+        <div class="gate-profile">
+          <img class="gate-photo" src="assets/sparsh.jpg" alt="Sparsh Shukla" width="900" height="1200" fetchpriority="high" decoding="async">
+          <div class="gate-profile-text">
+            <p class="gate-profile-name">Sparsh Shukla</p>
+            <p class="gate-profile-role">B.Tech CSE · 2nd year</p>
+            <p class="gate-profile-role">Institute of Engineering &amp; Technology</p>
+            <p class="gate-status"><span aria-hidden="true"></span> online · shipping daily</p>
+          </div>
+        </div>
+        <div class="file-tree" aria-hidden="true">
+          <p>EXPLORER</p>
+          <ul><li class="is-active">▾ Sparsh.java</li><li>▸ tiny-computer/</li><li>▸ DSA/</li><li>▸ studyloop/</li><li>▸ dev-toolkit/</li></ul>
+        </div>
+      </aside>
+      <div class="ide-main">
+        <p class="gate-kicker">S&gt;_ ./enter-portfolio --launch</p>
+        <p class="gate-title" id="gateTitle" data-text="Sparsh Shukla">Sparsh <span>Shukla</span></p>
+        <p class="sr-only" id="gateCodeSummary">Sparsh Shukla is a B.Tech CSE student at the Institute of Engineering and Technology. He solves one LeetCode problem in Java daily, built Tiny Computer with 33 checks, and StudyLoop with 38 tests.</p>
+        <div class="gate-code-wrap">
+          <div class="gate-code" id="gateCode" aria-hidden="true">
+            <div class="code-line"><span class="line-no">1</span><code class="gate-code-text"><span class="tok-k">public class</span> <span class="tok-c">Sparsh</span> {</code></div>
+            <div class="code-line"><span class="line-no">2</span><code class="gate-code-text">  <span class="tok-k">String</span> college = <span class="tok-s">"Institute of Engineering &amp; Technology"</span>;</code></div>
+            <div class="code-line"><span class="line-no">3</span><code class="gate-code-text">  <span class="tok-k">boolean</span> dailyDsa = <span class="tok-b">true</span>; <span class="tok-com">// Java daily, one commit</span></code></div>
+            <div class="code-line"><span class="line-no">4</span><code class="gate-code-text">  Project tiny = <span class="tok-n">new</span> <span class="tok-c">TinyComputer</span>(<span class="tok-n">33</span>);</code></div>
+            <div class="code-line"><span class="line-no">5</span><code class="gate-code-text">  Project study = <span class="tok-n">new</span> <span class="tok-c">StudyLoop</span>(<span class="tok-n">38</span>);</code></div>
+            <div class="code-line"><span class="line-no">6</span><code class="gate-code-text">  <span class="tok-com">// Code. Learn. Build.</span></code></div>
+            <div class="code-line"><span class="line-no">7</span><code class="gate-code-text">}<span class="gate-code-caret">▌</span></code></div>
+          </div>
+        </div>
+        <div class="gate-boot">
+          <div class="gate-progress" id="gateProgress" role="progressbar" aria-label="Loading portfolio modules" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="gateProgressBar"></span></div>
+          <ul class="gate-boot-list" id="gateBootList">
+            <li><span class="boot-state" aria-hidden="true">○</span> tiny-computer <b>33 checks</b></li>
+            <li><span class="boot-state" aria-hidden="true">○</span> studyloop <b>38 tests</b></li>
+            <li><span class="boot-state" aria-hidden="true">○</span> dsa-streak <b>201 solved</b></li>
+            <li><span class="boot-state" aria-hidden="true">○</span> portfolio <b>ready</b></li>
+          </ul>
+        </div>
+        <button type="button" class="gate-enter" id="gateEnter">▶ Enter Portfolio <span aria-hidden="true">↵</span></button>
+        <p class="gate-hint" id="gateHint">Click anywhere or press <kbd>Enter</kbd> · <kbd>Esc</kbd> also launches</p>
+
+        <ul class="gate-badges" aria-label="Verified stats">
+          <li><strong>201</strong><span>LeetCode solved</span></li>
+          <li><strong>342</strong><span>DSA commits</span></li>
+          <li><strong>63</strong><span>active days</span></li>
+          <li><strong>27</strong><span>public repos</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="gate-terminal" aria-hidden="true"><span class="prompt">$</span><code>./enter-portfolio --launch</code><span class="gate-term-caret">▌</span><span class="gate-term-status" id="gateTermStatus">ready — awaiting launch</span></div>
   </div>
-</div>
+  <nav class="gate-socials" aria-label="Sparsh Shukla on social media">
+    <a data-gate-link href="https://github.com/the-sparsh-shukla" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+    <a data-gate-link href="https://www.linkedin.com/in/sparsh-shukla" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+    <a data-gate-link href="https://leetcode.com/u/sparsh-shukla" target="_blank" rel="noopener">LeetCode <span aria-hidden="true">↗</span></a>
+    <a data-gate-link href="https://codeforces.com/profile/sparshshukla" target="_blank" rel="noopener">Codeforces <span aria-hidden="true">↗</span></a>
+  </nav>
+</section>
 
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 <canvas id="bgNetwork" aria-hidden="true"></canvas>
@@ -95,7 +158,7 @@
     <div class="wrap hero-grid">
       <div class="hero-copy reveal">
         <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> B.Tech CSE · 2nd year · Institute of Engineering &amp; Technology</p>
-        <h1>Sparsh<br><span class="h1-accent">Shukla</span><span class="h1-cursor" aria-hidden="true">_</span></h1>
+        <h1 id="mainHeading" tabindex="-1">Sparsh<br><span class="h1-accent">Shukla</span><span class="h1-cursor" aria-hidden="true">_</span></h1>
         <p class="role-line">I build <span class="typed" id="typedRole">a tiny computer in Java</span><span class="caret" aria-hidden="true"></span></p>
         <p class="hero-lede">
           Code. Learn. Build. I turn course ideas into small projects I can actually run —

@@ -60,11 +60,15 @@ Built on top of the crazy layer, same repo and URL. Headline stats re-verified l
 - 🎵 **Streak-to-music player** — plays the DSA heatmap as a short WebAudio melody on Play click only, with synced day highlights and Stop/mute
 - 🧭 **Chapter side-nav** — sticky desktop rail with scroll progress and active-section highlighting, integrated with Ctrl/⌘K
 - 🌌 **Aurora layer** — pointer/scroll-reactive canvas over the particle network, pausing offscreen/hidden and falling back cleanly on small/touch/reduced-motion screens
-- 🚀 **Boot intro** — fast (about a second), skippable, and fully skipped under `prefers-reduced-motion`
+- 🚀 **Opening gate** — see below; the old boot intro is merged into it, so there is never a second intro
 
 ## ✨ Premium layer (18 Dec 2026)
 
 The extraordinary edition, refined: elegant Fraunces serif display type over the existing sans/mono system, glassmorphism surfaces with fine borders and layered shadows, a luxury editorial hero — and Sparsh's real portrait (`assets/sparsh.jpg`, also the OpenGraph image) in a framed hero portrait card and the About section. Same repo, same URL, every previous feature intact.
+
+## ✨ Opening gate (19 Dec 2026)
+
+The first thing at the live root URL is now a coder-style opening gate: an IDE window (`Sparsh.java`, file tree, traffic-light chrome) with Sparsh's real portrait, syntax-coloured typing code, a bottom `./enter-portfolio --launch` terminal strip, a 30fps-capped code-rain canvas, live module boot checks (Tiny Computer 33 checks · StudyLoop 38 tests · DSA streak 201 solved) and verified stats (201 solved · 342 DSA commits · 63 active days · 27 public repos). Click/tap anywhere, press Enter, or press Esc and the editor glitches/compiles away in under a second into the premium portfolio, with a staggered hero entrance. Gate social links open their profiles without entering. Deep links (`#projects`, `#labs`, …), `?enter=1` and `#portfolio` bypass instantly; with JavaScript disabled or failed the gate never appears. Under `prefers-reduced-motion` the gate is static with the code fully visible and entry is a short fade. No audio or video autoplay anywhere.
 
 ## 🌐 Run it locally
 

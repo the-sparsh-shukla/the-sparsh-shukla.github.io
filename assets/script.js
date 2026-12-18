@@ -2,6 +2,307 @@
   "use strict";
   var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ============ opening gate (19 Dec 2026) ============ */
+  (function initOpeningGate() {
+    var gate = document.getElementById("openingGate");
+    var enterBtn = document.getElementById("gateEnter");
+    var gateCode = document.getElementById("gateCode");
+    var progress = document.getElementById("gateProgress");
+    var progressBar = document.getElementById("gateProgressBar");
+    var bootItems = Array.prototype.slice.call(document.querySelectorAll("#gateBootList li"));
+    var codeTexts = Array.prototype.slice.call(document.querySelectorAll(".gate-code-text"));
+    var termStatus = document.getElementById("gateTermStatus");
+    var state = { entered: false, entering: false, bypassed: false, ready: false };
+    var timers = [];
+    var finishTimer = null;
+    var rainRaf = null;
+    var rainRunning = false;
+
+    function gateLater(fn, ms) {
+      var id = window.setTimeout(fn, ms);
+      timers.push(id);
+      return id;
+    }
+    function setProgress(pct) {
+      if (progressBar) progressBar.style.width = pct + "%";
+      if (progress) progress.setAttribute("aria-valuenow", String(Math.round(pct)));
+    }
+    function setBackgroundInert(on) {
+      var els = document.querySelectorAll(".skip-link,.site-header,.chapter-nav,#main,.site-footer,.modal-backdrop,.palette-backdrop,#toast");
+      Array.prototype.forEach.call(els, function (el) {
+        if (on) {
+          el.setAttribute("inert", "");
+          el.setAttribute("aria-hidden", "true");
+        } else {
+          el.removeAttribute("inert");
+          el.removeAttribute("aria-hidden");
+        }
+      });
+    }
+    function stopRain() {
+      rainRunning = false;
+      if (rainRaf !== null && window.cancelAnimationFrame) window.cancelAnimationFrame(rainRaf);
+      rainRaf = null;
+    }
+    function stopGateLoops() {
+      timers.forEach(function (id) { window.clearTimeout(id); });
+      timers = [];
+      if (finishTimer !== null) { window.clearTimeout(finishTimer); finishTimer = null; }
+      stopRain();
+    }
+    function showFullCode() {
+      codeTexts.forEach(function (el) {
+        if (el.dataset && el.dataset.html) el.innerHTML = el.dataset.html;
+      });
+      if (gateCode) gateCode.classList.add("is-complete");
+    }
+    function completeBoot() {
+      bootItems.forEach(function (li) {
+        li.classList.add("is-done");
+        var mark = li.querySelector(".boot-state");
+        if (mark) mark.textContent = "✓";
+      });
+      setProgress(100);
+    }
+    function hideGateNow() {
+      if (!gate) return;
+      gate.hidden = true;
+      gate.setAttribute("aria-hidden", "true");
+      if ("inert" in gate) gate.inert = true;
+      gate.setAttribute("inert", "");
+      document.documentElement.classList.remove("gate-locked", "gate-entering");
+    }
+    function dismissInstant() {
+      if (state.entered) return;
+      state.entered = true;
+      state.entering = false;
+      stopGateLoops();
+      hideGateNow();
+      setBackgroundInert(false);
+    }
+    function finishEntry() {
+      if (state.entered) return;
+      state.entered = true;
+      state.entering = false;
+      stopGateLoops();
+      hideGateNow();
+      document.documentElement.classList.add("portfolio-entered");
+      setBackgroundInert(false);
+      window.scrollTo(0, 0);
+      var heading = document.getElementById("mainHeading");
+      if (heading && heading.focus) {
+        try { heading.focus({ preventScroll: true }); } catch (e) { heading.focus(); }
+      }
+    }
+    function enterGate() {
+      if (!gate || state.entered || state.entering) return false;
+      state.entering = true;
+      showFullCode();
+      completeBoot();
+      if (termStatus) termStatus.textContent = "launched ✓ portfolio opening";
+      stopRain();
+      timers.forEach(function (id) { window.clearTimeout(id); });
+      timers = [];
+      document.documentElement.classList.add("gate-entering");
+      finishTimer = window.setTimeout(finishEntry, prefersReduced ? 170 : 690);
+      return true;
+    }
+    window.__enterOpeningGate = enterGate;
+    window.__openingGate = { version: "opening-gate-1", enter: enterGate, state: state };
+
+    function hashBypass() {
+      var hash = window.location.hash || "";
+      if (!hash || hash === "#top") return false;
+      if (hash === "#portfolio" || hash === "#enter") return true;
+      var id = hash.slice(1);
+      try { id = decodeURIComponent(id); } catch (e) { id = hash.slice(1); }
+      return !!document.getElementById(id);
+    }
+    function shouldBypass() {
+      return /(?:^|[?&])enter=1(?:&|$)/.test(window.location.search || "") || hashBypass();
+    }
+
+    if (!gate) { window.__openingGateReady = true; state.ready = true; return; }
+
+    codeTexts.forEach(function (el) {
+      el.dataset.html = el.innerHTML;
+      el.dataset.plain = el.textContent.replace(/\s+\n/g, "\n");
+    });
+
+    if (shouldBypass()) {
+      state.bypassed = true;
+      state.ready = true;
+      window.__openingGateReady = true;
+      dismissInstant();
+      return;
+    }
+
+    document.documentElement.classList.add("gate-locked");
+    setBackgroundInert(true);
+
+    gate.addEventListener("click", function (e) {
+      if (e.target && e.target.closest && e.target.closest("[data-gate-link],a")) return;
+      enterGate();
+    });
+    if (enterBtn) enterBtn.addEventListener("click", function () { enterGate(); });
+    gate.querySelectorAll("[data-gate-link]").forEach(function (link) {
+      link.addEventListener("click", function (e) { e.stopPropagation(); });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (state.entered || state.entering) return;
+      var target = e.target;
+      var clickedControl = target && target.closest ? target.closest("button") : null;
+      var link = target && target.closest ? target.closest("[data-gate-link]") : null;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        enterGate();
+      } else if (e.key === "Enter") {
+        if (link) return;
+        if (clickedControl && clickedControl !== enterBtn) return;
+        e.preventDefault();
+        enterGate();
+      }
+    }, true);
+    window.addEventListener("hashchange", function () {
+      if (!state.entered && !state.entering && shouldBypass()) {
+        state.bypassed = true;
+        dismissInstant();
+      }
+    });
+
+    function runBoot() {
+      if (prefersReduced) { completeBoot(); return; }
+      bootItems.forEach(function (li, idx) {
+        gateLater(function () {
+          li.classList.add("is-done");
+          var mark = li.querySelector(".boot-state");
+          if (mark) mark.textContent = "✓";
+          setProgress(((idx + 1) / bootItems.length) * 100);
+        }, 420 * (idx + 1));
+      });
+    }
+
+    function typeCodeCycle() {
+      if (state.entered || state.entering || prefersReduced) return;
+      if (document.hidden) { gateLater(typeCodeCycle, 450); return; }
+      codeTexts.forEach(function (el) { el.textContent = ""; });
+      if (gateCode) gateCode.classList.remove("is-complete");
+      var line = 0, ch = 0;
+      (function step() {
+        if (state.entered || state.entering) return;
+        if (document.hidden) { gateLater(step, 450); return; }
+        if (line >= codeTexts.length) {
+          showFullCode();
+          gateLater(typeCodeCycle, 6500);
+          return;
+        }
+        var el = codeTexts[line];
+        var plain = el.dataset.plain || el.textContent || "";
+        ch += 1;
+        el.textContent = plain.slice(0, ch);
+        if (ch >= plain.length) {
+          if (el.dataset.html) el.innerHTML = el.dataset.html;
+          line += 1;
+          ch = 0;
+          gateLater(step, 95);
+        } else {
+          gateLater(step, 16 + (ch % 5) * 3);
+        }
+      })();
+    }
+
+    function initGateRain() {
+      if (prefersReduced) return;
+      var canvas = document.getElementById("gateRain");
+      if (!canvas) return;
+      var ctx = null;
+      try { ctx = canvas.getContext("2d"); } catch (e) { ctx = null; }
+      if (!ctx) { canvas.style.display = "none"; return; }
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      var drops = [];
+      var width = 0, height = 0;
+      var chars = "{}()=>=+-*/;_S>Java01";
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.max(1, Math.floor(width * dpr));
+        canvas.height = Math.max(1, Math.floor(height * dpr));
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var count = Math.max(18, Math.min(72, Math.floor(width / 22)));
+        drops = [];
+        for (var i = 0; i < count; i++) {
+          drops.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            s: 0.45 + Math.random() * 1.15,
+            c: chars[Math.floor(Math.random() * chars.length)],
+            a: 0.08 + Math.random() * 0.22
+          });
+        }
+      }
+      var last = 0;
+      function draw(ts) {
+        if (!rainRunning || state.entered || state.entering) return;
+        if (ts - last < 33) { rainRaf = window.requestAnimationFrame(draw); return; }
+        last = ts;
+        ctx.clearRect(0, 0, width, height);
+        ctx.font = "14px 'JetBrains Mono', monospace";
+        ctx.textBaseline = "top";
+        for (var i = 0; i < drops.length; i++) {
+          var d = drops[i];
+          ctx.globalAlpha = d.a;
+          ctx.fillStyle = i % 7 === 0 ? "#a3e635" : "#22d3ee";
+          ctx.fillText(d.c, d.x, d.y);
+          d.y += d.s * 14;
+          if (d.y > height + 20) {
+            d.y = -20;
+            d.x = Math.random() * width;
+            d.c = chars[Math.floor(Math.random() * chars.length)];
+          }
+        }
+        ctx.globalAlpha = 1;
+        rainRaf = window.requestAnimationFrame(draw);
+      }
+      function startRain() {
+        if (rainRunning || state.entered || state.entering || document.hidden) return;
+        rainRunning = true;
+        rainRaf = window.requestAnimationFrame(draw);
+      }
+      function onVisibility() {
+        if (document.hidden) stopRain();
+        else startRain();
+      }
+      resize();
+      window.addEventListener("resize", resize);
+      document.addEventListener("visibilitychange", onVisibility);
+      startRain();
+    }
+
+    if (!prefersReduced && window.matchMedia && window.matchMedia("(pointer: fine)").matches && enterBtn) {
+      enterBtn.addEventListener("pointermove", function (e) {
+        var r = enterBtn.getBoundingClientRect();
+        var dx = ((e.clientX - (r.left + r.width / 2)) / Math.max(1, r.width)) * 10;
+        var dy = ((e.clientY - (r.top + r.height / 2)) / Math.max(1, r.height)) * 6;
+        enterBtn.style.transform = "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px)";
+      });
+      enterBtn.addEventListener("pointerleave", function () { enterBtn.style.transform = ""; });
+    }
+
+    runBoot();
+    if (prefersReduced) showFullCode();
+    else typeCodeCycle();
+    initGateRain();
+
+    state.ready = true;
+    window.__openingGateReady = true;
+    if (enterBtn && enterBtn.focus) {
+      try { enterBtn.focus({ preventScroll: true }); } catch (e) { enterBtn.focus(); }
+    }
+  })();
+
+
   /* ---------- mobile nav ---------- */
   var toggle = document.getElementById("navToggle");
   var nav = document.getElementById("siteNav");
@@ -1460,22 +1761,8 @@
     });
   });
 
-  /* fast, skippable boot intro (stays hidden under reduced motion / no-JS) */
-  var bootDismiss = function () {};
-  (function initBoot() {
-    var boot = document.getElementById("bootIntro");
-    if (!boot || prefersReduced) return;
-    boot.hidden = false;
-    var done = false;
-    bootDismiss = function () {
-      if (done) return; done = true;
-      boot.classList.add("is-done");
-      setTimeout(function () { boot.hidden = true; }, 280);
-    };
-    boot.addEventListener("click", bootDismiss);
-    window.addEventListener("keydown", bootDismiss, { once: true });
-    setTimeout(bootDismiss, 1150);
-  })();
+  /* Opening gate replaced the old boot intro; bootDismiss stays as a compatibility alias. */
+  bootDismiss = function () { if (window.__enterOpeningGate) return window.__enterOpeningGate(); };
 
   /* aurora layer above the particle network; pauses when hidden, fps-adaptive */
   var auroraState = { enabled: false, running: false, fps: 0 };
