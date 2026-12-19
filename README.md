@@ -70,6 +70,10 @@ The extraordinary edition, refined: elegant Fraunces serif display type over the
 
 The first thing at the live root URL is now a coder-style opening gate: an IDE window (`Sparsh.java`, file tree, traffic-light chrome) with Sparsh's real portrait, syntax-coloured typing code, a bottom `./enter-portfolio --launch` terminal strip, a 30fps-capped code-rain canvas, live module boot checks (Tiny Computer 33 checks · StudyLoop 38 tests · DSA streak 201 solved) and verified stats (201 solved · 342 DSA commits · 63 active days · 27 public repos). Click/tap anywhere, press Enter, or press Esc and the editor glitches/compiles away in under a second into the premium portfolio, with a staggered hero entrance. Gate social links open their profiles without entering. Deep links (`#projects`, `#labs`, …), `?enter=1` and `#portfolio` bypass instantly; with JavaScript disabled or failed the gate never appears. Under `prefers-reduced-motion` the gate is static with the code fully visible and entry is a short fade. No audio or video autoplay anywhere.
 
+## ✅ Honest correction pass (19 Dec 2026)
+
+A readability and honesty pass, same repo and URL, every feature kept: all stats now render from one verified source (`window.SPARSH_STATS`) with a visible "Stats as of 19 Dec 2026" stamp near the stats strip; the coder gate shows only on a first visit — after entering, repeat visitors land straight on the portfolio (guarded `localStorage` flag, storage failures fall back to the gate); the hero now leads with who/proof/picture/actions plus an honest "Currently" line; a real one-page résumé PDF (`assets/Sparsh-Shukla-Resume.pdf`) is linked from the hero, nav and contact section; projects are tiered into Featured (Tiny Computer, StudyLoop, DSA) and More work (Dev Toolkit, DSV Lab labelled as coursework, Student Performance Predictor labelled as a synthetic-data ML experiment); skills are split into Confident vs Still-learning (graphs & dynamic programming are next, not mastered yet); and the terminal/labs now sit below the featured work.
+
 ## 🌐 Run it locally
 
 No build step — plain HTML, CSS and JavaScript.
@@ -88,7 +92,8 @@ python3 -m http.server 8000
 ├── index.html          # the whole site
 ├── assets/
 │   ├── style.css       # theme, layout, responsive + accessible styles
-│   ├── sparsh.jpg       # Sparsh's real portrait (hero, About, og:image)
+│   ├── sparsh.jpg       # Sparsh's real portrait (hero, og:image)
+│   ├── Sparsh-Shukla-Resume.pdf  # one-page resume (linked from hero, nav, contact)
 │   └── script.js       # terminal demo, skyline, playground engine, heatmap, palette, modal, roadmap, interactive terminal, labs, music player, chapter nav, aurora
 └── README.md
 ```

@@ -2,6 +2,18 @@
   "use strict";
   var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ============ single stats source (verified live 19 Dec 2026, Asia/Kolkata) ============ */
+  var STATS = { solved: 201, easy: 146, medium: 54, hard: 1, dsaCommits: 342, activeDays: 63, publicRepos: 27, tinyChecks: 33, studyloopTests: 38, devTools: 25, asOf: "19 Dec 2026" };
+  window.SPARSH_STATS = STATS;
+  (function applyStats() {
+    document.querySelectorAll("[data-stat]").forEach(function (el) {
+      var key = el.getAttribute("data-stat");
+      if (STATS[key] === undefined) return;
+      el.textContent = String(STATS[key]);
+      if (el.hasAttribute("data-count")) el.setAttribute("data-count", String(STATS[key]));
+    });
+  })();
+
   /* ============ opening gate (19 Dec 2026) ============ */
   (function initOpeningGate() {
     var gate = document.getElementById("openingGate");
@@ -85,6 +97,7 @@
       state.entered = true;
       state.entering = false;
       stopGateLoops();
+      rememberEntry();
       hideGateNow();
       document.documentElement.classList.add("portfolio-entered");
       setBackgroundInert(false);
@@ -108,7 +121,7 @@
       return true;
     }
     window.__enterOpeningGate = enterGate;
-    window.__openingGate = { version: "opening-gate-1", enter: enterGate, state: state };
+    window.__openingGate = { version: "opening-gate-2", enter: enterGate, state: state };
 
     function hashBypass() {
       var hash = window.location.hash || "";
@@ -118,8 +131,11 @@
       try { id = decodeURIComponent(id); } catch (e) { id = hash.slice(1); }
       return !!document.getElementById(id);
     }
+    var ENTERED_KEY = "sparsh-portfolio-entered";
+    function hasEnteredBefore() { try { return !!(window.localStorage && window.localStorage.getItem(ENTERED_KEY) === "1"); } catch (e) { return false; } }
+    function rememberEntry() { try { window.localStorage.setItem(ENTERED_KEY, "1"); } catch (e) {} }
     function shouldBypass() {
-      return /(?:^|[?&])enter=1(?:&|$)/.test(window.location.search || "") || hashBypass();
+      return hasEnteredBefore() || /(?:^|[?&])enter=1(?:&|$)/.test(window.location.search || "") || hashBypass();
     }
 
     if (!gate) { window.__openingGateReady = true; state.ready = true; return; }
@@ -352,7 +368,7 @@
   var termCmd = document.getElementById("termCmd");
   var termOut = document.getElementById("termOut");
   var demos = [
-    { cmd: "make test", out: "All 33 checks passed." },
+    { cmd: "make test", out: "All " + STATS.tinyChecks + " checks passed." },
     { cmd: "java -cp out computer.Main examples/hello.tc", out: "Hello from Tiny Computer!" },
     { cmd: "java -cp out computer.Main examples/debug-countdown.tc --debug", out: "break pc 2  ->  breakpoint set (line 7), [0200] = 5\ncontinue  ->  5 4 3 2 1 · halted in 28 steps" },
     { cmd: "studyloop due", out: "Process Scheduling (Operating Systems) — due today\nBinary Search Trees (DSA) — due today" },
@@ -489,7 +505,7 @@
 
   /* ---------- active nav link on scroll ---------- */
   var navLinks = document.querySelectorAll('.site-nav a[href^="#"]');
-  var sections = ["about", "roadmap", "projects", "playground", "skills", "stats", "connect"]
+  var sections = ["stats", "about", "roadmap", "projects", "playground", "terminal", "labs", "skills", "connect"]
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
   if ("IntersectionObserver" in window && sections.length) {
@@ -752,7 +768,8 @@
     function buildNetwork() {
       NW = window.innerWidth; NH = window.innerHeight;
       netCanvas.width = NW; netCanvas.height = NH;
-      var count = isSmallScreen ? 26 : (NW < 900 ? 42 : 58);
+      var coarsePointer = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+      var count = (isSmallScreen || coarsePointer) ? 22 : (NW < 900 ? 42 : 58);
       netNodes = [];
       for (var i = 0; i < count; i++) {
         netNodes.push({
@@ -1417,7 +1434,7 @@
     var min = parseDay(dates[0]), max = parseDay(dates[dates.length - 1]);
     var start = min - new Date(min).getUTCDay() * 86400000;
     var end = max + (6 - new Date(max).getUTCDay()) * 86400000;
-    if (totalsEl) totalsEl.textContent = total + " commits · " + dates.length + " active days · " + hmFmt(min).substring(5) + " — " + hmFmt(max).substring(5);
+    if (totalsEl) totalsEl.textContent = total + " commits · " + dates.length + " active days · " + hmFmt(min).substring(5) + " — " + hmFmt(max).substring(5) + " · stats as of " + STATS.asOf;
     if (detail) detail.textContent = total + " commits on " + dates.length + " days — hover, tap or tab to a square for its count.";
     var prevMonth = -1;
     for (var w = start; w <= end; w += 7 * 86400000) {
@@ -1476,37 +1493,37 @@
     "tiny-computer": {
       title: "Tiny Computer in Java", path: "~/tiny-computer-java",
       desc: "A complete miniature computer in one dependency-free Java project: a two-pass assembler, a Harvard-architecture CPU with memory, stack and I/O — plus an interactive step-through debugger. Write assembly, set a breakpoint, watch registers change.",
-      metrics: ["33 checks passing (make test)", "CI green on Java 17 & 21", "5 examples: hello, factorial, fizzbuzz, sum-input, debug-countdown", "--debug debugger: breakpoints by label/pc/line, step, continue, regs/mem/stack, set, reset"],
+      metrics: [STATS.tinyChecks + " checks passing (make test)", "CI green on Java 17 & 21", "5 examples: hello, factorial, fizzbuzz, sum-input, debug-countdown", "--debug debugger: breakpoints by label/pc/line, step, continue, regs/mem/stack, set, reset"],
       links: [["Live demo ↗", "https://the-sparsh-shukla.github.io/tiny-computer-java/"], ["Source code ↗", "https://github.com/the-sparsh-shukla/tiny-computer-java"], ["Try the in-browser playground ↓", "#playground"]]
     },
     "dsa": {
       title: "DSA — LeetCode in Java", path: "~/DSA",
-      desc: "My daily problem-solving log: LeetCode problems solved in Java, organised in LeetHub-style folders by problem. One new problem every day, pushed the same day as exactly one commit — the commit history is the streak, and the heatmap above is drawn from it.",
-      metrics: ["201 solved — 146 Easy · 54 Medium · 1 Hard", "342 commits in the DSA repo (one question = one commit)", "Daily Java streak, running since December 2026"],
+      desc: "My daily problem-solving log: LeetCode problems solved in Java, organised in LeetHub-style folders by problem. One new problem every day, pushed the same day as exactly one commit — the commit history is the streak, and the heatmap above is drawn from it. Confident patterns so far: arrays/strings, hashing, two pointers, stacks/queues, linked lists, trees/heaps, binary search.",
+      metrics: [STATS.solved + " solved — " + STATS.easy + " Easy · " + STATS.medium + " Medium · " + STATS.hard + " Hard", STATS.dsaCommits + " commits in the DSA repo (one question = one commit)", "Daily Java streak, running since December 2026", "Still learning: graphs & dynamic programming (next up, not mastered yet)"],
       links: [["Browse solutions ↗", "https://github.com/the-sparsh-shukla/DSA"], ["LeetCode profile ↗", "https://leetcode.com/u/sparsh-shukla"], ["See the streak heatmap ↓", "#stats"]]
     },
     "studyloop": {
       title: "StudyLoop", path: "~/studyloop",
       desc: "A spaced-repetition study planner that lives in your terminal. Add topics, grade yourself after each review, and StudyLoop schedules the next appearance with SM-2 — topics for near exams jump the queue. No accounts, no sync, no dependencies; one small JSON file you own.",
-      metrics: ["38 tests passing", "CI on Python 3.10–3.13", "SM-2 scheduling + exam-aware ordering", "Zero dependencies — pure standard library"],
+      metrics: [STATS.studyloopTests + " tests passing", "CI on Python 3.10–3.13", "SM-2 scheduling + exam-aware ordering", "Zero dependencies — pure standard library"],
       links: [["See it on GitHub ↗", "https://github.com/the-sparsh-shukla/studyloop"]]
     },
     "dev-toolkit": {
       title: "Dev Toolkit", path: "~/dev-toolkit",
       desc: "A growing box of small, focused developer utilities in pure Python standard library — JSON and CSV converters, a JWT decoder, password and hash tools, file organisers and duplicate finders, text and Markdown helpers. Run any tool straight away, nothing to install.",
-      metrics: ["25 tools across 6 categories", "Pure Python standard library — nothing to install", "Data, security, files, docs, text & examples"],
+      metrics: [STATS.devTools + " tools across 6 categories", "Pure Python standard library — nothing to install", "Data, security, files, docs, text & examples"],
       links: [["Grab a tool ↗", "https://github.com/the-sparsh-shukla/dev-toolkit"]]
     },
     "dsv-project": {
       title: "Data Science & Visualization Lab", path: "~/DSV-PROJECT",
-      desc: "Eleven hands-on practical experiments walking the data-science path end to end: Python and NumPy foundations, data preparation and exploration, visualisation with Matplotlib, machine learning with scikit-learn, web data and time series — notebooks ready to run.",
-      metrics: ["11 experiments", "Pandas · NumPy · Matplotlib · scikit-learn", "End-to-end workflow, notebooks ready to run"],
+      desc: "Coursework lab — eleven hands-on practical experiments walking the data-science path end to end: Python and NumPy foundations, data preparation and exploration, visualisation with Matplotlib, machine learning with scikit-learn, web data and time series — notebooks ready to run.",
+      metrics: ["Coursework lab experiments (11 practicals)", "11 experiments", "Pandas · NumPy · Matplotlib · scikit-learn", "End-to-end workflow, notebooks ready to run"],
       links: [["Explore the lab ↗", "https://github.com/the-sparsh-shukla/DSV-PROJECT"]]
     },
     "student-performance-predictor": {
       title: "Student Performance Predictor", path: "~/Student-Performance-Predictor",
-      desc: "Predict early whether a student is likely to pass or fail — before it happens. A logistic-regression model over study hours, attendance and background signals, built to flag at-risk students while there is still time to help.",
-      metrics: ["80% accuracy · 0.83 ROC-AUC", "500 students · 8 signals", "Logistic regression pass/fail predictor"],
+      desc: "Logistic-regression pass/fail predictor over 8 signals (study hours, attendance, previous grade, sleep, extracurriculars, internet access, family support, parent education). Dataset provenance: synthetic — generated in-repo by data/generate_dataset.py (seeded, 500 rows); it is not real institutional student data (using real institutional data is listed as future work in the repo roadmap). The metrics below are as reported in the repo README on that synthetic dataset.",
+      metrics: ["80% accuracy · 0.83 ROC-AUC (repo-reported, on synthetic data)", "500-row synthetic dataset generated by data/generate_dataset.py · 8 signals", "Logistic regression pass/fail predictor — not trained on real students"],
       links: [["See the model ↗", "https://github.com/the-sparsh-shukla/Student-Performance-Predictor"]]
     }
   };
@@ -1576,7 +1593,7 @@
   }
   function buildPaletteItems() {
     var items = [];
-    [["Home", "#top", "top home hero"], ["About", "#about", "about sparsh bio"], ["Terminal", "#terminal", "terminal shell commandline help projects streak"], ["My Journey roadmap", "#roadmap", "roadmap journey timeline milestones"], ["Projects", "#projects", "projects repos work"], ["Tiny Computer playground", "#playground", "playground tiny computer run code debug assembler"], ["Live labs", "#labs", "labs studyloop sm2 json uuid base64 tools demo"], ["Skills", "#skills", "skills java python stack"], ["Stats & streak heatmap", "#stats", "stats streak heatmap leetcode dsa commits"], ["Connect", "#connect", "connect contact links github linkedin"]].forEach(function (s) {
+    [["Home", "#top", "top home hero"], ["Stats & streak heatmap", "#stats", "stats streak heatmap leetcode dsa commits"], ["About", "#about", "about sparsh bio"], ["My Journey roadmap", "#roadmap", "roadmap journey timeline milestones"], ["Projects", "#projects", "projects repos work"], ["Tiny Computer playground", "#playground", "playground tiny computer run code debug assembler"], ["Terminal", "#terminal", "terminal shell commandline help projects streak"], ["Live labs", "#labs", "labs studyloop sm2 json uuid base64 tools demo"], ["Skills", "#skills", "skills java python stack"], ["Connect", "#connect", "connect contact links github linkedin"]].forEach(function (s) {
       items.push({ title: s[0], type: "Section", keys: s[2], run: function () { paletteJump(s[1]); } });
     });
     Object.keys(PROJECT_DETAILS).forEach(function (slug) {
@@ -1588,6 +1605,7 @@
     items.push({ title: "Toggle day / night skyline", type: "Action", keys: "sky theme day night", run: function () { closePalette(); applySkyTheme(!document.body.classList.contains("day-sky"), true); paletteJump("#top"); } });
     items.push({ title: "Play my DSA streak as music", type: "Action", keys: "music play heatmap song streak sound melody", run: function () { paletteJump("#stats"); setTimeout(function () { playStreakMusic(); }, 400); } });
     items.push({ title: "Copy link to this page", type: "Action", keys: "copy share link url", run: function () { closePalette(); copyPageLink(); } });
+    items.push({ title: "Download résumé (PDF)", type: "Action", keys: "resume cv pdf download", run: function () { closePalette(); window.open("assets/Sparsh-Shukla-Resume.pdf", "_blank"); } });
     items.push({ title: "Print résumé", type: "Action", keys: "print resume cv pdf", run: function () { closePalette(); window.print(); } });
     [["GitHub ↗", "https://github.com/the-sparsh-shukla"], ["LeetCode ↗", "https://leetcode.com/u/sparsh-shukla"], ["Codeforces ↗", "https://codeforces.com/profile/sparshshukla"], ["LinkedIn ↗", "https://www.linkedin.com/in/sparsh-shukla"]].forEach(function (l) {
       items.push({ title: l[0], type: "Link", keys: l[1], run: function () { closePalette(); window.open(l[1], "_blank", "noopener"); } });
@@ -1895,7 +1913,7 @@
       "  help       show this list",
       "  projects   featured repos",
       "  skills     stack + proof",
-      "  streak     LeetCode + DSA numbers (verified live, 18 Dec 2026)",
+      "  streak     LeetCode + DSA numbers (stats as of " + STATS.asOf + ")",
       "  tiny       Tiny Computer in Java",
       "  studyloop  StudyLoop SM-2 planner",
       "  labs       jump to the live labs",
@@ -1908,18 +1926,19 @@
     ].join("\n");
     if (cmd === "projects") return [
       "Featured repos:",
-      "  tiny-computer-java  assembler + CPU + --debug debugger (33 checks)",
-      "  DSA                 daily LeetCode in Java, one commit per question",
-      "  studyloop           SM-2 spaced-repetition planner (38 tests)",
-      "  dev-toolkit         25 small developer utilities, stdlib only",
-      "  DSV-PROJECT         11 data-science experiments",
-      "  Student-Performance-Predictor  ML pass/fail model"
+      "  tiny-computer-java  assembler + CPU + --debug debugger (" + STATS.tinyChecks + " checks)",
+      "  studyloop           SM-2 spaced-repetition planner (" + STATS.studyloopTests + " tests)",
+      "  DSA                 daily LeetCode in Java, one commit per question (" + STATS.solved + " solved)",
+      "More work:",
+      "  dev-toolkit         " + STATS.devTools + " small developer utilities, stdlib only",
+      "  DSV-PROJECT         coursework lab: 11 data-science experiments",
+      "  Student-Performance-Predictor  ML pass/fail model (synthetic dataset)"
     ].join("\n");
-    if (cmd === "skills") return "Java 17/21 · DSA patterns · assemblers and CPUs\nPython 3.10+ · Pandas / NumPy / scikit-learn · CLIs\nGit and GitHub · GitHub Pages · CI · HTML / CSS / JS";
-    if (cmd === "streak" || cmd === "stats") return "201 LeetCode solved (146 Easy / 54 Medium / 1 Hard)\n" + dsaTotalCommits + " DSA commits · " + dsaSortedDates.length + " active days (" + (dsaSortedDates[0] || "-") + " to " + (dsaSortedDates[dsaSortedDates.length - 1] || "-") + ")\nLatest solve: 461 Hamming Distance (18 Dec 2026)\nOne problem = one commit in the DSA repo.";
-    if (cmd === "tiny") return "Tiny Computer in Java - assembler + CPU + --debug debugger\n33 checks passing · CI green on Java 17 and 21\nTry it below in the Tiny Computer playground.";
-    if (cmd === "studyloop") return "StudyLoop - SM-2 spaced-repetition planner (Python)\n38 tests passing · CI on Python 3.10-3.13\nTry the live SM-2 demo in Labs below.";
-    if (cmd === "socials" || cmd === "contact" || cmd === "links") return "GitHub     https://github.com/the-sparsh-shukla\nLeetCode   https://leetcode.com/u/sparsh-shukla\nCodeforces https://codeforces.com/profile/sparshshukla\nLinkedIn   https://www.linkedin.com/in/sparsh-shukla";
+    if (cmd === "skills") return "Confident: Java 17/21 · arrays/strings, hashing, two pointers, stacks/queues, linked lists, trees/heaps, binary search · assemblers and CPUs\nPython 3.10+ · stdlib CLI tools · Pandas / NumPy / scikit-learn\nGit and GitHub · GitHub Pages · CI · HTML / CSS / JS\nStill learning: graphs · dynamic programming\nProof: " + STATS.solved + " LeetCode solved · Tiny Computer " + STATS.tinyChecks + " checks · StudyLoop " + STATS.studyloopTests + " tests (stats as of " + STATS.asOf + ")";
+    if (cmd === "streak" || cmd === "stats") return STATS.solved + " LeetCode solved (" + STATS.easy + " Easy / " + STATS.medium + " Medium / " + STATS.hard + " Hard)\n" + STATS.dsaCommits + " DSA commits · " + STATS.activeDays + " active days (" + (dsaSortedDates[0] || "-") + " to " + (dsaSortedDates[dsaSortedDates.length - 1] || "-") + ")\nLatest solve: 461 Hamming Distance (18 Dec 2026)\nStats as of " + STATS.asOf + " · One problem = one commit in the DSA repo.";
+    if (cmd === "tiny") return "Tiny Computer in Java - assembler + CPU + --debug debugger\n" + STATS.tinyChecks + " checks passing · CI green on Java 17 and 21\nTry it in the Tiny Computer playground.";
+    if (cmd === "studyloop") return "StudyLoop - SM-2 spaced-repetition planner (Python)\n" + STATS.studyloopTests + " tests passing · CI on Python 3.10-3.13\nTry the live SM-2 demo in Labs.";
+    if (cmd === "socials" || cmd === "contact" || cmd === "links") return "GitHub     https://github.com/the-sparsh-shukla\nLeetCode   https://leetcode.com/u/sparsh-shukla\nCodeforces https://codeforces.com/profile/sparshshukla\nLinkedIn   https://www.linkedin.com/in/sparsh-shukla\nEmail      sparsh.shukla@zohomail.in\nRésumé       assets/Sparsh-Shukla-Resume.pdf";
     if (cmd === "about" || cmd === "whoami") return "Sparsh Shukla - B.Tech CSE (2nd year), Institute of Engineering & Technology.\nCode. Learn. Build.";
     if (cmd === "labs") return "Opening Labs - SM-2 demo plus JSON / UUID / Base64 tools...";
     if (cmd === "date") return new Date().toString();
@@ -2237,6 +2256,6 @@
   };
 
   /* test/debug hooks (harmless, used by the build verification) */
-  window.__portfolioData = { dsaByDate: DSA_BY_DATE, projectDetails: PROJECT_DETAILS, paletteItems: PALETTE_ITEMS };
+  window.__portfolioData = { dsaByDate: DSA_BY_DATE, projectDetails: PROJECT_DETAILS, paletteItems: PALETTE_ITEMS, stats: STATS };
 
 })();

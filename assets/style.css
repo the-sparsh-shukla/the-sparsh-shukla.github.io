@@ -797,3 +797,20 @@ html.portfolio-entered .hero>.wrap>.terminal{animation-delay:180ms}
   html.gate-locked .hero .reveal,html.portfolio-entered .hero .reveal{animation:none!important;opacity:1!important;transform:none!important}
 }
 @media print{.opening-gate{display:none!important}html.gate-locked .hero .reveal{opacity:1!important;transform:none!important}}
+
+/* ---------- honest correction pass (19 Dec 2026): stats stamp, currently line, featured/more-work, skills split, resume links ---------- */
+.currently-line{color:var(--muted);font-size:.98rem;line-height:1.55;margin:.2rem 0 0;border-left:3px solid var(--lime);padding-left:.85rem}
+.currently-line strong{color:var(--lime)}
+.stats-asof{color:var(--muted);font-size:.92rem;margin:-.9rem 0 1.3rem}
+.more-work-title{font-family:var(--font-display);font-size:1.55rem;margin:2.4rem 0 .35rem}
+.more-work-sub{color:var(--muted);margin:0 0 1.1rem}
+.projects-grid--more{margin-top:.2rem}
+.badge-coursework{color:var(--cyan);border-color:rgba(34,211,238,.45)}
+.badge-synthetic{color:#fbbf24;border-color:rgba(251,191,36,.45)}
+.skill-proof-label{font-family:var(--font-mono);font-size:.74rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--cyan);margin:1.05rem 0 .5rem}
+.chip-list--learning li{opacity:.72;border-style:dashed}
+.nav-resume{font-family:var(--font-mono);font-size:.85rem!important;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.4rem 1rem;color:var(--text)!important}
+.nav-resume:hover{border-color:var(--lime);color:var(--lime)!important}
+#about .about-grid{grid-template-columns:1fr;max-width:780px}
+@media (min-width:641px) and (max-width:1150px){.nav-resume{display:none}}
+.nav-resume{white-space:nowrap}
