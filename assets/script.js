@@ -2,8 +2,8 @@
   "use strict";
   var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ============ single stats source (verified live 19 Dec 2026, Asia/Kolkata) ============ */
-  var STATS = { solved: 202, easy: 147, medium: 54, hard: 1, dsaCommits: 344, activeDays: 64, publicRepos: 27, tinyChecks: 33, studyloopTests: 38, devTools: 25, asOf: "19 Dec 2026" };
+  /* ============ single stats source (verified live 20 Dec 2026, Asia/Kolkata) ============ */
+  var STATS = { solved: 203, easy: 148, medium: 54, hard: 1, dsaCommits: 346, activeDays: 65, publicRepos: 27, tinyChecks: 33, studyloopTests: 38, devTools: 25, asOf: "20 Dec 2026" };
   window.SPARSH_STATS = STATS;
   (function applyStats() {
     document.querySelectorAll("[data-stat]").forEach(function (el) {
@@ -1408,7 +1408,7 @@
   }
 
   /* ============ DSA streak heatmap (GitHub API commit dates, embedded) ============ */
-  var DSA_BY_DATE = {"2026-01-10":5,"2026-01-17":5,"2026-01-21":6,"2026-01-31":5,"2026-02-03":5,"2026-02-10":5,"2026-02-17":5,"2026-02-20":5,"2026-03-01":6,"2026-03-07":5,"2026-03-13":5,"2026-03-20":5,"2026-03-24":5,"2026-04-02":5,"2026-04-06":6,"2026-04-13":5,"2026-04-20":5,"2026-04-23":5,"2026-05-02":5,"2026-05-08":5,"2026-05-14":6,"2026-05-21":5,"2026-05-25":5,"2026-06-03":5,"2026-06-06":5,"2026-06-14":5,"2026-06-21":5,"2026-06-24":6,"2026-07-03":5,"2026-07-08":5,"2026-07-15":5,"2026-07-22":5,"2026-07-26":5,"2026-08-04":6,"2026-08-07":5,"2026-08-14":5,"2026-08-22":5,"2026-08-25":5,"2026-09-03":5,"2026-09-08":6,"2026-09-14":5,"2026-09-22":5,"2026-09-26":5,"2026-10-05":5,"2026-10-08":5,"2026-10-15":6,"2026-10-23":5,"2026-10-26":5,"2026-11-04":5,"2026-11-09":5,"2026-11-15":5,"2026-11-22":6,"2026-11-27":5,"2026-12-06":5,"2026-12-09":5,"2026-12-11":46,"2026-12-12":1,"2026-12-13":1,"2026-12-14":2,"2026-12-15":2,"2026-12-16":2,"2026-12-17":2,"2026-12-18":2,"2026-12-19":2};
+  var DSA_BY_DATE = {"2026-01-10":5,"2026-01-17":5,"2026-01-21":6,"2026-01-31":5,"2026-02-03":5,"2026-02-10":5,"2026-02-17":5,"2026-02-20":5,"2026-03-01":6,"2026-03-07":5,"2026-03-13":5,"2026-03-20":5,"2026-03-24":5,"2026-04-02":5,"2026-04-06":6,"2026-04-13":5,"2026-04-20":5,"2026-04-23":5,"2026-05-02":5,"2026-05-08":5,"2026-05-14":6,"2026-05-21":5,"2026-05-25":5,"2026-06-03":5,"2026-06-06":5,"2026-06-14":5,"2026-06-21":5,"2026-06-24":6,"2026-07-03":5,"2026-07-08":5,"2026-07-15":5,"2026-07-22":5,"2026-07-26":5,"2026-08-04":6,"2026-08-07":5,"2026-08-14":5,"2026-08-22":5,"2026-08-25":5,"2026-09-03":5,"2026-09-08":6,"2026-09-14":5,"2026-09-22":5,"2026-09-26":5,"2026-10-05":5,"2026-10-08":5,"2026-10-15":6,"2026-10-23":5,"2026-10-26":5,"2026-11-04":5,"2026-11-09":5,"2026-11-15":5,"2026-11-22":6,"2026-11-27":5,"2026-12-06":5,"2026-12-09":5,"2026-12-11":46,"2026-12-12":1,"2026-12-13":1,"2026-12-14":2,"2026-12-15":2,"2026-12-16":2,"2026-12-17":2,"2026-12-18":2,"2026-12-19":2,"2026-12-20":2};
   var HM_MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var HM_DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
   function hmDateUTC(ms) { return new Date(ms); }
@@ -1935,7 +1935,7 @@
       "  Student-Performance-Predictor  ML pass/fail model (synthetic dataset)"
     ].join("\n");
     if (cmd === "skills") return "Confident: Java 17/21 · arrays/strings, hashing, two pointers, stacks/queues, linked lists, trees/heaps, binary search · assemblers and CPUs\nPython 3.10+ · stdlib CLI tools · Pandas / NumPy / scikit-learn\nGit and GitHub · GitHub Pages · CI · HTML / CSS / JS\nStill learning: graphs · dynamic programming\nProof: " + STATS.solved + " LeetCode solved · Tiny Computer " + STATS.tinyChecks + " checks · StudyLoop " + STATS.studyloopTests + " tests (stats as of " + STATS.asOf + ")";
-    if (cmd === "streak" || cmd === "stats") return STATS.solved + " LeetCode solved (" + STATS.easy + " Easy / " + STATS.medium + " Medium / " + STATS.hard + " Hard)\n" + STATS.dsaCommits + " DSA commits · " + STATS.activeDays + " active days (" + (dsaSortedDates[0] || "-") + " to " + (dsaSortedDates[dsaSortedDates.length - 1] || "-") + ")\nLatest solve: 1961 Check If String Is a Prefix of Array (19 Dec 2026)\nStats as of " + STATS.asOf + " · One problem = one commit in the DSA repo.";
+    if (cmd === "streak" || cmd === "stats") return STATS.solved + " LeetCode solved (" + STATS.easy + " Easy / " + STATS.medium + " Medium / " + STATS.hard + " Hard)\n" + STATS.dsaCommits + " DSA commits · " + STATS.activeDays + " active days (" + (dsaSortedDates[0] || "-") + " to " + (dsaSortedDates[dsaSortedDates.length - 1] || "-") + ")\nLatest solve: 401 Binary Watch (20 Dec 2026)\nStats as of " + STATS.asOf + " · One problem = one commit in the DSA repo.";
     if (cmd === "tiny") return "Tiny Computer in Java - assembler + CPU + --debug debugger\n" + STATS.tinyChecks + " checks passing · CI green on Java 17 and 21\nTry it in the Tiny Computer playground.";
     if (cmd === "studyloop") return "StudyLoop - SM-2 spaced-repetition planner (Python)\n" + STATS.studyloopTests + " tests passing · CI on Python 3.10-3.13\nTry the live SM-2 demo in Labs.";
     if (cmd === "socials" || cmd === "contact" || cmd === "links") return "GitHub     https://github.com/the-sparsh-shukla\nLeetCode   https://leetcode.com/u/sparsh-shukla\nCodeforces https://codeforces.com/profile/sparshshukla\nLinkedIn   https://www.linkedin.com/in/sparsh-shukla\nEmail      sparsh.shukla@zohomail.in\nRésumé       assets/Sparsh-Shukla-Resume.pdf";
