@@ -814,3 +814,48 @@ html.portfolio-entered .hero>.wrap>.terminal{animation-delay:180ms}
 #about .about-grid{grid-template-columns:1fr;max-width:780px}
 @media (min-width:641px) and (max-width:1150px){.nav-resume{display:none}}
 .nav-resume{white-space:nowrap}
+
+/* ---------- futuristic HUD pass (21 Dec 2026): deep-space glass, grid horizon, holo portrait ----------
+   Layer only — no logic changes. Motion stays inside no-preference, everything static under reduced-motion. */
+:root{--violet:#a78bfa;--violet-dim:#7c3aed;--hud-line:rgba(34,211,238,.30);--hud-line-soft:rgba(34,211,238,.16)}
+body{background-color:#04060f;background-image:radial-gradient(1100px 560px at 82% -8%,rgba(124,58,237,.14),transparent 62%),radial-gradient(900px 520px at -12% 22%,rgba(34,211,238,.10),transparent 60%),radial-gradient(860px 620px at 52% 112%,rgba(163,230,53,.05),transparent 62%)}
+body::before{background-image:radial-gradient(900px 500px at 85% -5%,rgba(34,211,238,.12),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(167,139,250,.09),transparent 60%),radial-gradient(800px 600px at 50% 115%,rgba(255,161,22,.05),transparent 60%),linear-gradient(rgba(34,211,238,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.035) 1px,transparent 1px);background-size:auto,auto,auto,44px 44px,44px 44px}
+.hero{isolation:isolate}
+.hud-grid{position:absolute;left:-10%;right:-10%;bottom:-40px;height:300px;pointer-events:none;z-index:0;opacity:.55;background-image:linear-gradient(rgba(34,211,238,.20) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.20) 1px,transparent 1px);background-size:46px 46px;transform:perspective(520px) rotateX(62deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 88%);mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 88%)}
+.hud-horizon{position:absolute;left:0;right:0;bottom:118px;height:1px;pointer-events:none;z-index:0;background:linear-gradient(90deg,transparent,rgba(34,211,238,.55) 25%,rgba(167,139,250,.55) 55%,rgba(34,211,238,.55) 78%,transparent);box-shadow:0 0 18px 2px rgba(34,211,238,.35)}
+.hero .wrap,.hero .skyline-wrap{position:relative;z-index:1}
+.hud-num{font-family:var(--font-mono);font-size:.62em;font-weight:700;letter-spacing:.14em;color:var(--cyan);vertical-align:.32em;margin-right:.35em;text-shadow:0 0 12px rgba(34,211,238,.45)}
+.section-title{letter-spacing:-.01em}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.74rem}
+h1 .h1-accent{background:linear-gradient(92deg,var(--cyan),var(--violet) 55%,var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* holographic panel edges + spotlight (spotlight uses --mx/--my set by rAF handler, fine pointers only) */
+.project-card,.stat-card,.skill-panel,.leetcode-panel,.heatmap-panel,.connect-card,.lab-card,.roadmap-card,.tc-panel,.modal-panel,.palette-panel,.terminal,.portrait-frame,.portrait-plate{border-color:var(--hud-line-soft);box-shadow:0 18px 44px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(255,255,255,.015)}
+.project-card::before{background:radial-gradient(430px circle at var(--mx,50%) var(--my,50%),rgba(167,139,250,.16),transparent 46%),radial-gradient(430px circle at var(--mx,50%) var(--my,50%),rgba(34,211,238,.15),transparent 55%)}
+.project-card:hover,.stat-card:hover,.connect-card:hover{border-color:var(--hud-line)}
+.project-card--playnest{border-color:rgba(167,139,250,.38);background:linear-gradient(160deg,rgba(167,139,250,.09),rgba(255,255,255,.015) 55%),var(--panel)}
+.badge-flagship{border-color:rgba(167,139,250,.55);color:var(--violet)}
+.filter-btn{min-height:48px}
+details-btn,.details-btn{min-height:48px}
+/* hero portrait holo frame: corner brackets + scan sweep */
+.portrait-frame{overflow:hidden}
+.portrait-frame .corner{position:absolute;width:24px;height:24px;z-index:3;pointer-events:none;border-color:var(--cyan);border-style:solid;opacity:.95;filter:drop-shadow(0 0 6px rgba(34,211,238,.65))}
+.corner-tl{top:10px;left:10px;border-width:2px 0 0 2px;border-top-left-radius:10px}
+.corner-tr{top:10px;right:10px;border-width:2px 2px 0 0;border-top-right-radius:10px}
+.corner-bl{bottom:10px;left:10px;border-width:0 0 2px 2px;border-bottom-left-radius:10px}
+.corner-br{bottom:10px;right:10px;border-width:0 2px 2px 0;border-bottom-right-radius:10px}
+.holo-tag{position:absolute;right:18px;bottom:18px;z-index:3;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.14em;color:var(--cyan);background:rgba(3,8,18,.66);border:1px solid var(--hud-line);border-radius:999px;padding:.3rem .6rem;backdrop-filter:blur(6px)}
+.portrait-badge{z-index:3}
+@media (prefers-reduced-motion:no-preference){
+  .portrait-frame::after{content:"";position:absolute;left:6%;right:6%;top:-30%;height:24%;z-index:2;pointer-events:none;background:linear-gradient(to bottom,transparent,rgba(34,211,238,.16) 55%,rgba(167,139,250,.20));border-bottom:1px solid rgba(34,211,238,.55);animation:hudScan 6.5s linear infinite}
+  @keyframes hudScan{0%{transform:translateY(0)}55%{transform:translateY(560%)}100%{transform:translateY(560%)}}
+  .hud-grid{animation:hudGridDrift 9s linear infinite}
+  @keyframes hudGridDrift{from{background-position:0 0,0 0}to{background-position:0 46px,0 0}}
+  .hud-num{text-shadow:0 0 12px rgba(34,211,238,.45)}
+}
+body.day-sky{background-color:#dfeeff;background-image:radial-gradient(1100px 560px at 82% -8%,rgba(124,58,237,.10),transparent 62%),radial-gradient(900px 520px at -12% 22%,rgba(34,211,238,.14),transparent 60%)}
+body.day-sky .hud-grid{opacity:.28}
+body.day-sky .hud-num{color:#0369a1;text-shadow:none}
+body.day-sky .project-card--playnest{border-color:rgba(124,58,237,.35)}
+@media (max-width:640px){.hud-grid{height:190px;opacity:.35}.hud-horizon{bottom:74px}.holo-tag{display:none}.hud-num{font-size:.58em}}
+@media (prefers-reduced-motion:reduce){.hud-grid{animation:none!important;opacity:.3}.hud-horizon{box-shadow:none}.portrait-frame::after{display:none!important}.holo-tag{display:none}}
+@media print{.hud-grid,.hud-horizon,.hud-num,.corner,.holo-tag{display:none!important}}
