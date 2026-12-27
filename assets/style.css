@@ -650,7 +650,7 @@ body.day-sky #auroraCanvas{opacity:.22}
 }
 
 /* ===== premium layer (18 Dec 2026) ===== */
-:root{--font-display:"Fraunces",Georgia,"Times New Roman",serif;--glass-line:rgba(232,239,252,.14)}
+:root{--font-display:"Orbitron","Space Grotesk",system-ui,sans-serif;--glass-line:rgba(232,239,252,.14)}
 .hero h1,.section-title,.stat-num,.project-card h3,.roadmap-card h3{font-family:var(--font-display)}
 .hero h1{font-weight:560;letter-spacing:-.01em}
 .h1-accent{font-style:italic;font-weight:500}
@@ -863,3 +863,114 @@ body.day-sky .project-card--playnest{border-color:rgba(124,58,237,.35)}
 @media (max-width:640px){.hud-grid{height:190px;opacity:.35}.hud-horizon{bottom:74px}.holo-tag{display:none}.hud-num{font-size:.58em}}
 @media (prefers-reduced-motion:reduce){.hud-grid{animation:none!important;opacity:.3}.hud-horizon{box-shadow:none}.portrait-frame::after{display:none!important}.holo-tag{display:none}}
 @media print{.hud-grid,.hud-horizon,.hud-num,.corner,.holo-tag{display:none!important}}
+
+/* ===== robotic display type + orbital journey (28 Dec 2026) =====
+   Display/heading type goes robotic (Orbitron); body copy stays Inter/Space Grotesk.
+   Journey becomes a launch trajectory: a comet-tipped beam, satellite stations
+   tilted like floating HUD panels, diamond cores with orbit rings, big ghost
+   station numbers. Same stops, dates, links and scroll-fill logic as before. */
+:root{--font-display:"Orbitron","Space Grotesk",system-ui,sans-serif}
+.hero h1,.section-title,.stat-num,.project-card h3,.roadmap-card h3,.more-work-title,.portrait-name,.gate-profile-name,.gate-title{font-family:var(--font-display)}
+.hero h1{font-weight:800;font-style:normal;text-transform:uppercase;letter-spacing:.03em;line-height:1.08;font-size:clamp(2.75rem,6.5vw,4.4rem)}
+.hero h1 .h1-accent{font-style:normal;font-weight:800}
+.h1-cursor{display:inline-block;vertical-align:.12em;margin-left:.03em;font-weight:800}
+#mainHeading:focus{outline:none}
+.section-title{font-weight:700;font-style:normal;text-transform:uppercase;letter-spacing:.05em;line-height:1.3;font-size:clamp(1.35rem,3vw,1.95rem)}
+.stat-num{font-weight:800;letter-spacing:.02em}
+.project-card h3{font-weight:700;letter-spacing:.02em}
+.more-work-title{text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.portrait-name{text-transform:uppercase;letter-spacing:.04em;font-weight:700;font-size:1.22rem}
+.gate-profile-name{text-transform:uppercase;letter-spacing:.04em;font-weight:700;font-size:1rem}
+.gate-title{text-transform:uppercase;font-weight:800;letter-spacing:.02em;line-height:1.1;font-size:clamp(2rem,4.6vw,3.4rem)}
+.gate-title span{font-style:normal;font-weight:800}
+.gate-badges strong{font-weight:800}
+
+/* orbit rings behind the whole flight path */
+.roadmap-section{position:relative;overflow:hidden}
+.roadmap{counter-reset:station;isolation:isolate;padding-top:1.1rem}
+.roadmap::before,.roadmap::after{content:"";position:absolute;left:50%;border-radius:50%;pointer-events:none;z-index:-1}
+.roadmap::before{width:680px;height:680px;top:150px;border:1px dashed rgba(167,139,250,.20)}
+.roadmap::after{width:440px;height:440px;top:330px;border:1px dotted rgba(34,211,238,.24)}
+
+/* the beam: dashed rail + comet head riding the fill tip */
+.roadmap-track{width:8px;margin-left:-4px;overflow:visible;border-radius:8px;background:repeating-linear-gradient(180deg,rgba(34,211,238,.30) 0 8px,rgba(34,211,238,.05) 8px 18px);box-shadow:0 0 18px rgba(34,211,238,.16),inset 0 0 6px rgba(0,0,0,.45)}
+.roadmap-fill{position:relative;border-radius:8px;background:linear-gradient(180deg,var(--violet),var(--cyan) 38%,var(--lime) 72%,var(--orange));box-shadow:0 0 16px rgba(163,230,53,.6)}
+.roadmap-fill::after{content:"";position:absolute;left:50%;bottom:-11px;width:22px;height:22px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--lime) 42%,rgba(163,230,53,.12) 72%);box-shadow:0 0 18px 4px rgba(163,230,53,.55),0 0 44px 12px rgba(34,211,238,.28);pointer-events:none}
+
+/* per-station accent (track is child 1, stations are children 2-8) */
+.roadmap-item:nth-child(2){--station:#22d3ee}
+.roadmap-item:nth-child(3){--station:#a3e635}
+.roadmap-item:nth-child(4){--station:#a78bfa}
+.roadmap-item:nth-child(5){--station:#ffa116}
+.roadmap-item:nth-child(6){--station:#fb7185}
+.roadmap-item:nth-child(7){--station:#22d3ee}
+.roadmap-item:nth-child(8){--station:#a3e635}
+.roadmap-item{counter-increment:station}
+
+/* connector beam from node to card */
+.roadmap-item::after{content:"";position:absolute;top:41px;width:36px;height:3px;z-index:0;border-radius:3px;background:linear-gradient(90deg,transparent,var(--station,var(--cyan)));opacity:.3;transition:opacity .3s ease,box-shadow .3s ease}
+.roadmap-item:nth-child(odd)::after{right:-36px}
+.roadmap-item:nth-child(even)::after{left:-36px;background:linear-gradient(270deg,transparent,var(--station,var(--cyan)))}
+.roadmap-item.is-lit::after{opacity:1;box-shadow:0 0 12px var(--station,var(--lime))}
+
+/* diamond core + satellite orbit ring */
+.roadmap-node{width:28px;height:28px;top:30px;border-radius:9px;transform:rotate(45deg);background:#08111f;border:2px solid var(--station,var(--cyan));box-shadow:0 0 0 5px rgba(6,10,19,.7);transition:background .3s ease,border-color .3s ease,box-shadow .3s ease}
+.roadmap-item:nth-child(odd) .roadmap-node{right:-50px}
+.roadmap-item:nth-child(even) .roadmap-node{left:-50px}
+.roadmap-node::before{content:"";position:absolute;inset:8px;border-radius:5px;background:var(--station,var(--cyan));opacity:.28;transition:opacity .3s ease,background .3s ease}
+.roadmap-node::after{content:"";position:absolute;inset:-13px;border-radius:50%;border:1px dashed var(--station,var(--cyan));opacity:.45;transition:opacity .3s ease}
+.roadmap-item.is-lit .roadmap-node{background:var(--station,var(--lime));border-color:#fff;box-shadow:0 0 0 7px rgba(6,10,19,.55),0 0 26px var(--station,var(--lime))}
+.roadmap-item.is-lit .roadmap-node::before{background:#fff;opacity:1}
+.roadmap-item.is-lit .roadmap-node::after{opacity:1}
+
+/* station cards: tilted HUD panels that straighten as they light up */
+.roadmap-card{position:relative;overflow:hidden;padding:1.55rem 1.45rem 1.45rem;border-radius:18px;background:linear-gradient(155deg,rgba(255,255,255,.045),rgba(255,255,255,.01) 45%),var(--panel)}
+.roadmap-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,transparent,var(--station,var(--cyan)),transparent);opacity:.8;pointer-events:none}
+.roadmap-card::after{content:counter(station,decimal-leading-zero);position:absolute;right:.65rem;bottom:-.45rem;z-index:0;font-family:var(--font-display);font-size:3.1rem;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1px var(--station,var(--cyan));opacity:.32;pointer-events:none}
+.roadmap-card>*{position:relative;z-index:1}
+.roadmap-card h3{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.045em;font-size:1.02rem;line-height:1.4;font-weight:700;margin-bottom:.55rem}
+.roadmap-date{display:inline-block;padding:.3rem .7rem;border:1px solid var(--station,var(--cyan));border-radius:999px;background:rgba(255,255,255,.04);color:var(--station,var(--cyan))!important;font-weight:700;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase}
+.roadmap-date::before{content:"▸ "}
+.roadmap-item:nth-child(even) .roadmap-card{transform:rotate(1.4deg)}
+.roadmap-item:nth-child(odd) .roadmap-card{transform:rotate(-1.4deg)}
+.roadmap-item.is-lit:nth-child(even) .roadmap-card{transform:rotate(.45deg)}
+.roadmap-item.is-lit:nth-child(odd) .roadmap-card{transform:rotate(-.45deg)}
+.roadmap-item.is-lit .roadmap-card{border-color:var(--station,var(--lime));box-shadow:0 18px 44px rgba(0,0,0,.42),0 0 28px rgba(34,211,238,.10),inset 0 1px 0 rgba(255,255,255,.07)}
+.roadmap-item .roadmap-card:hover,.roadmap-item.is-lit .roadmap-card:hover{transform:rotate(0deg) translateY(-6px) scale(1.015)}
+.roadmap-goal .roadmap-card{border-style:dashed}
+
+@media (prefers-reduced-motion:no-preference){
+  .roadmap::before{animation:orbitSpin 70s linear infinite}
+  .roadmap::after{animation:orbitSpinR 50s linear infinite}
+  @keyframes orbitSpin{from{transform:translateX(-50%) rotate(0deg)}to{transform:translateX(-50%) rotate(360deg)}}
+  @keyframes orbitSpinR{from{transform:translateX(-50%) rotate(360deg)}to{transform:translateX(-50%) rotate(0deg)}}
+  .roadmap-track{animation:journeyDash 1.1s linear infinite}
+  @keyframes journeyDash{to{background-position:0 18px}}
+  .roadmap-fill::after{animation:cometPulse 1.6s ease-in-out infinite}
+  @keyframes cometPulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.22)}}
+  .roadmap-node::after{animation:nodeOrbit 8s linear infinite}
+  @keyframes nodeOrbit{to{transform:rotate(360deg)}}
+  .roadmap-goal .roadmap-node::after{animation-duration:3.5s}
+}
+@media (prefers-reduced-motion:reduce){
+  .roadmap::before,.roadmap::after,.roadmap-fill::after,.roadmap-node::after{animation:none!important}
+  .roadmap-track{animation:none!important}
+}
+@media (max-width:760px){
+  .roadmap-track{left:26px;margin-left:-4px}
+  .roadmap-item{width:calc(100% - 54px)}
+  .roadmap-item .roadmap-node{left:-41px!important;right:auto!important;top:30px}
+  .roadmap-item::after{left:-28px!important;right:auto!important;width:28px;top:43px}
+  .roadmap-item .roadmap-card,.roadmap-item.is-lit .roadmap-card{transform:none}
+  .roadmap-item .roadmap-card:hover,.roadmap-item.is-lit .roadmap-card:hover{transform:translateY(-4px)}
+  .roadmap::before{width:420px;height:420px;top:240px}
+  .roadmap::after{width:300px;height:300px;top:420px}
+  .roadmap-card{padding:1.35rem 1.2rem 1.3rem}
+  .roadmap-card::after{font-size:2.3rem}
+  .roadmap-card h3{font-size:.95rem}
+}
+@media print{
+  .roadmap::before,.roadmap::after,.roadmap-fill::after,.roadmap-node::after,.roadmap-card::after,.roadmap-date::before{display:none!important}
+  .roadmap-card,.roadmap-item.is-lit .roadmap-card{transform:none!important}
+  .roadmap-node{transform:none!important}
+}
