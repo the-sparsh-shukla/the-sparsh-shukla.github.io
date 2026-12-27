@@ -10,7 +10,7 @@ Live site: **[the-sparsh-shukla.github.io](https://the-sparsh-shukla.github.io/)
 
 <img src="https://img.shields.io/badge/Java-DSA-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java DSA" />
 <img src="https://img.shields.io/badge/Python-Data%20%26%20ML-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-<img src="https://img.shields.io/badge/LeetCode-210%20solved-FFA116?style=for-the-badge&logo=leetcode&logoColor=white" alt="LeetCode 210 solved" />
+<img src="https://img.shields.io/badge/LeetCode-211%20solved-FFA116?style=for-the-badge&logo=leetcode&logoColor=white" alt="LeetCode 211 solved" />
 <img src="https://img.shields.io/badge/GitHub%20Pages-Live-22d3ee?style=for-the-badge&logo=githubpages&logoColor=white" alt="GitHub Pages live" />
 
 </div>
@@ -23,7 +23,7 @@ Second-year CSE student learning by building — full-stack by day, AI / data sc
 I turn course ideas into small projects I can actually run, test, and break on purpose:
 
 - ☕ **Tiny Computer in Java** — a two-pass assembler, CPU emulator and an interactive step-through debugger (`--debug`), 33 checks passing
-- 📈 **Daily LeetCode streak in Java** — 210 solved (155 Easy / 54 Medium / 1 Hard), one problem = one commit in the [DSA repo](https://github.com/the-sparsh-shukla/DSA)
+- 📈 **Daily LeetCode streak in Java** — 211 solved (156 Easy / 54 Medium / 1 Hard); DSA-repo solves are one problem = one commit in the [DSA repo](https://github.com/the-sparsh-shukla/DSA), Daily Challenge solutions live in [leetcode-daily-challenge](https://github.com/the-sparsh-shukla/leetcode-daily-challenge)
 - 🐍 **Python tools** — [StudyLoop](https://github.com/the-sparsh-shukla/studyloop) (SM-2 spaced repetition, 38 tests), [Dev Toolkit](https://github.com/the-sparsh-shukla/dev-toolkit), data & ML notebooks
 
 ## 🧰 Featured projects
@@ -69,7 +69,7 @@ The extraordinary edition, refined: elegant Fraunces serif display type over the
 
 ## ✨ Opening gate (19 Dec 2026)
 
-The first thing at the live root URL is now a coder-style opening gate: an IDE window (`Sparsh.java`, file tree, traffic-light chrome) with Sparsh's real portrait, syntax-coloured typing code, a bottom `./enter-portfolio --launch` terminal strip, a 30fps-capped code-rain canvas, live module boot checks (Tiny Computer 33 checks · StudyLoop 38 tests · DSA streak 210 solved) and verified stats (210 solved · 360 DSA commits · 72 active days · 29 public repos). Click/tap anywhere, press Enter, or press Esc and the editor glitches/compiles away in under a second into the premium portfolio, with a staggered hero entrance. Gate social links open their profiles without entering. Deep links (`#projects`, `#labs`, …), `?enter=1` and `#portfolio` bypass instantly; with JavaScript disabled or failed the gate never appears. Under `prefers-reduced-motion` the gate is static with the code fully visible and entry is a short fade. No audio or video autoplay anywhere.
+The first thing at the live root URL is now a coder-style opening gate: an IDE window (`Sparsh.java`, file tree, traffic-light chrome) with Sparsh's real portrait, syntax-coloured typing code, a bottom `./enter-portfolio --launch` terminal strip, a 30fps-capped code-rain canvas, live module boot checks (Tiny Computer 33 checks · StudyLoop 38 tests · DSA streak 211 solved) and verified stats (211 solved · 360 DSA commits · 72 active days · 30 public repos). Click/tap anywhere, press Enter, or press Esc and the editor glitches/compiles away in under a second into the premium portfolio, with a staggered hero entrance. Gate social links open their profiles without entering. Deep links (`#projects`, `#labs`, …), `?enter=1` and `#portfolio` bypass instantly; with JavaScript disabled or failed the gate never appears. Under `prefers-reduced-motion` the gate is static with the code fully visible and entry is a short fade. No audio or video autoplay anywhere.
 
 ## ✅ Honest correction pass (19 Dec 2026)
 
@@ -106,7 +106,7 @@ python3 -m http.server 8000
 ## 🔗 Connect
 
 - **GitHub:** [@the-sparsh-shukla](https://github.com/the-sparsh-shukla)
-- **LeetCode:** [@sparsh-shukla](https://leetcode.com/u/sparsh-shukla) — 210 solved
+- **LeetCode:** [@sparsh-shukla](https://leetcode.com/u/sparsh-shukla) — 211 solved
 - **Codeforces:** [@sparshshukla](https://codeforces.com/profile/sparshshukla)
 - **LinkedIn:** [in/sparsh-shukla](https://www.linkedin.com/in/sparsh-shukla)
 
