@@ -48,7 +48,7 @@ strong{color:#fff}
 /* ---------- header ---------- */
 .site-header{
   position:sticky;top:0;z-index:100;
-  background:rgba(6,10,19,.82);backdrop-filter:blur(12px);
+  background:rgba(6,10,19,.88);backdrop-filter:blur(8px);
   border-bottom:1px solid var(--line-soft);
 }
 .header-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
@@ -288,10 +288,9 @@ strong{color:#fff}
 /* ---------- animated enhancements: unique motion layer ---------- */
 #bgNetwork{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
 main{position:relative;z-index:1}
-.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:300;background:linear-gradient(90deg,var(--cyan),var(--lime),var(--orange));box-shadow:0 0 12px rgba(34,211,238,.65)}
-#cursorGlow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:1;opacity:0;transition:opacity .45s ease;background:radial-gradient(circle,rgba(34,211,238,.13),rgba(163,230,53,.05) 42%,transparent 66%)}
-body.has-cursor-glow #cursorGlow{opacity:1}
-@media (pointer:coarse){#cursorGlow{display:none}}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;z-index:300;background:linear-gradient(90deg,var(--cyan),var(--lime),var(--orange))}
+#hudCursor{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1150}
+@media (pointer:coarse){#hudCursor{display:none}}
 .site-header{transition:box-shadow .3s ease,border-color .3s ease}
 .site-header.is-scrolled{box-shadow:0 12px 34px rgba(0,0,0,.38);border-bottom-color:var(--line)}
 .brand-mark{transition:transform .3s cubic-bezier(.34,1.56,.64,1),border-color .2s ease}
@@ -305,7 +304,7 @@ body.has-cursor-glow #cursorGlow{opacity:1}
 .orb-b{width:210px;height:210px;left:-50px;top:36%;background:radial-gradient(circle at 40% 40%,rgba(163,230,53,.26),transparent 66%);animation:orbFloat 12s ease-in-out infinite reverse}
 .orb-c{width:160px;height:160px;right:36%;top:6%;background:radial-gradient(circle,rgba(255,161,22,.22),transparent 66%);animation:orbFloat 10s ease-in-out 1.2s infinite}
 @keyframes orbFloat{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(16px,-20px,0) scale(1.07)}}
-.hero h1{background:linear-gradient(100deg,#ffffff 18%,var(--cyan) 42%,var(--lime) 68%,var(--orange) 96%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:gradSlide 9s ease-in-out infinite}
+.hero h1{background:linear-gradient(100deg,#ffffff 18%,var(--cyan) 42%,var(--lime) 68%,var(--orange) 96%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .hero h1 .h1-cursor{-webkit-text-fill-color:var(--cyan);color:var(--cyan)}
 @keyframes gradSlide{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .btn{position:relative;overflow:hidden}
@@ -313,7 +312,7 @@ body.has-cursor-glow #cursorGlow{opacity:1}
 .btn-primary:hover::after{transform:translateX(130%)}
 .hero-chips li{transition:transform .18s ease,border-color .18s ease}
 .hero-chips li:hover{transform:translateY(-3px);border-color:var(--lime)}
-.terminal{background:rgba(4,7,14,.84);backdrop-filter:blur(10px);transition:transform .18s ease-out,box-shadow .3s ease;will-change:transform}
+.terminal{background:rgba(4,7,14,.92);transition:transform .18s ease-out,box-shadow .3s ease}
 .terminal.is-tilting{box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(34,211,238,.14),0 0 60px rgba(34,211,238,.12)}
 .marquee{position:relative;z-index:1;overflow:hidden;border-block:1px solid var(--line-soft);background:rgba(10,17,32,.78);padding:.85rem 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .marquee-track{display:flex;width:max-content;font-family:var(--font-mono);font-size:.85rem;color:var(--muted);white-space:nowrap;animation:marqueeScroll 30s linear infinite}
@@ -321,8 +320,8 @@ body.has-cursor-glow #cursorGlow{opacity:1}
 .mq-set{display:inline-flex;align-items:center;gap:2.4rem;padding-right:2.4rem}
 .mq-set .sep{color:var(--cyan);font-size:.7rem}
 @keyframes marqueeScroll{to{transform:translateX(-50%)}}
-.reveal{transform:translateY(26px) scale(.985);filter:blur(5px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1),filter .7s ease}
-.reveal.is-visible{filter:blur(0)}
+.reveal{transform:translateY(26px) scale(.985);transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+.reveal.is-visible{transform:none}
 .section-title::after{content:"";display:block;width:76px;height:3px;margin-top:.7rem;border-radius:3px;background:linear-gradient(90deg,var(--cyan),var(--lime));transform:scaleX(.35);transform-origin:left;transition:transform .9s cubic-bezier(.22,1,.36,1)}
 .section-title.is-visible::after,.reveal.is-visible .section-title::after{transform:scaleX(1)}
 .stat-card,.skill-panel,.leetcode-panel,.connect-card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
@@ -334,7 +333,7 @@ body.has-cursor-glow #cursorGlow{opacity:1}
 .chip-list li:hover,.tag-list li:hover{transform:translateY(-2px);border-color:var(--cyan);color:#fff}
 .photo-frame{transition:transform .45s cubic-bezier(.22,1,.36,1)}
 .photo-frame:hover{transform:rotate(-1.2deg) scale(1.015)}
-.project-card{position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .18s ease-out,border-color .2s ease,box-shadow .25s ease;will-change:transform}
+.project-card{position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .18s ease-out,border-color .2s ease,box-shadow .25s ease}
 .project-card.reveal{transition:opacity .7s ease,filter .7s ease,transform .18s ease-out,border-color .2s ease,box-shadow .25s ease}
 .project-card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s ease;background:radial-gradient(430px circle at var(--mx,50%) var(--my,50%),rgba(34,211,238,.17),transparent 46%)}
 .project-card:hover::before{opacity:1}
@@ -357,7 +356,7 @@ body.has-cursor-glow #cursorGlow{opacity:1}
 .to-top:hover{transform:translateY(-2px)}
 @media (prefers-reduced-motion:reduce){
   .marquee-track,.orb-a,.orb-b,.orb-c,.hero h1,.bar-fill::after{animation:none!important}
-  #cursorGlow{display:none}
+  #hudCursor{display:none}
   .reveal{filter:none}
 }
 @media (max-width:640px){
@@ -402,7 +401,6 @@ body.has-cursor-glow #cursorGlow{opacity:1}
 }
 .palette-open-btn:hover{border-color:var(--cyan);color:var(--cyan)}
 button.btn{font-family:var(--font-body);cursor:pointer}
-.btn[data-magnetic]{will-change:transform}
 .sky-toggle{
   position:absolute;top:.4rem;right:.4rem;z-index:3;font-family:var(--font-mono);font-size:.74rem;
   cursor:pointer;border:1px solid var(--line);background:rgba(10,17,32,.85);color:var(--text);
@@ -411,8 +409,6 @@ button.btn{font-family:var(--font-body);cursor:pointer}
 .sky-toggle:hover{border-color:var(--cyan);color:var(--cyan)}
 body.day-sky .orb{opacity:.25}
 body.day-sky .skyline-caption{color:#8ea3c2}
-.cursor-trail{position:fixed;left:0;top:0;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;pointer-events:none;z-index:2;opacity:0}
-@media (pointer:coarse){.cursor-trail{display:none}}
 .details-btn{
   font-family:var(--font-mono);font-size:.78rem;cursor:pointer;border:1px solid var(--line);
   background:transparent;color:var(--cyan);border-radius:999px;padding:.35rem .85rem;
@@ -561,7 +557,7 @@ button.hm-cell{cursor:pointer}
 /* print-friendly résumé */
 @media print{
   body{background:#fff;color:#111}
-  body::before,#bgNetwork,.scroll-progress,#cursorGlow,.cursor-trail,.site-header,.marquee,.terminal,.skyline-wrap,.hero-glow,.orb,.filter-row,.tc-controls,.connect-actions,.toast,.modal-backdrop,.palette-backdrop,.to-top,.footer-note,.details-btn,#playground{display:none!important}
+  body::before,#bgNetwork,.scroll-progress,#hudCursor,.site-header,.marquee,.terminal,.skyline-wrap,.hero-glow,.orb,.filter-row,.tc-controls,.connect-actions,.toast,.modal-backdrop,.palette-backdrop,.to-top,.footer-note,.details-btn,#playground{display:none!important}
   .wrap{width:100%}
   .section{padding:1.1rem 0}
   .reveal{opacity:1!important;transform:none!important;filter:none!important}
@@ -658,7 +654,7 @@ body.day-sky #auroraCanvas{opacity:.22}
 .hero-grid{align-items:center}
 .hero-grid>.terminal{grid-column:1/-1;width:min(760px,100%);justify-self:center}
 .hero-portrait{margin:0;justify-self:center;width:min(420px,100%)}
-.portrait-frame{position:relative;border-radius:26px;padding:10px;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 45%,rgba(34,211,238,.08)),var(--panel);border:1px solid var(--glass-line);box-shadow:0 30px 70px rgba(0,0,0,.55),0 4px 18px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(10px)}
+.portrait-frame{position:relative;border-radius:26px;padding:10px;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 45%,rgba(34,211,238,.08)),var(--panel);border:1px solid var(--glass-line);box-shadow:0 30px 70px rgba(0,0,0,.55),0 4px 18px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
 .portrait-frame::before{content:"";position:absolute;inset:-14px;border-radius:34px;background:radial-gradient(closest-side,rgba(34,211,238,.22),transparent 70%);filter:blur(10px);z-index:-1;pointer-events:none}
 .portrait-frame img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 16%;border-radius:18px}
 .portrait-badge{position:absolute;top:20px;left:20px;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;color:var(--text);background:rgba(4,7,14,.62);border:1px solid var(--glass-line);border-radius:999px;padding:.35rem .8rem;backdrop-filter:blur(8px)}
@@ -668,7 +664,7 @@ body.day-sky #auroraCanvas{opacity:.22}
 .portrait-stats{font-family:var(--font-mono);font-size:.78rem;color:var(--lime);letter-spacing:.03em}
 .brand-photo{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:1px solid var(--glass-line);box-shadow:0 4px 14px rgba(0,0,0,.4);flex:none}
 .photo-frame img{aspect-ratio:3/4;object-position:50% 16%}
-.stat-card,.skill-panel,.leetcode-panel,.heatmap-panel,.project-card,.connect-card,.term-card,.lab-card,.roadmap-card,.tc-panel,.photo-frame,.modal-panel,.palette-panel{border:1px solid var(--glass-line);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015) 55%),var(--panel);box-shadow:0 18px 44px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(8px)}
+.stat-card,.skill-panel,.leetcode-panel,.heatmap-panel,.project-card,.connect-card,.term-card,.lab-card,.roadmap-card,.tc-panel,.photo-frame,.modal-panel,.palette-panel{border:1px solid var(--glass-line);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015) 55%),var(--panel);box-shadow:0 18px 44px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
 .term-shell,.terminal{box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 1px rgba(34,211,238,.06),0 0 44px rgba(34,211,238,.07)}
 .btn-primary{background:linear-gradient(160deg,#67e8f9,var(--cyan) 60%,#0ea5c6);box-shadow:0 12px 30px rgba(34,211,238,.28),inset 0 1px 0 rgba(255,255,255,.35)}
 .btn-ghost{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),rgba(11,19,34,.6);border-color:var(--glass-line)}
@@ -979,7 +975,7 @@ body.day-sky .project-card--playnest{border-color:rgba(124,58,237,.35)}
    Tapping (or Enter on) the hero portrait — or any Journey link — opens a glowing
    portal at that spot: rings expand, a streak tunnel warps past, the page rushes
    through, then settles on My Journey. The overlay never takes pointer input,
-   runs ~1.15s, Esc cancels, and reduced motion never runs it. */
+   runs ~0.95s, Esc cancels, and reduced motion never runs it. */
 .portal-trigger{display:block;color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .portal-trigger:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
 .portal-trigger img{transition:transform .45s ease}
@@ -999,22 +995,22 @@ body.day-sky .project-card--playnest{border-color:rgba(124,58,237,.35)}
 .portal-overlay{position:fixed;inset:0;z-index:1100;overflow:hidden;pointer-events:none;--portal-x:50%;--portal-y:50%}
 .portal-vignette{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at var(--portal-x) var(--portal-y),transparent 0 16%,rgba(2,6,14,.5) 52%,rgba(2,6,14,.94) 100%)}
 .portal-ring{position:absolute;left:var(--portal-x);top:var(--portal-y);border-radius:50%;pointer-events:none;opacity:0}
-.portal-ring-a{width:120vmax;height:120vmax;margin:-60vmax 0 0 -60vmax;border:3px solid rgba(103,232,249,.9);box-shadow:0 0 40px rgba(34,211,238,.55),inset 0 0 40px rgba(34,211,238,.35)}
-.portal-ring-b{width:95vmax;height:95vmax;margin:-47.5vmax 0 0 -47.5vmax;border:2px dashed rgba(163,230,53,.75)}
-.portal-ring-c{width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;border:1px solid rgba(167,139,250,.5)}
-.portal-streaks{position:absolute;inset:-25%;opacity:0;transform-origin:calc(var(--portal-x) + 25vw) calc(var(--portal-y) + 25vh);background:repeating-conic-gradient(from 0deg at var(--portal-x) var(--portal-y),transparent 0deg 7deg,rgba(103,232,249,.16) 7deg 8deg,transparent 8deg 15deg);-webkit-mask-image:radial-gradient(circle at var(--portal-x) var(--portal-y),transparent 0 12%,#000 34%,transparent 72%);mask-image:radial-gradient(circle at var(--portal-x) var(--portal-y),transparent 0 12%,#000 34%,transparent 72%)}
+.portal-ring-a{width:92vmax;height:92vmax;margin:-46vmax 0 0 -46vmax;border:3px solid rgba(103,232,249,.9);box-shadow:0 0 18px rgba(34,211,238,.5)}
+.portal-ring-b{width:72vmax;height:72vmax;margin:-36vmax 0 0 -36vmax;border:2px dashed rgba(163,230,53,.75)}
+.portal-ring-c{display:none}
+.portal-streaks{position:absolute;inset:-8%;opacity:0;transform-origin:calc(var(--portal-x) + 25vw) calc(var(--portal-y) + 25vh);background:repeating-conic-gradient(from 0deg at var(--portal-x) var(--portal-y),transparent 0deg 7deg,rgba(103,232,249,.16) 7deg 8deg,transparent 8deg 15deg);-webkit-mask-image:radial-gradient(circle at var(--portal-x) var(--portal-y),transparent 0 12%,#000 34%,transparent 72%);mask-image:radial-gradient(circle at var(--portal-x) var(--portal-y),transparent 0 12%,#000 34%,transparent 72%)}
 .portal-core{position:absolute;left:var(--portal-x);top:var(--portal-y);width:42vmin;height:42vmin;margin:-21vmin 0 0 -21vmin;border-radius:50%;opacity:0;background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(103,232,249,.75) 38%,rgba(34,211,238,.18) 68%,transparent 74%)}
 .portal-label{position:absolute;left:var(--portal-x);top:calc(var(--portal-y) + 84px);transform:translateX(-50%);max-width:88vw;text-align:center;opacity:0;font-family:var(--font-display);font-weight:700;font-size:clamp(.8rem,2.6vmin,1.25rem);letter-spacing:.32em;text-transform:uppercase;color:#ecfeff;text-shadow:0 0 18px rgba(34,211,238,.8);white-space:nowrap}
 
 @media (prefers-reduced-motion:no-preference){
-  .portal-overlay.is-active .portal-vignette{animation:portalVignette 1.15s ease-out both}
-  .portal-overlay.is-active .portal-ring-a{animation:portalRingA 1.05s cubic-bezier(.55,0,.85,.4) both}
-  .portal-overlay.is-active .portal-ring-b{animation:portalRingB .98s .07s cubic-bezier(.55,0,.85,.4) both}
+  .portal-overlay.is-active .portal-vignette{animation:portalVignette .95s ease-out both}
+  .portal-overlay.is-active .portal-ring-a{animation:portalRingA .88s cubic-bezier(.55,0,.85,.4) both}
+  .portal-overlay.is-active .portal-ring-b{animation:portalRingB .82s .05s cubic-bezier(.55,0,.85,.4) both}
   .portal-overlay.is-active .portal-ring-c{animation:portalRingC 1s .14s cubic-bezier(.55,0,.85,.4) both}
-  .portal-overlay.is-active .portal-streaks{animation:portalStreaks 1s ease-in both}
-  .portal-overlay.is-active .portal-core{animation:portalCore 1.05s ease-out both}
-  .portal-overlay.is-active .portal-label{animation:portalLabel 1.15s ease-out both}
-  body.portal-zooming #main{transform-origin:50% 40%;animation:portalPageWarp 1.15s cubic-bezier(.4,0,.2,1) both}
+  .portal-overlay.is-active .portal-streaks{animation:portalStreaks .85s ease-in both}
+  .portal-overlay.is-active .portal-core{animation:portalCore .88s ease-out both}
+  .portal-overlay.is-active .portal-label{animation:portalLabel .95s ease-out both}
+  body.portal-zooming #main{transform-origin:50% 40%;animation:portalPageWarp .95s cubic-bezier(.4,0,.2,1) both;will-change:transform}
   @keyframes portalVignette{0%{opacity:0}25%{opacity:1}70%{opacity:1}100%{opacity:0}}
   @keyframes portalRingA{0%{opacity:0;transform:scale(.04) rotate(0deg)}8%{opacity:1}70%{opacity:.9}100%{opacity:0;transform:scale(1.02) rotate(24deg)}}
   @keyframes portalRingB{0%{opacity:0;transform:scale(.05) rotate(0deg)}15%{opacity:1}70%{opacity:.85}100%{opacity:0;transform:scale(1.06) rotate(-32deg)}}
@@ -1022,7 +1018,7 @@ body.day-sky .project-card--playnest{border-color:rgba(124,58,237,.35)}
   @keyframes portalStreaks{0%{opacity:0;transform:scale(.65) rotate(0deg)}25%{opacity:1}100%{opacity:0;transform:scale(1.35) rotate(10deg)}}
   @keyframes portalCore{0%{opacity:0;transform:scale(.25)}18%{opacity:1}55%{opacity:.95;transform:scale(1.6)}100%{opacity:0;transform:scale(2.8)}}
   @keyframes portalLabel{0%{opacity:0;transform:translateX(-50%) translateY(10px) scale(.92)}18%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}70%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-6px) scale(1.04)}}
-  @keyframes portalPageWarp{0%{transform:none;filter:none}30%{transform:scale(1.03);filter:brightness(1.12)}52%{transform:scale(1.075);filter:brightness(1.25) saturate(1.2)}100%{transform:none;filter:none}}
+  @keyframes portalPageWarp{0%{transform:none}52%{transform:scale(1.06)}100%{transform:none}}
 }
 @media (prefers-reduced-motion:reduce){
   .portal-overlay{display:none!important}
