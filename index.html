@@ -187,14 +187,15 @@
       </div>
 
       <figure class="hero-portrait reveal" aria-label="Portrait of Sparsh Shukla">
-        <div class="portrait-frame">
+        <a class="portrait-frame portal-trigger" href="#roadmap" id="portalTrigger" data-portal aria-label="Enter the portal and zoom to My Journey" aria-describedby="portalHint">
           <img src="assets/sparsh.jpg" alt="Sparsh Shukla" width="900" height="1200" fetchpriority="high" decoding="async">
-          <span class="portrait-badge" aria-hidden="true">Code. Learn. Build.</span><span class="corner corner-tl" aria-hidden="true"></span><span class="corner corner-tr" aria-hidden="true"></span><span class="corner corner-bl" aria-hidden="true"></span><span class="corner corner-br" aria-hidden="true"></span><span class="holo-tag" aria-hidden="true">SPARSH.SYS // ONLINE</span>
-        </div>
+          <span class="portrait-badge" aria-hidden="true">Code. Learn. Build.</span><span class="corner corner-tl" aria-hidden="true"></span><span class="corner corner-tr" aria-hidden="true"></span><span class="corner corner-bl" aria-hidden="true"></span><span class="corner corner-br" aria-hidden="true"></span><span class="holo-tag" aria-hidden="true">SPARSH.SYS // ONLINE</span><span class="portal-cue" aria-hidden="true"><span class="portal-cue-ring"></span>Enter portal · Journey ↓</span>
+        </a>
         <figcaption class="portrait-plate">
           <span class="portrait-name">Sparsh Shukla</span>
           <span>B.Tech CSE · Institute of Engineering &amp; Technology</span>
           <span class="portrait-stats"><span data-stat="solved">211</span> LeetCode solved · <span data-stat="dsaCommits">360</span> DSA commits · <span data-stat="tinyChecks">33</span> checks</span>
+          <span class="portal-hint" id="portalHint">Tap the portrait — or focus it and press Enter — to zoom through the portal into My Journey.</span>
         </figcaption>
       </figure>
 
@@ -328,7 +329,7 @@
   <!-- ============ MY JOURNEY ROADMAP ============ -->
   <section class="section roadmap-section" id="roadmap" aria-labelledby="roadmapHeading">
     <div class="wrap">
-      <h2 id="roadmapHeading" class="section-title reveal"><span class="hud-num" aria-hidden="true">03 //</span> My journey <span class="section-sub">launch trajectory — keep scrolling, the line flies upward and every station lights up as you pass</span></h2>
+      <h2 id="roadmapHeading" class="section-title reveal" tabindex="-1"><span class="hud-num" aria-hidden="true">03 //</span> My journey <span class="section-sub">launch trajectory — keep scrolling, the line flies upward and every station lights up as you pass</span></h2>
       <div class="roadmap">
         <div class="roadmap-track" aria-hidden="true"><div class="roadmap-fill" id="roadmapFill"></div></div>
 
@@ -791,6 +792,16 @@ message: DB 72, 101, 108, 108, 111, 33, 10, 0</textarea>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="portal-overlay" id="portalOverlay" aria-hidden="true" hidden>
+  <span class="portal-vignette"></span>
+  <span class="portal-streaks"></span>
+  <span class="portal-core"></span>
+  <span class="portal-ring portal-ring-a"></span>
+  <span class="portal-ring portal-ring-b"></span>
+  <span class="portal-ring portal-ring-c"></span>
+  <span class="portal-label">Entering · My Journey</span>
+</div>
 
 <script src="assets/script.js" defer></script>
 </body>

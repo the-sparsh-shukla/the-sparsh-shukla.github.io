@@ -2283,6 +2283,76 @@
     musicState: musicState
   };
 
+  /* portal zoom: portrait / Journey entry zooms through a glowing portal into My Journey.
+     Plain clicks only; modified/middle clicks keep native new-tab behaviour.
+     Reduced motion never reaches here (listener returns, native anchor jumps).
+     Esc cancels before arrival; cleanup always runs, so it can never trap. */
+  (function initPortalZoom() {
+    var overlay = document.getElementById("portalOverlay");
+    var target = document.getElementById("roadmap");
+    var heading = document.getElementById("roadmapHeading");
+    if (!overlay || !target) return;
+    var running = false;
+    var timers = [];
+    function later(fn, ms) { timers.push(window.setTimeout(fn, ms)); }
+    function cleanup() {
+      timers.forEach(function (id) { window.clearTimeout(id); });
+      timers = [];
+      overlay.classList.remove("is-active");
+      document.body.classList.remove("portal-zooming", "portal-arrived");
+      overlay.hidden = true;
+      running = false;
+    }
+    function arrive() {
+      var root = document.documentElement;
+      var prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      var top = target.getBoundingClientRect().top + (window.pageYOffset || 0);
+      window.scrollTo(0, top);
+      root.style.scrollBehavior = prev;
+      if (window.history && window.history.pushState) {
+        try { window.history.pushState(null, "", "#roadmap"); } catch (e) {}
+      }
+      document.body.classList.add("portal-arrived");
+      if (heading && heading.focus) {
+        try { heading.focus({ preventScroll: true }); } catch (e) { heading.focus(); }
+      }
+    }
+    function runPortal(originEl) {
+      if (running) return false;
+      if (prefersReduced) { arrive(); return true; }
+      var x = window.innerWidth / 2, y = window.innerHeight / 2;
+      if (originEl && originEl.getBoundingClientRect) {
+        var r = originEl.getBoundingClientRect();
+        x = r.left + r.width / 2; y = r.top + r.height / 2;
+      }
+      overlay.style.setProperty("--portal-x", x + "px");
+      overlay.style.setProperty("--portal-y", y + "px");
+      overlay.hidden = false;
+      overlay.classList.remove("is-active");
+      void overlay.offsetWidth; /* restart CSS animations cleanly */
+      running = true;
+      document.body.classList.add("portal-zooming");
+      overlay.classList.add("is-active");
+      later(arrive, 520);   /* jump under the flash */
+      later(cleanup, 1150); /* settle back clean */
+      later(cleanup, 2000); /* safety net */
+      return true;
+    }
+    window.__portalZoom = { run: runPortal, cleanup: cleanup, isRunning: function () { return running; } };
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href="#roadmap"]') : null;
+      if (!a) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      if (prefersReduced || running) { if (running) e.preventDefault(); return; }
+      e.preventDefault();
+      runPortal(a);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && running) cleanup();
+    });
+  })();
+
   /* test/debug hooks (harmless, used by the build verification) */
   window.__portfolioData = { dsaByDate: DSA_BY_DATE, projectDetails: PROJECT_DETAILS, paletteItems: PALETTE_ITEMS, stats: STATS };
 
