@@ -45,7 +45,7 @@ Scroll-reveal sections with staggered entrances, a mouse-parallax night skyline 
 ## 🚀 Crazy layer (added on top of the animation layer)
 
 - 🎮 **Playable Tiny Computer playground** — a real JS port of the assembler + CPU from [tiny-computer-java](https://github.com/the-sparsh-shukla/tiny-computer-java): run Hello, Countdown (with a preset breakpoint at `loop`), Factorial, FizzBuzz and Sum-Input right in the page; step, continue, inspect registers/memory/stack
-- 🌡️ **DSA streak heatmap** — every square is a day of 2026, built from the DSA repo's real commit dates (360 commits, 72 active days); hover/tap/tab for counts
+- 🌡️ **DSA streak heatmap** — every square is a day of 2026, built from the DSA repo's real commit dates (364 commits, 73 active days); hover/tap/tab for counts
 - 🧭 **My Journey roadmap** — a vertical line that fills and lights up milestones as you scroll (reduced-motion: shown complete)
 - ⌘K **Command palette** — Ctrl/⌘+K jumps to sections, projects, playground presets, links and actions
 - 🃏 **Project modals** — every project card's _Details_ button opens real metrics (33 checks · 38 tests · CI/demo links)
@@ -69,7 +69,7 @@ The extraordinary edition, refined: elegant Fraunces serif display type over the
 
 ## ✨ Opening gate (19 Dec 2026)
 
-The first thing at the live root URL is now a coder-style opening gate: an IDE window (`Sparsh.java`, file tree, traffic-light chrome) with Sparsh's real portrait, syntax-coloured typing code, a bottom `./enter-portfolio --launch` terminal strip, a 30fps-capped code-rain canvas, live module boot checks (Tiny Computer 33 checks · StudyLoop 38 tests · DSA streak 214 solved) and verified stats (214 solved · 360 DSA commits · 72 active days · 31 public repos). Click/tap anywhere, press Enter, or press Esc and the editor glitches/compiles away in under a second into the premium portfolio, with a staggered hero entrance. Gate social links open their profiles without entering. Deep links (`#projects`, `#labs`, …), `?enter=1` and `#portfolio` bypass instantly; with JavaScript disabled or failed the gate never appears. Under `prefers-reduced-motion` the gate is static with the code fully visible and entry is a short fade. No audio or video autoplay anywhere.
+The first thing at the live root URL is now a coder-style opening gate: an IDE window (`Sparsh.java`, file tree, traffic-light chrome) with Sparsh's real portrait, syntax-coloured typing code, a bottom `./enter-portfolio --launch` terminal strip, a 30fps-capped code-rain canvas, live module boot checks (Tiny Computer 33 checks · StudyLoop 38 tests · DSA streak 214 solved) and verified stats (214 solved · 364 DSA commits · 73 active days · 31 public repos). Click/tap anywhere, press Enter, or press Esc and the editor glitches/compiles away in under a second into the premium portfolio, with a staggered hero entrance. Gate social links open their profiles without entering. Deep links (`#projects`, `#labs`, …), `?enter=1` and `#portfolio` bypass instantly; with JavaScript disabled or failed the gate never appears. Under `prefers-reduced-motion` the gate is static with the code fully visible and entry is a short fade. No audio or video autoplay anywhere.
 
 ## ✅ Honest correction pass (19 Dec 2026)
 
