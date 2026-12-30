@@ -2,8 +2,8 @@
   "use strict";
   var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ============ single stats source (verified live 29 Dec 2026, Asia/Kolkata) ============ */
-  var STATS = { solved: 213, easy: 156, medium: 55, hard: 2, dsaSolved: 210, dsaEasy: 155, dsaMedium: 54, dsaHard: 1, dsaCommits: 360, activeDays: 72, publicRepos: 31, tinyChecks: 33, studyloopTests: 38, devTools: 25, asOf: "29 Dec 2026" };
+  /* ============ single stats source (verified live 30 Dec 2026, Asia/Kolkata) ============ */
+  var STATS = { solved: 214, easy: 157, medium: 55, hard: 2, dsaSolved: 210, dsaEasy: 155, dsaMedium: 54, dsaHard: 1, dsaCommits: 360, activeDays: 72, publicRepos: 31, tinyChecks: 33, studyloopTests: 38, devTools: 25, asOf: "30 Dec 2026" };
   window.SPARSH_STATS = STATS;
   (function applyStats() {
     document.querySelectorAll("[data-stat]").forEach(function (el) {
@@ -2053,7 +2053,7 @@
       "  Student-Performance-Predictor  ML pass/fail model (synthetic dataset)"
     ].join("\n");
     if (cmd === "skills") return "Confident: Java 17/21 · arrays/strings, hashing, two pointers, stacks/queues, linked lists, trees/heaps, binary search · assemblers and CPUs\nPython 3.10+ · stdlib CLI tools · Pandas / NumPy / scikit-learn\nGit and GitHub · GitHub Pages · CI · HTML / CSS / JS\nStill learning: graphs · dynamic programming\nProof: " + STATS.solved + " LeetCode solved · Tiny Computer " + STATS.tinyChecks + " checks · StudyLoop " + STATS.studyloopTests + " tests (stats as of " + STATS.asOf + ")";
-    if (cmd === "streak" || cmd === "stats") return STATS.solved + " LeetCode solved (" + STATS.easy + " Easy / " + STATS.medium + " Medium / " + STATS.hard + " Hard)\n" + STATS.dsaCommits + " DSA commits · " + STATS.activeDays + " active days (" + (dsaSortedDates[0] || "-") + " to " + (dsaSortedDates[dsaSortedDates.length - 1] || "-") + ")\nLatest solve: 3530 Maximum Profit from Valid Topological Order in DAG (29 Dec 2026)\nStats as of " + STATS.asOf + " · DSA-repo solves: one problem = one commit in the DSA repo; Daily Challenge: leetcode-daily-challenge.";
+    if (cmd === "streak" || cmd === "stats") return STATS.solved + " LeetCode solved (" + STATS.easy + " Easy / " + STATS.medium + " Medium / " + STATS.hard + " Hard)\n" + STATS.dsaCommits + " DSA commits · " + STATS.activeDays + " active days (" + (dsaSortedDates[0] || "-") + " to " + (dsaSortedDates[dsaSortedDates.length - 1] || "-") + ")\nLatest solve: 2053 Kth Distinct String in an Array (30 Dec 2026)\nStats as of " + STATS.asOf + " · DSA-repo solves: one problem = one commit in the DSA repo; Daily Challenge: leetcode-daily-challenge.";
     if (cmd === "tiny") return "Tiny Computer in Java - assembler + CPU + --debug debugger\n" + STATS.tinyChecks + " checks passing · CI green on Java 17 and 21\nTry it in the Tiny Computer playground.";
     if (cmd === "studyloop") return "StudyLoop - SM-2 spaced-repetition planner (Python)\n" + STATS.studyloopTests + " tests passing · CI on Python 3.10-3.13\nTry the live SM-2 demo in Labs.";
     if (cmd === "socials" || cmd === "contact" || cmd === "links") return "GitHub     https://github.com/the-sparsh-shukla\nLeetCode   https://leetcode.com/u/sparsh-shukla\nCodeforces https://codeforces.com/profile/sparshshukla\nLinkedIn   https://www.linkedin.com/in/sparsh-shukla\nEmail      sparsh.shukla@zohomail.in\nRésumé       assets/Sparsh-Shukla-Resume.pdf";
